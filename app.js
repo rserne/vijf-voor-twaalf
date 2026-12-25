@@ -26,7 +26,6 @@ const nieuwSpel = () => ({
   r: 0, q: 0,       // welke ronde en welke vraag
   antwoorden: {},   // per vraag { tekst, ms }, zonder tekst als de tijd om was
   verstreken: 0,    // milliseconden in de vraag die nu openstaat
-  nieuw: '',        // de ronde waarvan je net de postzegel verdiende
 });
 
 let S = nieuwSpel();
@@ -66,17 +65,10 @@ function opties({ vraag, antwoorden }) {
 
 /* ---------- Postzegels ---------- */
 
-// Per ronde je beste score, als die goed genoeg was. Het vel blijft bewaard, ook na een nieuw spel.
-const zegels = lees('zegels', {});
-const nodig = r => Math.ceil(r.vragen.length * GOED);
-const aantalZegels = () => RONDES.filter(r => zegels[r.id]).length;
-
-// Kijkt na de laatste vraag van een ronde of je de postzegel verdient, of een betere dan je al had
-function verdien() {
-  const { goed } = uitslag([S.r]), { id } = ronde();
-  S.nieuw = goed >= nodig(ronde()) && goed > (zegels[id] ?? 0) ? id : '';
-  if (S.nieuw) schrijf('zegels', Object.assign(zegels, { [id]: goed }));
-}
+// Elk spel begint met een leeg vel, met een vakje voor elke ronde die je speelt
+const nodig = (r = S.r) => Math.ceil(ronde(r).vragen.length * GOED);
+const verdiend = (r = S.r) => uitslag([r]).goed >= nodig(r);
+const aantalZegels = () => S.ids.filter((_, r) => verdiend(r)).length;
 
 // Een postzegel van 120 bij 150, met tandjes van 10 breed
 const TANDEN = (() => {
@@ -84,21 +76,23 @@ const TANDEN = (() => {
   return `M0 0${zijde(12, 1, 0)}${zijde(15, 0, 1)}${zijde(12, -1, 0)}${zijde(15, 0, -1)}z`;
 })();
 
-function zegel(r, i) {
-  const goed = zegels[r.id], schaal = 102 / 809; // de tekeningen zijn 1942 bij 809
-  const plaats = `translate(${i % 3 * 134} ${Math.floor(i / 3) * 164}) rotate(${[-2, 1.5, -1, 1.5, -1, 2][i % 6]} 60 75)`;
-  const naam = `<text class="naam" x="60" y="134">${r.naam}</text>`;
-  if (!goed) return `<g class="leeg" transform="${plaats}"><rect x="2" y="2" width="116" height="146"/>${naam}</g>`;
-  return `<g transform="${plaats}"><g class="zegel${goed === r.vragen.length ? ' goud' : ''}${S.nieuw === r.id ? ' nieuw' : ''}">
+function zegel(r, kolommen) {
+  const { id, naam, plek, vragen } = ronde(r), { goed } = uitslag([r]);
+  const breed = 1942 * 102 / 809; // de tekeningen zijn 1942 bij 809, op de zegel zijn ze 102 hoog
+  const plaats = `translate(${r % kolommen * 134} ${Math.floor(r / kolommen) * 164}) rotate(${[-2, 1.5, -1, 1.5, -1, 2][r % 6]} 60 75)`;
+  const tekst = `<text class="naam" x="60" y="134">${naam}</text>`;
+  if (!verdiend(r)) return `<g class="leeg" transform="${plaats}"><rect x="2" y="2" width="116" height="146"/>${tekst}</g>`;
+  return `<g transform="${plaats}"><g class="zegel${goed === vragen.length ? ' goud' : ''}${r === S.r ? ' nieuw' : ''}">
     <path class="schaduw" d="${TANDEN}" transform="translate(2 3)"/><path class="papier" d="${TANDEN}"/>
-    <svg x="9" y="9" width="102" height="102"><image href="beeld/${r.id}.jpg" x="${-r.plek / 100 * (1942 * schaal - 102)}" width="${1942 * schaal}" height="102"/></svg>
-    <text class="waarde" x="16" y="38">${goed}</text>${naam}</g></g>`;
+    <svg x="9" y="9" width="102" height="102"><image href="beeld/${id}.jpg" x="${-plek / 100 * (breed - 102)}" width="${breed}" height="102"/></svg>
+    <text class="waarde" x="16" y="38">${goed}</text>${tekst}</g></g>`;
 }
 
 function tekenVel() {
-  $('vel').innerHTML = RONDES.map(zegel).join('');
-  $('vel').setAttribute('viewBox', `-8 -8 404 ${Math.ceil(RONDES.length / 3) * 164 + 2}`);
-  $('vel').setAttribute('aria-label', `Je vel met ${aantalZegels()} van de ${RONDES.length} postzegels`);
+  const n = S.ids.length, kolommen = n === 4 ? 2 : Math.min(n, 3);
+  $('vel').innerHTML = S.ids.map((_, r) => zegel(r, kolommen)).join('');
+  $('vel').setAttribute('viewBox', `-8 -8 ${kolommen * 134 + 2} ${Math.ceil(n / kolommen) * 164 + 2}`);
+  $('vel').setAttribute('aria-label', `Je vel met ${aantalZegels()} van de ${n} postzegels`);
 }
 
 /* ---------- Geluid ---------- */
@@ -153,11 +147,11 @@ const SCHERMEN = {
 
   rondes: () => [
     `<h2 class="vraag">Welke rondes speel je?</h2><p>Tik op een ronde om die over te slaan.</p>
-    <div class="keuzes">${RONDES.map(r => `<button data-doe="ronde" data-x="${r.id}" aria-pressed="${S.ids.includes(r.id)}">${r.naam}${zegels[r.id] ? '<small>Postzegel</small>' : ''}</button>`).join('')}</div>`,
+    <div class="keuzes">${RONDES.map(r => `<button data-doe="ronde" data-x="${r.id}" aria-pressed="${S.ids.includes(r.id)}">${r.naam}</button>`).join('')}</div>`,
     knop('begin', 'Beginnen'),
   ],
 
-  intro: () => [affiche(`<h1>${ronde().naam}</h1><p>${ronde().tekst}</p><p>Met ${nodig(ronde())} van de ${ronde().vragen.length} goed verdien je de postzegel.</p>`), knop('eersteVraag', 'Eerste vraag')],
+  intro: () => [affiche(`<h1>${ronde().naam}</h1><p>${ronde().tekst}</p><p>Met ${nodig()} van de ${ronde().vragen.length} goed verdien je de postzegel.</p>`), knop('eersteVraag', 'Eerste vraag')],
 
   vraag: () => {
     const gegeven = antwoord();
@@ -170,8 +164,7 @@ const SCHERMEN = {
 
   tussenstand: () => {
     const { goed, totaal, ms } = uitslag([S.r]);
-    const tekst = S.nieuw ? (goed === totaal ? 'Alles goed, dus je krijgt de gouden postzegel.' : 'De postzegel is voor jou.')
-      : zegels[ronde().id] ? 'De postzegel van deze ronde had je al.' : `Voor de postzegel heb je er ${nodig(ronde())} nodig.`;
+    const tekst = goed === totaal ? 'Alles goed, dus je krijgt de gouden postzegel.' : verdiend() ? 'De postzegel is voor jou.' : `Voor de postzegel heb je er ${nodig()} nodig.`;
     return [
       affiche(`<h1 class="regel">${goed} van de ${totaal}</h1><p>Je had er ${duur(ms)} voor nodig. ${tekst}</p>`),
       knop('verder', 'Volgende ronde'),
@@ -180,7 +173,9 @@ const SCHERMEN = {
 
   einde: () => {
     const { goed, totaal, ms } = uitslag();
-    const tekst = aantalZegels() === RONDES.length ? 'Je vel met postzegels is compleet.' : `Je hebt ${aantalZegels() || 'nog geen'} van de ${RONDES.length} postzegels.`;
+    const zegels = aantalZegels(), vakjes = S.ids.length;
+    const tekst = vakjes === 1 ? (zegels ? 'De postzegel is voor jou.' : `Voor de postzegel heb je er ${nodig()} nodig.`)
+      : zegels === vakjes ? 'Je vel met postzegels is compleet.' : `Je hebt ${zegels || 'nog geen'} van de ${vakjes} postzegels.`;
     return [
       affiche(`<h1 class="regel">${goed} van de ${totaal}</h1><p class="duur">in ${duur(ms)}</p><p>${tekst}</p>`),
       knop('deel', 'Deel je uitslag') + knop('opnieuw', 'Naar het begin', 'anders'),
@@ -256,7 +251,7 @@ function ga(scherm, wijziging) {
   Object.assign(S, { scherm }, wijziging);
   teken();
   loopTijd();
-  if (ALBUM.includes(scherm) && S.nieuw) stempel();
+  if (ALBUM.includes(scherm) && verdiend()) stempel();
   if (scherm === 'einde') { fanfare(); startVuurwerk() } else stopVuurwerk();
 }
 
@@ -343,7 +338,9 @@ function beantwoord(tekst) {
 // Opent het deelvenster van de telefoon. Kan dat niet, dan gaat de uitslag naar het klembord.
 async function deel(knop) {
   const { goed, totaal, ms } = uitslag();
-  const text = `Ik had ${goed} van de ${totaal} vragen goed in Ondersteboven, de quiz over onze reis door Australië. Ik deed er ${duur(ms)} over${aantalZegels() ? ` en heb nu ${aantalZegels()} van de ${RONDES.length} postzegels` : ''}.`;
+  const zegels = aantalZegels(), vakjes = S.ids.length;
+  const prijs = !zegels ? '' : vakjes === 1 ? ' en verdiende de postzegel' : ` en verdiende ${zegels} van de ${vakjes} postzegels`;
+  const text = `Ik had ${goed} van de ${totaal} vragen goed in Ondersteboven, de quiz over onze reis door Australië. Ik deed er ${duur(ms)} over${prijs}.`;
   try {
     return await navigator.share({ text });
   } catch (fout) {
@@ -427,9 +424,8 @@ const ACTIES = {
   kies({ x }) { beantwoord(x) },
   volgende() {
     tik();
-    if (!laatsteVraag()) return ga('vraag', { q: S.q + 1 });
-    verdien();
-    ga(laatsteRonde() ? 'einde' : 'tussenstand');
+    if (!laatsteVraag()) ga('vraag', { q: S.q + 1 });
+    else ga(laatsteRonde() ? 'einde' : 'tussenstand');
   },
   verder() { tik(); ga('intro', { r: S.r + 1, q: 0 }) },
   deel(_, knop) { deel(knop) },
