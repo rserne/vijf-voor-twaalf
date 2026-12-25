@@ -28,9 +28,9 @@ export const RONDES = [
         weetje: 'The Ultimo staat in Haymarket, vijf minuten lopen van Central Station.',
       },
       {
-        vraag: 'In onze tweede nacht in Sydney ging de klok om. Welke kant op?',
-        antwoorden: ['Een uur vooruit', 'Een uur terug', 'Een half uur vooruit', 'Een half uur terug'],
-        weetje: 'De Australische zomertijd ging in. Daarna scheelde het negen uur met Nederland.',
+        vraag: 'Welke vogel in de Blue Mountains doet zelfs camera’s na?',
+        antwoorden: ['De liervogel', 'De kookaburra', 'De kaketoe', 'De emoe'],
+        weetje: 'Hij imiteert alles wat hij hoort, van andere vogels tot het klikken van een sluiter.',
       },
       {
         vraag: 'Op welk strand eindigde onze kustwandeling vanuit Coogee?',
@@ -67,9 +67,9 @@ export const RONDES = [
     plek: 78,
     vragen: [
       {
-        vraag: 'Hoe laat moesten we in Sydney klaarstaan voor de vlucht naar Tasmanië?',
-        antwoorden: ['04.50 uur', '05.45 uur', '06.30 uur', '07.15 uur'],
-        weetje: 'Tien minuten later vertrok de bus al naar het vliegveld.',
+        vraag: 'Wat mochten we niet meenemen naar Tasmanië?',
+        antwoorden: ['Vers fruit', 'Chocolade', 'Wandelstokken', 'Zonnebrand'],
+        weetje: 'Tasmanië houdt zo plagen en ziektes buiten. Je appel moest dus op voordat je in het vliegtuig stapte.',
       },
       {
         vraag: 'Rond welk meer ging de wandeling bij Cradle Mountain?',
@@ -116,9 +116,9 @@ export const RONDES = [
     plek: 78,
     vragen: [
       {
-        vraag: 'De Central Market in Adelaide was precies dicht toen we er waren. Welke dagen waren dat?',
-        antwoorden: ['Zondag en maandag', 'Maandag en dinsdag', 'Zaterdag en zondag', 'Vrijdag en zaterdag'],
-        weetje: 'Gelukkig was de tram door het centrum wel gratis, en die begon vlak bij ons hotel.',
+        vraag: 'Welke kleur heeft Blue Lake bij Mount Gambier in oktober nog?',
+        antwoorden: ['Staalgrijs', 'Kobaltblauw', 'Smaragdgroen', 'Roestbruin'],
+        weetje: 'Pas in november wordt het kratermeer kobaltblauw. Wij waren dus net te vroeg.',
       },
       {
         vraag: 'Van welk uitgestorven roofdier zie je botten in de grot van Naracoorte?',
@@ -165,24 +165,24 @@ export const RONDES = [
     plek: 82.5,
     vragen: [
       {
-        vraag: 'We vlogen van Melbourne naar Uluru. Hoeveel ging de klok terug?',
-        antwoorden: ['Anderhalf uur', 'Een half uur', 'Een uur', 'Twee uur'],
-        weetje: 'Het Noordelijk Territorium loopt een half uur uit de pas en doet niet aan zomertijd.',
+        vraag: 'Wat kregen we bij de zonsondergang bij Uluru?',
+        antwoorden: ['Hapjes en drankjes', 'Een barbecue', 'Thee met koek', 'Een kamelenrit'],
+        weetje: 'De volgende ochtend stonden we er alweer, voor de zonsopgang.',
       },
       {
-        vraag: 'Hoe laat vertrok de bus naar de zonsopgang bij Uluru?',
-        antwoorden: ['05.10 uur', '04.30 uur', '05.50 uur', '06.30 uur'],
-        weetje: 'Daarna wachtte het ontbijtbuffet in het hotel.',
+        vraag: 'In welke kloof aten we onze picknicklunch?',
+        antwoorden: ['Ormiston Gorge', 'Kings Canyon', 'Simpsons Gap', 'Standley Chasm'],
+        weetje: 'Er zijn hoge rode kliffen en een waterpoel die nooit opdroogt.',
       },
       {
         vraag: 'Hoe hoog steekt Uluru boven de woestijn uit?',
         antwoorden: ['348 meter', '148 meter', '248 meter', '548 meter'],
-        weetje: 'Dat is hoger dan de Eiffeltoren. Het grootste deel van de rots zit nog onder de grond.',
+        weetje: 'Dat is hoger dan de Eiffeltoren. Sinds 2019 mag niemand er meer op, want voor de Anangu is de rots heilig.',
       },
       {
-        vraag: 'Sinds welk jaar mag niemand Uluru meer beklimmen?',
-        antwoorden: ['2019', '1985', '1999', '2009'],
-        weetje: 'Voor de Anangu is de rots heilig. In 1985 kregen zij Uluru terug, precies 34 jaar later ging het klimpad dicht.',
+        vraag: 'Wat halen Aboriginals al eeuwen uit de Ochre Pits?',
+        antwoorden: ['Kleurstof', 'Goud', 'Zout', 'Edelstenen'],
+        weetje: 'Met de oker beschilderen ze bijvoorbeeld hun lichaam bij ceremonies.',
       },
       {
         vraag: 'Welke berg zien veel reizigers onderweg voor Uluru aan?',
@@ -268,9 +268,9 @@ export const RONDES = [
         weetje: 'Het was de langste reisdag binnen Australië. De klok ging in twee stappen twee uur terug.',
       },
       {
-        vraag: 'Hoeveel nachten sliepen we in Perth?',
-        antwoorden: ['4', '2', '3', '5'],
-        weetje: 'Even lang als in Sydney, aan de andere kant van het land.',
+        vraag: 'Waar lunchten we na ons bezoek aan de Pinnacles?',
+        antwoorden: ['Cervantes', 'Fremantle', 'Geraldton', 'Margaret River'],
+        weetje: 'Het vissersdorp staat bekend om zijn kreeft.',
       },
       {
         vraag: 'Van welk Nederlands schip liggen de resten in een museum in Fremantle?',
