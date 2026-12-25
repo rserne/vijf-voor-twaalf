@@ -1,10 +1,10 @@
 // Bij elke nieuwe versie ophogen, hier en in <meta name="versie"> in index.html.
 // De app op de telefoon ziet daaraan dat er een update is.
-const VERSIE = '3';
+const VERSIE = '4';
 const CACHE = 'vvt-v' + VERSIE;
-const BESTANDEN = ['manifest.webmanifest', 'fonts/bowlby-one.woff2', 'fonts/figtree.woff2',
-  'icons/kaart-180.png', 'icons/kaart-192.png', 'icons/kaart-512.png',
-  'beeld/banner-dieren.jpg', 'beeld/reg-voorreis.jpg', 'beeld/reg-nsw.jpg', 'beeld/reg-vic.jpg', 'beeld/reg-red.jpg', 'beeld/reg-wa.jpg'];
+const BESTANDEN = ['manifest.webmanifest', 'fonts/figtree.woff2',
+  'icons/koala-180.png', 'icons/koala-192.png', 'icons/koala-512.png',
+  'beeld/start.jpg', 'beeld/einde.jpg', 'beeld/reg-reis.jpg', 'beeld/reg-voorreis.jpg', 'beeld/reg-nsw.jpg', 'beeld/reg-vic.jpg', 'beeld/reg-red.jpg', 'beeld/reg-wa.jpg'];
 const vers = url => new Request(url, { cache: 'reload' });
 
 async function installeer() {

@@ -28,4 +28,4 @@ Hoog het versienummer op in `sw.js` en in `<meta name="versie">` in `index.html`
 
 Lokaal draaien kan met `python3 -m http.server`.
 
-De lettertypen Bowlby One en Figtree vallen onder de SIL Open Font License, zie de map `fonts`. De beelden komen uit AustralieApp. De kaart is gemaakt met gegevens van Natural Earth.
+Het lettertype Figtree valt onder de SIL Open Font License, zie de map `fonts`. De beelden komen uit AustralieApp. De kaart is gemaakt met gegevens van Natural Earth.

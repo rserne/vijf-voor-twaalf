@@ -3,20 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>Ondersteboven</title>
-<meta name="claude:search" content="Australiëquiz, een pubquiz in het Nederlands met zes rondes van acht vragen over Australië, langs een route door alle streken. Teams spelen samen in de kamer en schrijven hun antwoorden op papier, of je speelt alleen. Een kaart van Australië toont per vraag over welke plek die gaat, met puntentelling, joker, tussenstand en vuurwerk. Kleurige, geometrische illustraties.">
-<meta name="versie" content="3">
+<meta name="claude:search" content="Australiëquiz, een pubquiz in het Nederlands met zes rondes van acht vragen over Australië, langs een route door alle streken. Teams spelen samen in de kamer en schrijven hun antwoorden op papier, of je speelt alleen. Een kleine kaart van Australië toont per vraag over welke plek die gaat, met puntentelling, joker, tussenstand en vuurwerk. Kleurige, geometrische illustraties.">
+<meta name="versie" content="4">
 <meta name="description" content="Een quiz over Australië, met teams of alleen.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#590d49">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/kaart-192.png">
-<link rel="apple-touch-icon" href="icons/kaart-180.png">
+<link rel="icon" href="icons/koala-192.png">
+<link rel="apple-touch-icon" href="icons/koala-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ondersteboven">
 <style>
-@font-face{font-family:'Bowlby One';src:url(fonts/bowlby-one.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{color-scheme:dark;--bg:#590d49;--straal:#6d1859;--diep:#3e0633;--wit:#fffaf0;--ink:#33052b;--geel:#ffbe1a;--rood:#ff6a4a;--mint:#6fdbe0}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +23,7 @@ html,body{height:100%}
 html{background:var(--bg);transition:background-color .6s}
 @media (display-mode:standalone){html,body{height:100vh}}
 body{margin:0;color:var(--wit);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,.kop{font:400 31px/1.14 'Bowlby One',Impact,sans-serif;margin:0;text-wrap:balance}
+h1,h2,.kop{font:900 31px/1.14 Figtree,system-ui,sans-serif;margin:0;letter-spacing:-.022em;text-wrap:balance}
 p{margin:0}
 button,input{font:600 17px/1.2 Figtree,system-ui,sans-serif;color:inherit}
 button{background:none;border:0;min-height:48px;cursor:pointer;touch-action:manipulation}
@@ -36,7 +35,7 @@ button{background:none;border:0;min-height:48px;cursor:pointer;touch-action:mani
 <body data-scr="start">
 
 <style>
-#straal{position:fixed;inset:0;height:var(--scherm,auto);z-index:-1;background:linear-gradient(117deg,var(--diep) 0 30%,transparent 30.1%),linear-gradient(63deg,transparent 64%,var(--straal) 64.1%)}
+#straal{position:fixed;inset:0;height:var(--scherm,auto);z-index:-1;background:linear-gradient(63deg,transparent 64%,var(--straal) 64.1%)}
 #vuur{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #blad{position:relative;z-index:1;min-height:100%;max-width:1180px;margin:0 auto;display:grid;grid-template-rows:auto auto 1fr auto;padding:calc(8px + env(safe-area-inset-top)) 20px 4px}
 header{display:flex;align-items:center;gap:4px;min-height:48px}
@@ -46,22 +45,22 @@ header button{padding:0 10px}
 #snd svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #kaart{display:flex;align-items:center;justify-content:center;gap:18px}
 #kaart svg{display:block;width:min(80vw,40vh,340px);height:auto;overflow:visible;transition:width .45s cubic-bezier(.3,1.3,.5,1)}
-/* op het startscherm ligt Australië ondersteboven, daarna draait de kaart recht */
-#land{transition:transform 1.1s cubic-bezier(.5,1.4,.5,1)}[data-scr=start] #land{transform:rotate(180deg)}[data-scr=start] #land use{transform:translateY(-12px)}
-.lijn{fill:none;stroke:#fffaf0;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-#heel{opacity:.4;stroke-dasharray:.1 5}#deel{stroke:#ffd34d;stroke-width:3.4}
-#pin{transition:transform .9s cubic-bezier(.4,1.1,.5,1),opacity .3s}.klein .lijn{stroke-width:3}.klein #deel{stroke-width:5}
-.foto{display:block;width:calc(100% + 40px);max-width:none;margin:0 -20px 22px;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:94% 50%}
-[data-scr=intro] #kaart{display:none}
+#pin{transition:transform .9s cubic-bezier(.4,1.1,.5,1),opacity .3s}
+/* start, ronde en slot openen met een beeld dat alle ruimte krijgt die over is */
+#held{display:none}
+.beeld #kaart{display:none}.beeld #held{display:block;position:relative;min-height:170px;margin:calc(-8px - env(safe-area-inset-top)) -20px 0;overflow:hidden}
+#held img{position:absolute;left:0;top:max(0px,env(safe-area-inset-top) - 62px);width:100%;height:calc(100% - max(0px,env(safe-area-inset-top) - 62px));object-fit:cover;object-position:var(--focus,82%) 50%}
+.beeld #blad{grid-template-rows:1fr auto auto}
+.beeld header{position:absolute;z-index:2;left:20px;right:20px;top:calc(8px + env(safe-area-inset-top));gap:8px}
+.beeld header>*{background:var(--diep);border-radius:24px;min-height:44px}.beeld #waar{flex:none;margin-right:auto;padding:0 16px;display:flex;align-items:center;line-height:1.2;max-width:50%}.beeld #waar:empty{visibility:hidden}.beeld #stop{padding:0 16px}
 #stand{display:none}
 body:not(.klein){--vrij:calc(var(--scherm,100vh) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-[data-scr=start] #kaart svg{width:max(120px,min(80vw,340px,(var(--vrij) - 350px - var(--knoppen,2)*68px)/.94))}
-[data-scr=intro] #kaart svg,[data-scr=einde] #kaart svg,[data-scr=stand] #kaart svg{width:max(120px,min(80vw,340px,(var(--vrij) - 540px)/.94))}
+[data-scr=stand] #kaart svg{width:max(120px,min(80vw,340px,(var(--vrij) - 540px)/.94))}
 /* tijdens een ronde staat de kaart klein naast het vraagnummer */
 .klein #kaart{justify-content:flex-start;padding:4px 0 10px}
 .klein #kaart svg{width:104px}
 .klein #stand{display:block}
-#stand b{display:block;font:400 22px/1.2 'Bowlby One',Impact,sans-serif}
+#stand b{display:block;font:900 22px/1.2 Figtree,system-ui,sans-serif}
 </style>
 <div id="straal" aria-hidden="true"></div>
 <canvas id="vuur" aria-hidden="true"></canvas>
@@ -71,11 +70,12 @@ body:not(.klein){--vrij:calc(var(--scherm,100vh) - env(safe-area-inset-top) - en
 <button id="stop" hidden>Stoppen</button>
 <button id="snd" aria-label="Geluid uitzetten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="aan" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="uit" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
 </header>
+<div id="held"><img alt="" width="1942" height="809"></div>
 <div id="kaart">
 <svg viewBox="-106 -98 212 196" role="img" aria-labelledby="kaartT"><title id="kaartT">Kaart van Australië</title>
-<clipPath id="landk"><path d="M47.8 -85.4L47.4 -84.2L47.8 -83.1L48.4 -82.3L48.9 -81.5L49.2 -80.3L49.5 -79L49.5 -77.8L49.6 -75.4L50.1 -74.1L50.4 -73L50.7 -72L51.7 -71.3L52.9 -72.2L54.3 -72.6L55.1 -71.2L56.5 -70.1L57.2 -69.5L58.3 -68.6L58.3 -67.2L58.2 -65.7L58.6 -64.4L58.8 -63.4L59.2 -62.4L59.1 -61.4L59 -60.4L59.6 -59.2L60.7 -57.8L61.4 -56.7L62.1 -55L62.5 -53.6L62.2 -51.6L62 -50.5L63 -48.7L63.4 -47.8L63.4 -46.8L64.3 -45.5L65.3 -44.9L66.9 -44.5L67.6 -43.7L68.6 -43.7L69.4 -43.3L69.8 -42.4L70.6 -41.6L71.4 -41L72.8 -40.6L73.7 -39.8L74.8 -39.5L75.6 -38.7L76.3 -37.6L75.3 -37.1L75.8 -36.2L77.1 -34.9L77.9 -34L78.2 -33L78.5 -32.1L79.1 -30.4L79.5 -29L79.8 -27.7L80.4 -26.7L81.4 -26.3L81.5 -27.4L82.2 -28.2L83 -27L83.8 -26.5L84.7 -26L84.7 -27L85.6 -25.9L85.7 -24.1L85.7 -22.5L86 -21L86.8 -20.1L87.6 -19.1L89.3 -17.9L90.3 -17.7L91.3 -16.8L92.1 -15.2L93.2 -14L94.1 -13.4L94.3 -12.5L95.1 -11.2L96.4 -9.9L96.4 -8.5L96.9 -7.4L97.2 -5L97.6 -1.2L97.4 0L97.8 1.1L98.7 3.2L99.1 4.7L99.7 5.8L99.6 7.5L99.8 9.3L99.1 10.4L98.5 11.7L98.5 12.9L98.2 15.1L97.7 16.6L97 18.8L97 20.8L96.9 21.8L96.5 23.7L95.7 25.7L94.6 27.1L94.5 28.2L94.2 29.3L93.5 30L92.5 30.7L91.6 31.5L90.2 33L89.5 34.2L89 35.4L88.4 36.4L88.2 37.7L87.3 39L86.6 39.7L86.2 40.9L85.9 42.3L85.9 43.6L85.4 44.4L83.7 47L82.8 48.4L82.5 50L82.3 51.4L82.1 52.4L81.8 53.3L81.6 55.3L81.8 56.3L81.6 57.4L80.9 57.9L79.7 59L78.3 59.4L76.6 59.3L73.2 59.5L71.2 60.1L70 60.8L68.8 61.7L66.2 64.2L64.1 64.5L63 64.6L63.5 65.5L64.3 66.4L63.1 65.9L62.2 65.1L61.2 64.8L60.3 64.1L58.9 63.5L59.6 62.7L59.3 61.8L58.3 61.8L57.8 62.6L56.7 63.3L55.5 62.4L56.4 62.4L57.2 61.6L57.1 60.5L56.3 59.9L54.6 60.9L55.2 61.7L54.1 62.2L52.4 63.1L51 64.4L49.6 65.1L48.6 64.7L47.3 64.1L46.1 63.7L45 63L43.6 62.6L41.5 62.1L40.5 62L39.9 62.7L38 61.4L37 60.9L35.1 60.6L33.9 59.9L33 58.5L31.3 56.8L30.6 55.7L30.9 54.3L31.2 53.5L30.6 51.4L29.7 49.8L28.2 48.3L27.1 47.5L27.5 46.7L28.4 47.1L28.6 46.1L27.4 45.9L26.5 46.4L25.6 46.8L24.6 47.3L22.9 47.1L23.6 46L24.5 43.8L24.4 42.4L23.3 40.5L22.4 39L22 40L21.3 42.2L20.4 44.5L19.3 44.4L18.3 44.7L17.1 45L17 43.2L18.2 43.2L19.2 42.4L19.4 41.4L19.3 40.2L19.4 39L20.2 37.3L20.9 36.4L21.6 35.7L21.3 34.2L21.9 33L21.5 31.2L20.9 30.1L20.9 31.5L20.4 32.4L19.6 33L18.7 34.9L18.2 36L17.1 36.5L15.9 37.1L14.6 38L12.6 40.5L11.9 41.2L11.5 42.1L12 43.4L10.9 42.9L9.4 42.3L8.6 41.7L7.6 41.4L8.9 41.4L8.8 40.2L8.5 39.2L8.1 37.9L7.2 36.8L6.4 36L6.2 35L5.6 33.9L3.5 33.4L2.9 32.4L2.5 31.1L3.2 30.6L1.6 29.2L0.9 28.4L-0.2 27.9L-1.9 27.9L-4.2 26.6L-6.4 27L-9.4 25.2L-11 24.3L-12.3 24.1L-13.2 24.4L-17.3 24.5L-20.1 24.8L-22 25L-23.2 25.2L-25.2 26.3L-27.6 27.3L-29.6 27.7L-31.3 28.4L-32.5 28.5L-34 28.6L-37.2 28.3L-38.3 28.5L-40.1 29.7L-41.6 30.3L-44.1 31.8L-45.3 32.1L-46.7 32.6L-48.1 35L-48.6 35.8L-49.7 37.2L-51.1 37.5L-51.9 38L-53.1 37.4L-57.1 38L-58.2 37.3L-59.2 37.3L-60.8 37.1L-63.8 37.4L-65.2 37.6L-66.8 37.7L-68.6 37.9L-69.7 38.6L-70.6 40.1L-71.6 40.6L-73.4 40.8L-75.3 42.2L-77.2 43.6L-78.5 44L-79.5 44.1L-82.1 43.9L-83.5 43.8L-85.2 43.6L-86.7 42.9L-87.9 42.5L-89.2 41L-90 40.5L-91.4 39.8L-92.8 39.5L-92.9 38.4L-92.9 37L-92.8 35.4L-91.9 36.1L-90.2 35.5L-89.8 34.6L-89.4 33.6L-89.5 32.5L-89.7 30.6L-89.2 29.1L-89.1 26.3L-89.3 25.2L-90.5 23L-91.3 21.1L-91.9 20.2L-92.4 18.8L-92.8 16.9L-93 15.9L-93.1 14.1L-92.9 13.1L-93.5 10.9L-94.7 9.4L-94.8 8.2L-96 6.1L-97 4.9L-97.3 1.9L-97.7 0.8L-99.2 -2L-101.1 -4.4L-101.6 -5.4L-101 -6.3L-100.1 -4.3L-99.1 -3.4L-98.5 -4.9L-99.3 -5.5L-99.8 -6.2L-100.2 -7.3L-100.8 -8.3L-99.7 -8.2L-99.3 -6.7L-99 -5.8L-98.5 -6.6L-98.1 -5.3L-97.3 -4.5L-96.8 -6L-96.7 -7.5L-97.8 -9.3L-98.8 -11.4L-99.4 -12.4L-99.9 -14L-100.7 -15.5L-100.7 -16.5L-100.3 -18.7L-99 -21.2L-99 -22.5L-98.8 -24L-99.4 -25.5L-98.8 -27.3L-98 -29.5L-97.2 -30.1L-97.3 -28.1L-97.1 -26.4L-95.9 -27.2L-94.8 -29.4L-93.5 -30.6L-92 -31.2L-90.5 -32L-89.8 -32.7L-89 -33.4L-88.3 -34.1L-84.8 -36.3L-83.6 -36.7L-82.1 -36.7L-80.8 -36.3L-79.4 -36.7L-77.4 -38L-75.6 -38.5L-74.1 -38.9L-72.3 -40.3L-71.1 -40.3L-69.9 -40.1L-69 -40.6L-66.9 -40.8L-65.7 -41.2L-63.5 -42.2L-62 -43.2L-61.2 -44.1L-60.4 -45.3L-59.9 -46.4L-59.3 -47.8L-58.7 -48.8L-57.8 -49.3L-56.6 -50.6L-56.4 -51.5L-56.9 -53.1L-57.1 -54L-57.1 -55.4L-56.6 -56.4L-55.7 -57.3L-54.9 -57.9L-54 -58.7L-53.6 -59.6L-52.5 -58.7L-51.6 -56.9L-51 -55.5L-50.3 -54.4L-49.9 -55.9L-49.9 -57L-48.9 -56.4L-48.5 -57.6L-49.2 -58.2L-49.9 -59L-50.4 -60L-49.7 -60.8L-49.7 -61.7L-48.6 -60.6L-47.7 -61.2L-46.4 -60.5L-45.3 -60.5L-44 -60.5L-45.1 -60.9L-46 -61.6L-45 -62.1L-44.9 -63.1L-45.6 -63.6L-45.9 -64.8L-45.4 -65.7L-44.4 -66.3L-43 -66.1L-43.4 -67L-42.8 -67.9L-41.4 -67.7L-41.7 -68.6L-42 -69.5L-41.6 -70.3L-40.7 -70.8L-39.9 -71.9L-39.6 -71L-38.7 -70.6L-37.8 -71.1L-37.7 -72.3L-37.4 -73.3L-36.4 -73.2L-35.5 -73.5L-34.5 -73.4L-34 -74.2L-34 -75.1L-32.9 -75.2L-31.5 -74.3L-30.6 -73.7L-29.6 -72.8L-28.5 -71.2L-27 -69.9L-27.3 -68.7L-27.5 -67.8L-27.6 -66.5L-26.7 -66.6L-27.1 -67.7L-26.5 -68.7L-25.6 -69.5L-22.7 -69L-22.1 -67.7L-21.8 -68.8L-20.7 -68.7L-20 -67.7L-19.9 -68.7L-18.7 -69.3L-19.6 -69.9L-19.5 -70.8L-20.5 -71.2L-20.7 -72.7L-19.9 -73.7L-19.2 -75L-19 -75.9L-18.3 -76.7L-17.3 -77L-16.7 -77.8L-17.3 -78.7L-17.1 -79.8L-16 -81.3L-14.9 -81.5L-14.9 -82.7L-13.6 -82L-13.6 -83.1L-12.8 -83.6L-11.9 -84.1L-10.8 -83.6L-9.3 -83.6L-8.2 -83.7L-7.1 -83.8L-6.1 -83.8L-5.4 -84.4L-4.4 -84.4L-4.8 -85.4L-4.8 -86.6L-5.6 -88L-6.6 -88.1L-7.6 -88.1L-8.3 -88.8L-8.2 -89.7L-7.5 -89.1L-6.7 -89.6L-5.2 -88.7L-4.6 -87.9L-3.7 -88.5L-2.4 -87.2L-1.2 -86.6L-0.3 -86.1L1.5 -86.1L2.7 -85.5L3.7 -85L4.7 -84.8L5.6 -85.2L6.3 -84.5L7.1 -84L8.1 -83.9L9.7 -84.8L10.9 -85.6L10.5 -84.3L11.7 -84.3L12.1 -83.3L12.9 -82.7L13.6 -83.4L13.3 -84.4L14.2 -85.4L15 -84.4L16.1 -83.9L16.7 -83.2L14.7 -80.7L14.9 -79.5L14.3 -78.3L13.4 -78.8L11.6 -77.8L11.6 -76L11.9 -75L11.4 -73.1L10.7 -72.3L9.7 -70.6L9 -69.7L9.2 -68.7L11.1 -67.4L11.8 -66.8L13 -66.1L13.4 -65.1L14.3 -64.7L15.2 -64.5L15.5 -63.6L16.6 -63.3L17.8 -62.8L19.6 -61.8L20.5 -61.4L21.5 -60.1L22.3 -59.3L23.2 -58.7L24.5 -58.3L26 -57.9L27 -57.7L27.7 -56.6L28.2 -55.3L29.1 -55L30.4 -54.1L31.4 -53.7L33 -53.2L34.5 -53.6L36.1 -54.8L36.5 -56L36.7 -57L38 -59.1L38.4 -60.1L38.7 -61.5L38.9 -63.3L39.2 -64.9L39.8 -67.2L39.9 -69.1L39.5 -71.3L39.9 -73.1L39.3 -74.3L39.6 -76.4L40.1 -78.1L40 -79.8L40.8 -80.8L41.3 -81.7L40.3 -82.4L41 -84.7L41.8 -85.3L42.1 -87.2L42.6 -89.2L42.7 -91L44 -91.8L44.9 -92.1L45.5 -90.7L45.9 -89.5L46.2 -88.3L46.2 -87.2L46.3 -86.1L47.2 -85.5ZM97.2 -8.1L96.7 -9.2L97 -10.3L97.7 -11.9L97.7 -13.3L98.6 -12.4L97.5 -9.4L97.2 -8.5ZM29.5 -59.5L28.7 -58.8L27.7 -58.6L28.1 -59.8L29.2 -60.3L30.4 -59.8L29.5 -59.5ZM15.5 -75L16.5 -74.9L15.7 -73.5L16.4 -72.8L15.2 -72.4L14.3 -72.6L14 -73.9L14.6 -75.1L15.2 -75.7ZM-15.7 -86.9L-14.9 -86.1L-16.4 -86.4L-17.3 -86.1L-17 -87L-17.2 -88L-16.5 -88.8L-16 -87.9L-15.7 -86.9ZM-14.9 -88.6L-13.4 -89L-12.3 -89.2L-11.4 -89.3L-10.6 -88.6L-10.7 -87.4L-11.5 -86.7L-13.2 -85.5L-14.8 -86.6L-15.4 -87.3L-15.8 -88.2L-16.1 -89.5L-15.2 -89ZM19.9 47.8L21.1 48L22.2 47.9L21.1 48.5L20.1 48.9L19.2 49.7L18 49.2L17.1 49.4L15.7 49.5L14.9 48.9L15.2 47.9L17.4 47.4L18.6 47L19.6 47.1ZM57.1 76.1L58 76L59 76.5L60.3 76.9L62.4 77.9L63.5 78.2L64.7 78.1L65.8 77.9L66.8 77.2L67.9 77.2L69.1 77.3L69.7 76.6L70.9 76.6L71.7 76L72.9 76.5L73.3 77.9L73.4 79.2L73.3 80.4L73.3 81.9L73.4 82.9L73.6 84.1L72.8 83.2L72 84.3L71.9 85.3L71.4 86.6L71.6 88.3L71.8 89.4L70.8 89.7L70.1 88.6L70.9 88.1L69.7 87.6L69.1 88.7L68.3 87.3L68.6 88.3L68.2 89.2L66.9 89.4L67 90.3L66.6 91.3L66 92L64.6 91.3L62.8 91.3L61.9 91L63 90.5L61.8 90L60.3 88.9L59.5 88.2L58.2 85.9L57.9 84.2L58.7 84.8L59.2 85.6L58.7 84.2L58.1 83L57.2 81.9L56.5 80.9L55.8 79.6L55.4 78.4L55.1 77.2L55.4 76.1L57.1 76.1ZM51.5 72.3L51.1 71.1L51.2 70.2L51.6 69.3L52.5 70.5L52.6 71.4L51.5 72.3ZM71.8 70.3L72.7 71.3L73.3 72L72.9 73L72 72.6L71.3 71.8L70.7 71L71.5 70.1Z"/></clipPath>
-<g id="land"><use href="#kust" y="6" fill="#1d0018" opacity=".45"/><path id="kust" d="M47.8 -85.4L47.4 -84.2L47.8 -83.1L48.4 -82.3L48.9 -81.5L49.2 -80.3L49.5 -79L49.5 -77.8L49.6 -75.4L50.1 -74.1L50.4 -73L50.7 -72L51.7 -71.3L52.9 -72.2L54.3 -72.6L55.1 -71.2L56.5 -70.1L57.2 -69.5L58.3 -68.6L58.3 -67.2L58.2 -65.7L58.6 -64.4L58.8 -63.4L59.2 -62.4L59.1 -61.4L59 -60.4L59.6 -59.2L60.7 -57.8L61.4 -56.7L62.1 -55L62.5 -53.6L62.2 -51.6L62 -50.5L63 -48.7L63.4 -47.8L63.4 -46.8L64.3 -45.5L65.3 -44.9L66.9 -44.5L67.6 -43.7L68.6 -43.7L69.4 -43.3L69.8 -42.4L70.6 -41.6L71.4 -41L72.8 -40.6L73.7 -39.8L74.8 -39.5L75.6 -38.7L76.3 -37.6L75.3 -37.1L75.8 -36.2L77.1 -34.9L77.9 -34L78.2 -33L78.5 -32.1L79.1 -30.4L79.5 -29L79.8 -27.7L80.4 -26.7L81.4 -26.3L81.5 -27.4L82.2 -28.2L83 -27L83.8 -26.5L84.7 -26L84.7 -27L85.6 -25.9L85.7 -24.1L85.7 -22.5L86 -21L86.8 -20.1L87.6 -19.1L89.3 -17.9L90.3 -17.7L91.3 -16.8L92.1 -15.2L93.2 -14L94.1 -13.4L94.3 -12.5L95.1 -11.2L96.4 -9.9L96.4 -8.5L96.9 -7.4L97.2 -5L97.6 -1.2L97.4 0L97.8 1.1L98.7 3.2L99.1 4.7L99.7 5.8L99.6 7.5L99.8 9.3L99.1 10.4L98.5 11.7L98.5 12.9L98.2 15.1L97.7 16.6L97 18.8L97 20.8L96.9 21.8L96.5 23.7L95.7 25.7L94.6 27.1L94.5 28.2L94.2 29.3L93.5 30L92.5 30.7L91.6 31.5L90.2 33L89.5 34.2L89 35.4L88.4 36.4L88.2 37.7L87.3 39L86.6 39.7L86.2 40.9L85.9 42.3L85.9 43.6L85.4 44.4L83.7 47L82.8 48.4L82.5 50L82.3 51.4L82.1 52.4L81.8 53.3L81.6 55.3L81.8 56.3L81.6 57.4L80.9 57.9L79.7 59L78.3 59.4L76.6 59.3L73.2 59.5L71.2 60.1L70 60.8L68.8 61.7L66.2 64.2L64.1 64.5L63 64.6L63.5 65.5L64.3 66.4L63.1 65.9L62.2 65.1L61.2 64.8L60.3 64.1L58.9 63.5L59.6 62.7L59.3 61.8L58.3 61.8L57.8 62.6L56.7 63.3L55.5 62.4L56.4 62.4L57.2 61.6L57.1 60.5L56.3 59.9L54.6 60.9L55.2 61.7L54.1 62.2L52.4 63.1L51 64.4L49.6 65.1L48.6 64.7L47.3 64.1L46.1 63.7L45 63L43.6 62.6L41.5 62.1L40.5 62L39.9 62.7L38 61.4L37 60.9L35.1 60.6L33.9 59.9L33 58.5L31.3 56.8L30.6 55.7L30.9 54.3L31.2 53.5L30.6 51.4L29.7 49.8L28.2 48.3L27.1 47.5L27.5 46.7L28.4 47.1L28.6 46.1L27.4 45.9L26.5 46.4L25.6 46.8L24.6 47.3L22.9 47.1L23.6 46L24.5 43.8L24.4 42.4L23.3 40.5L22.4 39L22 40L21.3 42.2L20.4 44.5L19.3 44.4L18.3 44.7L17.1 45L17 43.2L18.2 43.2L19.2 42.4L19.4 41.4L19.3 40.2L19.4 39L20.2 37.3L20.9 36.4L21.6 35.7L21.3 34.2L21.9 33L21.5 31.2L20.9 30.1L20.9 31.5L20.4 32.4L19.6 33L18.7 34.9L18.2 36L17.1 36.5L15.9 37.1L14.6 38L12.6 40.5L11.9 41.2L11.5 42.1L12 43.4L10.9 42.9L9.4 42.3L8.6 41.7L7.6 41.4L8.9 41.4L8.8 40.2L8.5 39.2L8.1 37.9L7.2 36.8L6.4 36L6.2 35L5.6 33.9L3.5 33.4L2.9 32.4L2.5 31.1L3.2 30.6L1.6 29.2L0.9 28.4L-0.2 27.9L-1.9 27.9L-4.2 26.6L-6.4 27L-9.4 25.2L-11 24.3L-12.3 24.1L-13.2 24.4L-17.3 24.5L-20.1 24.8L-22 25L-23.2 25.2L-25.2 26.3L-27.6 27.3L-29.6 27.7L-31.3 28.4L-32.5 28.5L-34 28.6L-37.2 28.3L-38.3 28.5L-40.1 29.7L-41.6 30.3L-44.1 31.8L-45.3 32.1L-46.7 32.6L-48.1 35L-48.6 35.8L-49.7 37.2L-51.1 37.5L-51.9 38L-53.1 37.4L-57.1 38L-58.2 37.3L-59.2 37.3L-60.8 37.1L-63.8 37.4L-65.2 37.6L-66.8 37.7L-68.6 37.9L-69.7 38.6L-70.6 40.1L-71.6 40.6L-73.4 40.8L-75.3 42.2L-77.2 43.6L-78.5 44L-79.5 44.1L-82.1 43.9L-83.5 43.8L-85.2 43.6L-86.7 42.9L-87.9 42.5L-89.2 41L-90 40.5L-91.4 39.8L-92.8 39.5L-92.9 38.4L-92.9 37L-92.8 35.4L-91.9 36.1L-90.2 35.5L-89.8 34.6L-89.4 33.6L-89.5 32.5L-89.7 30.6L-89.2 29.1L-89.1 26.3L-89.3 25.2L-90.5 23L-91.3 21.1L-91.9 20.2L-92.4 18.8L-92.8 16.9L-93 15.9L-93.1 14.1L-92.9 13.1L-93.5 10.9L-94.7 9.4L-94.8 8.2L-96 6.1L-97 4.9L-97.3 1.9L-97.7 0.8L-99.2 -2L-101.1 -4.4L-101.6 -5.4L-101 -6.3L-100.1 -4.3L-99.1 -3.4L-98.5 -4.9L-99.3 -5.5L-99.8 -6.2L-100.2 -7.3L-100.8 -8.3L-99.7 -8.2L-99.3 -6.7L-99 -5.8L-98.5 -6.6L-98.1 -5.3L-97.3 -4.5L-96.8 -6L-96.7 -7.5L-97.8 -9.3L-98.8 -11.4L-99.4 -12.4L-99.9 -14L-100.7 -15.5L-100.7 -16.5L-100.3 -18.7L-99 -21.2L-99 -22.5L-98.8 -24L-99.4 -25.5L-98.8 -27.3L-98 -29.5L-97.2 -30.1L-97.3 -28.1L-97.1 -26.4L-95.9 -27.2L-94.8 -29.4L-93.5 -30.6L-92 -31.2L-90.5 -32L-89.8 -32.7L-89 -33.4L-88.3 -34.1L-84.8 -36.3L-83.6 -36.7L-82.1 -36.7L-80.8 -36.3L-79.4 -36.7L-77.4 -38L-75.6 -38.5L-74.1 -38.9L-72.3 -40.3L-71.1 -40.3L-69.9 -40.1L-69 -40.6L-66.9 -40.8L-65.7 -41.2L-63.5 -42.2L-62 -43.2L-61.2 -44.1L-60.4 -45.3L-59.9 -46.4L-59.3 -47.8L-58.7 -48.8L-57.8 -49.3L-56.6 -50.6L-56.4 -51.5L-56.9 -53.1L-57.1 -54L-57.1 -55.4L-56.6 -56.4L-55.7 -57.3L-54.9 -57.9L-54 -58.7L-53.6 -59.6L-52.5 -58.7L-51.6 -56.9L-51 -55.5L-50.3 -54.4L-49.9 -55.9L-49.9 -57L-48.9 -56.4L-48.5 -57.6L-49.2 -58.2L-49.9 -59L-50.4 -60L-49.7 -60.8L-49.7 -61.7L-48.6 -60.6L-47.7 -61.2L-46.4 -60.5L-45.3 -60.5L-44 -60.5L-45.1 -60.9L-46 -61.6L-45 -62.1L-44.9 -63.1L-45.6 -63.6L-45.9 -64.8L-45.4 -65.7L-44.4 -66.3L-43 -66.1L-43.4 -67L-42.8 -67.9L-41.4 -67.7L-41.7 -68.6L-42 -69.5L-41.6 -70.3L-40.7 -70.8L-39.9 -71.9L-39.6 -71L-38.7 -70.6L-37.8 -71.1L-37.7 -72.3L-37.4 -73.3L-36.4 -73.2L-35.5 -73.5L-34.5 -73.4L-34 -74.2L-34 -75.1L-32.9 -75.2L-31.5 -74.3L-30.6 -73.7L-29.6 -72.8L-28.5 -71.2L-27 -69.9L-27.3 -68.7L-27.5 -67.8L-27.6 -66.5L-26.7 -66.6L-27.1 -67.7L-26.5 -68.7L-25.6 -69.5L-22.7 -69L-22.1 -67.7L-21.8 -68.8L-20.7 -68.7L-20 -67.7L-19.9 -68.7L-18.7 -69.3L-19.6 -69.9L-19.5 -70.8L-20.5 -71.2L-20.7 -72.7L-19.9 -73.7L-19.2 -75L-19 -75.9L-18.3 -76.7L-17.3 -77L-16.7 -77.8L-17.3 -78.7L-17.1 -79.8L-16 -81.3L-14.9 -81.5L-14.9 -82.7L-13.6 -82L-13.6 -83.1L-12.8 -83.6L-11.9 -84.1L-10.8 -83.6L-9.3 -83.6L-8.2 -83.7L-7.1 -83.8L-6.1 -83.8L-5.4 -84.4L-4.4 -84.4L-4.8 -85.4L-4.8 -86.6L-5.6 -88L-6.6 -88.1L-7.6 -88.1L-8.3 -88.8L-8.2 -89.7L-7.5 -89.1L-6.7 -89.6L-5.2 -88.7L-4.6 -87.9L-3.7 -88.5L-2.4 -87.2L-1.2 -86.6L-0.3 -86.1L1.5 -86.1L2.7 -85.5L3.7 -85L4.7 -84.8L5.6 -85.2L6.3 -84.5L7.1 -84L8.1 -83.9L9.7 -84.8L10.9 -85.6L10.5 -84.3L11.7 -84.3L12.1 -83.3L12.9 -82.7L13.6 -83.4L13.3 -84.4L14.2 -85.4L15 -84.4L16.1 -83.9L16.7 -83.2L14.7 -80.7L14.9 -79.5L14.3 -78.3L13.4 -78.8L11.6 -77.8L11.6 -76L11.9 -75L11.4 -73.1L10.7 -72.3L9.7 -70.6L9 -69.7L9.2 -68.7L11.1 -67.4L11.8 -66.8L13 -66.1L13.4 -65.1L14.3 -64.7L15.2 -64.5L15.5 -63.6L16.6 -63.3L17.8 -62.8L19.6 -61.8L20.5 -61.4L21.5 -60.1L22.3 -59.3L23.2 -58.7L24.5 -58.3L26 -57.9L27 -57.7L27.7 -56.6L28.2 -55.3L29.1 -55L30.4 -54.1L31.4 -53.7L33 -53.2L34.5 -53.6L36.1 -54.8L36.5 -56L36.7 -57L38 -59.1L38.4 -60.1L38.7 -61.5L38.9 -63.3L39.2 -64.9L39.8 -67.2L39.9 -69.1L39.5 -71.3L39.9 -73.1L39.3 -74.3L39.6 -76.4L40.1 -78.1L40 -79.8L40.8 -80.8L41.3 -81.7L40.3 -82.4L41 -84.7L41.8 -85.3L42.1 -87.2L42.6 -89.2L42.7 -91L44 -91.8L44.9 -92.1L45.5 -90.7L45.9 -89.5L46.2 -88.3L46.2 -87.2L46.3 -86.1L47.2 -85.5ZM97.2 -8.1L96.7 -9.2L97 -10.3L97.7 -11.9L97.7 -13.3L98.6 -12.4L97.5 -9.4L97.2 -8.5ZM29.5 -59.5L28.7 -58.8L27.7 -58.6L28.1 -59.8L29.2 -60.3L30.4 -59.8L29.5 -59.5ZM15.5 -75L16.5 -74.9L15.7 -73.5L16.4 -72.8L15.2 -72.4L14.3 -72.6L14 -73.9L14.6 -75.1L15.2 -75.7ZM-15.7 -86.9L-14.9 -86.1L-16.4 -86.4L-17.3 -86.1L-17 -87L-17.2 -88L-16.5 -88.8L-16 -87.9L-15.7 -86.9ZM-14.9 -88.6L-13.4 -89L-12.3 -89.2L-11.4 -89.3L-10.6 -88.6L-10.7 -87.4L-11.5 -86.7L-13.2 -85.5L-14.8 -86.6L-15.4 -87.3L-15.8 -88.2L-16.1 -89.5L-15.2 -89ZM19.9 47.8L21.1 48L22.2 47.9L21.1 48.5L20.1 48.9L19.2 49.7L18 49.2L17.1 49.4L15.7 49.5L14.9 48.9L15.2 47.9L17.4 47.4L18.6 47L19.6 47.1ZM57.1 76.1L58 76L59 76.5L60.3 76.9L62.4 77.9L63.5 78.2L64.7 78.1L65.8 77.9L66.8 77.2L67.9 77.2L69.1 77.3L69.7 76.6L70.9 76.6L71.7 76L72.9 76.5L73.3 77.9L73.4 79.2L73.3 80.4L73.3 81.9L73.4 82.9L73.6 84.1L72.8 83.2L72 84.3L71.9 85.3L71.4 86.6L71.6 88.3L71.8 89.4L70.8 89.7L70.1 88.6L70.9 88.1L69.7 87.6L69.1 88.7L68.3 87.3L68.6 88.3L68.2 89.2L66.9 89.4L67 90.3L66.6 91.3L66 92L64.6 91.3L62.8 91.3L61.9 91L63 90.5L61.8 90L60.3 88.9L59.5 88.2L58.2 85.9L57.9 84.2L58.7 84.8L59.2 85.6L58.7 84.2L58.1 83L57.2 81.9L56.5 80.9L55.8 79.6L55.4 78.4L55.1 77.2L55.4 76.1L57.1 76.1ZM51.5 72.3L51.1 71.1L51.2 70.2L51.6 69.3L52.5 70.5L52.6 71.4L51.5 72.3ZM71.8 70.3L72.7 71.3L73.3 72L72.9 73L72 72.6L71.3 71.8L70.7 71L71.5 70.1Z" fill="#f4452b"/><g clip-path="url(#landk)"><path d="M-110-100H20L-60 100H-110Z" fill="#ff6f2e"/><path d="M110-100V20L10 100H50L110 60Z" fill="#c42a3c"/></g>
-<path id="heel" class="lijn"/><path id="deel" class="lijn"/><g id="pin"><circle r="9" fill="#fffaf0"/><circle r="5" fill="#33052b"/></g></g>
+<clipPath id="landk"><path d="M99.9 8.2L81.5 57.8L71.2 60.1L63.9 66.9L56.3 59.9L49.6 65.1L33.9 59.9L28.4 45.8L22.9 47.1L22.4 39L16.4 45L20.9 30.1L10.2 43.3L3.2 29.9L-12.3 24.1L-38.3 28.5L-51.9 38L-68.6 37.9L-79.9 44.2L-87.9 42.5L-92.8 39.5L-89.3 25.2L-101.9 -5.7L-98.6 -3.9L-100.5 -9L-96.7 -5.1L-100.7 -15.5L-97.7 -29.8L-97.1 -26.4L-84.3 -36.7L-62.9 -42.5L-56.2 -56.8L-53 -60.3L-50.1 -54.2L-49.9 -61.5L-44.1 -60.5L-45.7 -65.6L-37.7 -74L-30.7 -73.7L-27.6 -66.5L-25.1 -69.6L-19.8 -67.5L-14.9 -82.7L-4.4 -84.4L-8.2 -89.7L7.1 -84L11.6 -86.1L12.4 -82.8L14.7 -85.4L16.7 -83.2L9.2 -68.7L34.5 -53.6L44.6 -92.4L50.7 -72L58.3 -68.6L63.8 -46L75.6 -38.7L80.4 -26.7L84.9 -27.1L96.4 -9.9ZM73.6 83.5L71.6 89.5L68.3 87.3L66.2 91.9L62.1 91.5L55.1 77.2L72 76.1Z"/></clipPath>
+<path d="M99.9 8.2L81.5 57.8L71.2 60.1L63.9 66.9L56.3 59.9L49.6 65.1L33.9 59.9L28.4 45.8L22.9 47.1L22.4 39L16.4 45L20.9 30.1L10.2 43.3L3.2 29.9L-12.3 24.1L-38.3 28.5L-51.9 38L-68.6 37.9L-79.9 44.2L-87.9 42.5L-92.8 39.5L-89.3 25.2L-101.9 -5.7L-98.6 -3.9L-100.5 -9L-96.7 -5.1L-100.7 -15.5L-97.7 -29.8L-97.1 -26.4L-84.3 -36.7L-62.9 -42.5L-56.2 -56.8L-53 -60.3L-50.1 -54.2L-49.9 -61.5L-44.1 -60.5L-45.7 -65.6L-37.7 -74L-30.7 -73.7L-27.6 -66.5L-25.1 -69.6L-19.8 -67.5L-14.9 -82.7L-4.4 -84.4L-8.2 -89.7L7.1 -84L11.6 -86.1L12.4 -82.8L14.7 -85.4L16.7 -83.2L9.2 -68.7L34.5 -53.6L44.6 -92.4L50.7 -72L58.3 -68.6L63.8 -46L75.6 -38.7L80.4 -26.7L84.9 -27.1L96.4 -9.9ZM73.6 83.5L71.6 89.5L68.3 87.3L66.2 91.9L62.1 91.5L55.1 77.2L72 76.1Z" fill="#f4452b" stroke="#f4452b" stroke-width="3" stroke-linejoin="round"/><g clip-path="url(#landk)"><path d="M-110-100H20L-60 100H-110Z" fill="#ff7a33"/><path d="M110-100V20L10 100H110Z" fill="#cf2f3a"/></g>
+<g id="pin"><circle r="17" fill="#fffaf0"/><circle r="9" fill="#33052b"/></g>
 </svg>
 <div id="stand"><b id="tijd"></b><span id="nr"></span></div>
 </div>
@@ -83,15 +83,16 @@ body:not(.klein){--vrij:calc(var(--scherm,100vh) - env(safe-area-inset-top) - en
 <style>
 #inh{padding:10px 0 20px;width:100%}
 .mid{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
-.mid h1{font-size:clamp(30px,9.4vw,78px);line-height:1.1}
-[data-scr=start] #inh{padding:22px 0 30px}[data-scr=start] .mid{gap:20px}[data-scr=start] .mid p{line-height:1.55}[data-scr=start] footer{gap:14px}
-.mid h2{font-size:clamp(29px,8vw,54px)}
+.mid h1{font-size:clamp(34px,10.8vw,84px);line-height:1.02;letter-spacing:-.035em}
+.mid>*{max-width:100%}
+[data-scr=start] #inh{padding:26px 0 22px}[data-scr=intro] #inh,[data-scr=einde] #inh{padding-top:22px}[data-scr=start] .mid{gap:20px}[data-scr=start] .mid p{line-height:1.55}[data-scr=start] footer{gap:14px}
+.mid h2{font-size:clamp(32px,9vw,56px);line-height:1.05}
 .mid p{max-width:34em;text-wrap:balance}
 .vraag{font-weight:600;font-size:clamp(24px,6.3vw,29px);line-height:1.24;text-wrap:pretty}
 .emo{font-size:clamp(50px,15vw,92px);line-height:1.15;margin:0 0 8px;letter-spacing:.06em}
 .opt{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
 .opt>li>*{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:9px 16px 9px 9px;border-radius:29px;background:var(--wit);color:var(--ink);text-align:left;font-weight:600;line-height:1.2}
-.opt i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--mint);font:400 21px/1 'Bowlby One',Impact,sans-serif}
+.opt i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--mint);font:900 21px/1 Figtree,system-ui,sans-serif}
 .opt .goed{background:var(--geel)}.opt .goed i{background:var(--wit)}
 .opt .fout{background:var(--rood);color:#2b0500}.opt .fout i{background:var(--wit)}
 .opt .weg{opacity:.45}
@@ -109,7 +110,7 @@ button:disabled{cursor:default;opacity:1}
 
 <style>
 fieldset{border:0;margin:0 0 26px;padding:0}
-legend{font:400 25px/1.1 'Bowlby One',Impact,sans-serif;padding:0;margin-bottom:10px}
+legend{font:900 25px/1.1 Figtree,system-ui,sans-serif;padding:0;margin-bottom:10px}
 .rij{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .rij input{flex:1;height:52px;border:0;border-radius:26px;padding:0 20px;background:var(--wit);color:var(--ink)}
 .rij input::placeholder{color:#7d5a75}
@@ -125,11 +126,11 @@ legend{font:400 25px/1.1 'Bowlby One',Impact,sans-serif;padding:0;margin-bottom:
 .punt{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:2px solid var(--diep)}
 .punt>b{font-size:20px;overflow-wrap:anywhere}
 .step{display:flex;align-items:center;gap:6px}
-.step output{width:46px;text-align:center;font:400 32px/1 'Bowlby One',Impact,sans-serif}
+.step output{width:46px;text-align:center;font:900 32px/1 Figtree,system-ui,sans-serif}
 .jok{display:inline-block;color:var(--geel);font-size:15px;font-weight:600}
 .lijst{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px;width:100%;text-align:left}
 .lijst li>div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600;font-size:19px;overflow-wrap:anywhere}
-.lijst li>div:first-child b{font:400 30px/1 'Bowlby One',Impact,sans-serif}
+.lijst li>div:first-child b{font:900 30px/1 Figtree,system-ui,sans-serif}
 .balk{height:16px;border-radius:8px;background:var(--diep);margin-top:4px;overflow:hidden}
 .balk div{height:100%;border-radius:8px;background:var(--mint);animation:groei .8s ease-out}
 .lijst .top .balk div{background:var(--geel)}
@@ -150,7 +151,7 @@ body{font-size:20px}
 .klein #kaart{flex-direction:column;align-self:center;gap:10px;text-align:center}
 .klein #kaart svg{width:100%;max-width:300px}
 .klein #stand b{font-size:36px}
-.foto{width:min(100%,96vh);margin:0 auto 22px;aspect-ratio:12/5;border-radius:28px}
+.beeld #held{margin:0;border-radius:32px}.beeld #held img{--focus:70%}.beeld header{left:36px;right:36px;top:24px}
 .klein #inh{align-self:center}
 .vraag{font-size:clamp(30px,3.1vw,42px)}
 .opt{grid-template-columns:1fr 1fr;gap:14px}.opt>li>*{min-height:72px;border-radius:36px;font-size:21px}
@@ -178,7 +179,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 /* ---------- de vragen ----------
    d punt op de route, v vraag, o antwoorden met het goede antwoord vooraan, w weetje. De app husselt de antwoorden zelf. */
 const RONDES=[
-{id:'vertrek',n:'Voor vertrek',t:'Wat je over Australië moet weten voordat je in het vliegtuig stapt.',b:'banner-dieren',a:'Een kangoeroe, een koala en een kaketoe voor een rode rots',kl:['#014747','#015a58','#002f30'],q:[
+{id:'vertrek',n:'Voor vertrek',t:'Wat je over Australië moet weten voordat je in het vliegtuig stapt.',b:'reg-reis',a:'Een kangoeroe onder een eucalyptus',kl:['#014747','#015a58','#002f30'],q:[
 {d:0,v:'Wat is de hoofdstad van Australië?',o:['Canberra','Sydney','Melbourne','Perth'],w:'Sydney en Melbourne gunden elkaar de titel niet, dus kwam er een nieuwe stad tussenin. Het parlement verhuisde er in 1927 naartoe.'},
 {d:0,v:'Welke twee dieren staan op het wapen van Australië?',o:['Kangoeroe en emoe','Kangoeroe en koala','Emoe en kookaburra','Koala en vogelbekdier'],w:'Je kunt ze in Australië allebei ook gewoon op je bord krijgen.'},
 {d:0,v:'Tegen welk dier trok het Australische leger in 1932 met machinegeweren ten strijde?',o:['Emoes','Konijnen','Krokodillen','Dingo’s'],w:'Ze vraten de tarweoogst op. De emoes waren te snel en het leger droop af.'},
@@ -279,8 +280,8 @@ opzet:()=>[`<div class="breed">${S.mode==='teams'?`<fieldset><legend>Wie doen er
   <fieldset><legend>Rondes</legend><div class="kies vink">${RONDES.map(r=>`<button data-doe="ronde" data-x="${r.id}" aria-pressed="${S.ids.includes(r.id)}">${r.n}</button>`).join('')}</div><p class="hint">Tik op een ronde om die over te slaan.</p></fieldset>
   ${S.mode==='teams'?'<p>Geef elk team pen en papier. Lees de vragen voor of zet het scherm op tv. De antwoorden komen pas na elke ronde, dus iedereen kan meedoen.</p>':''}</div>`,
   knop('begin','Beginnen')],
-intro:()=>{const r=ronde(),foto=`<img class="foto" src="beeld/${r.b}.jpg" alt="${r.a}" width="1200" height="500">`,jk=S.teams.map((t,i)=>[t,i]).filter(([t])=>t.j<0||t.j===S.r);
-  return[foto+`<div class="mid"><h2>${r.n}</h2><p>${r.t}</p>${S.mode==='teams'&&S.ids.length>1&&jk.length?`<p style="margin-top:14px">Wie zet hier de joker in? Dan tellen de punten van deze ronde dubbel. Dat mag één keer per quiz.</p><div class="kies los">${jk.map(([t,i])=>`<button data-doe="joker" data-i="${i}" aria-pressed="${t.j===S.r}">${esc(naam(i))}</button>`).join('')}</div>`:''}</div>`,
+intro:()=>{const r=ronde(),jk=S.teams.map((t,i)=>[t,i]).filter(([t])=>t.j<0||t.j===S.r);
+  return[`<div class="mid"><h2>${r.n}</h2><p>${r.t}</p>${S.mode==='teams'&&S.ids.length>1&&jk.length?`<p style="margin-top:14px">Wie zet hier de joker in? Dan tellen de punten van deze ronde dubbel. Dat mag één keer per quiz.</p><div class="kies los">${jk.map(([t,i])=>`<button data-doe="joker" data-i="${i}" aria-pressed="${t.j===S.r}">${esc(naam(i))}</button>`).join('')}</div>`:''}</div>`,
   knop('eerste','Eerste vraag')]},
 vraag:()=>{const q=vraag(),l=S.q===7,s=S.mode==='solo',k=S.keus[ronde().id+S.q];
   return[kopV(q)+(s?lijst(q):S.mc?lijst(q,'lees'):'')+(k?`<p class="weet" role="status">${esc(q.w)}</p>`:'')+(!s&&S.sec?`<div id="tel"><div></div></div><p id="telT"></p>`:''),
@@ -306,12 +307,13 @@ let vorigScr='';
 function teken(){
   const s=S.scr,[h,k]=SCH[s](),anders=vorigScr!==s+S.r+'.'+S.q;
   document.body.dataset.scr=s;document.body.classList.toggle('klein',KLEIN.includes(s));
-  $('inh').innerHTML=h;$('knop').innerHTML=k;$('stop').hidden=s==='start'||s==='einde';
+  const beeld={start:['start','Een koala, een kaketoe en een kangoeroe voor een rode rots'],intro:[ronde()?.b,ronde()?.a],einde:['einde','Een pad naar zee bij zonsondergang']}[s];document.body.classList.toggle('beeld',!!beeld);
+  if(beeld){const i=document.querySelector('#held img'),u='beeld/'+beeld[0]+'.jpg';if(i.getAttribute('src')!==u){i.src=u;i.alt=beeld[1]}}
+  $('inh').innerHTML=h;if(meter){meter.disconnect();document.querySelectorAll('.mid h1,.mid h2,.mid p,.antw .kop').forEach(k=>meter.observe(k))}$('knop').innerHTML=k;$('stop').hidden=s==='start'||s==='einde';
   const bezig=!['start','opzet','einde'].includes(s);
   $('waar').textContent=s==='schat'?'Beslissende vraag':bezig&&s!=='intro'?ronde().n:bezig?`Ronde ${S.r+1} van ${S.ids.length}`:'';
   const d=dag(),nu=ROUTE.filter(p=>p[0]<=d),P=nu.at(-1),kl=S.ids.length&&!['start','opzet','einde'].includes(s)?ronde().kl:['#590d49','#6d1859','#3e0633'];
   ['--bg','--straal','--diep'].forEach((k,i)=>document.documentElement.style.setProperty(k,kl[i]));document.querySelector('meta[name=theme-color]').content=kl[2];
-  $('deel').setAttribute('d',nu.length>1||s==='start'?'M'+(s==='start'?ROUTE:nu).map(punt).join('L'):'');
   $('pin').style.opacity=P&&d<43?1:0;if(P)$('pin').style.transform=`translate(${punt(P).split(' ').map(v=>v+'px').join()})`;
   $('kaartT').textContent=d?'Kaart van Australië met de plek waar de vraag over gaat':'Kaart van Australië';$('tijd').textContent=s==='opzet'?S.ids.length*8+' vragen':s==='schat'?'Schatvraag':s==='punten'?'Punten tellen':`Vraag ${S.q+1} van 8`;
   $('nr').textContent=s==='opzet'?'De kaart reist met je mee':s==='schat'?'Wie zit er het dichtst bij?':s==='punten'?`Na ronde ${S.r+1} van ${S.ids.length}`:`Ronde ${S.r+1} van ${S.ids.length}`;
@@ -319,7 +321,12 @@ function teken(){
   vorigScr=s+S.r+'.'+S.q;
   document.body.style.setProperty('--knoppen',$('knop').children.length);hart();bewaar();if(s==='einde')feest();else feestUit();
 }
-const hart=()=>{document.body.classList.toggle('lang',document.documentElement.scrollHeight>innerHeight+2)};
+// Een kop die niet past, bijvoorbeeld door grote letters op de telefoon, krimpt tot hij past
+const pas=()=>{for(const k of document.querySelectorAll('.mid h1,.mid h2,.antw .kop,legend')){k.style.fontSize='';for(let i=0;i<4&&k.scrollWidth>k.clientWidth+1;i++)k.style.fontSize=parseFloat(k.style.fontSize||getComputedStyle(k).fontSize)*k.clientWidth/k.scrollWidth*.98+'px'}};
+document.fonts?.ready.then(()=>hart());
+// Grote letters gaan op een telefoon soms pas na het laden aan. Meet dan opnieuw.
+const meter=window.ResizeObserver&&new ResizeObserver(()=>pas());
+const hart=()=>{pas();document.body.classList.toggle('lang',document.documentElement.scrollHeight>innerHeight+2)};
 document.querySelector('#kaart svg').addEventListener('transitionend',hart);addEventListener('resize',hart);
 function bewaar(){if(['start','opzet'].includes(S.scr))return;schrijf('odb.spel',S.scr==='einde'?null:S)}
 
@@ -386,7 +393,6 @@ addEventListener('keydown',e=>{if(e.target.matches('input')||e.metaKey||e.ctrlKe
   const b=e.key==='ArrowRight'?document.querySelector('footer .ja'):e.key==='ArrowLeft'?document.querySelector('footer .nee:not(#k-nogeen)'):null;if(b){e.preventDefault();b.click()}});
 
 /* ---------- starten ---------- */
-$('heel').setAttribute('d','M'+ROUTE.map(punt).join('L'));
 snd();
 const begin=d=>{if(goedS(d?.S)){S=d.S;bewaard=goedS(d.B)?d.B:null}else{const o=lees('odb.spel',null);bewaard=goedS(o)?o:null}teken();start()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,B:bewaard}));hot?.ready?hot.ready(begin):begin(hot?.data??{});
