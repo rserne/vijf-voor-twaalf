@@ -2,8 +2,6 @@
 import { RONDES } from './vragen.js';
 
 const SECONDEN = 20; // de tijd per vraag
-// Het adres in een gedeelde uitslag. Op GitHub Pages is dat de pagina zelf, elders dit vaste adres.
-const ADRES = location.hostname.endsWith('.github.io') ? location.origin + location.pathname : 'https://rserne.github.io/vijf-voor-twaalf/';
 const LETTERS = 'ABCDEF';
 
 const $ = id => document.getElementById(id);
@@ -297,14 +295,14 @@ function beantwoord(tekst) {
 // Opent het deelvenster van de telefoon. Kan dat niet, dan gaat de uitslag naar het klembord.
 async function deel(knop) {
   const { goed, totaal, ms } = uitslag();
-  const text = `Ik had ${goed} van de ${totaal} vragen goed in Ondersteboven, de quiz over onze reis door Australië. Ik deed er ${duur(ms)} over. Doe jij het beter?`;
+  const text = `Ik had ${goed} van de ${totaal} vragen goed in Ondersteboven, de quiz over onze reis door Australië. Ik deed er ${duur(ms)} over.`;
   try {
-    return await navigator.share({ text, url: ADRES });
+    return await navigator.share({ text });
   } catch (fout) {
     if (fout.name === 'AbortError') return; // zelf weggetikt
   }
   try {
-    await navigator.clipboard.writeText(`${text} ${ADRES}`);
+    await navigator.clipboard.writeText(text);
     knop.textContent = 'Uitslag gekopieerd';
   } catch {
     knop.textContent = 'Delen lukt hier niet';

@@ -29,7 +29,7 @@ Er is geen bouwstap en er zijn geen bibliotheken. Een lopend spel staat in de br
 
 ## Aanpassen
 
-De tijd per vraag staat bovenin `app.js`, in `SECONDEN`. Verandert het adres van de quiz, pas dan ook `ADRES` in `app.js` en `og:image` in `index.html` aan.
+De tijd per vraag staat bovenin `app.js`, in `SECONDEN`. Verandert het adres van de quiz, pas dan ook `og:image` in `index.html` aan.
 
 ## Een nieuwe versie uitbrengen
 
