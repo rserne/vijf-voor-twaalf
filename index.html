@@ -3,415 +3,55 @@
 <head>
 <meta charset="utf-8">
 <title>Ondersteboven</title>
-<meta name="claude:search" content="Australiëquiz, een pubquiz in het Nederlands met zes rondes van acht vragen over Australië, langs een route door alle streken. Teams spelen samen in de kamer en schrijven hun antwoorden op papier, of je speelt alleen. Een kleine kaart van Australië toont per vraag over welke plek die gaat, met puntentelling, joker, tussenstand en vuurwerk. Kleurige, geometrische illustraties.">
-<meta name="versie" content="5">
-<meta name="description" content="Een quiz over Australië, met teams of alleen.">
+<meta name="claude:search" content="Australiëquiz in feestelijke pubquizstijl, in het Nederlands, met zes rondes van acht vragen over Australië. Teams spelen samen in de kamer en schrijven hun antwoorden op papier, of je speelt alleen. Een medaillon met lampjes en een feesthoed toont bij elke ronde een kleurige illustratie, met puntentelling, joker, tussenstand en vuurwerk.">
+<meta name="description" content="Een feestelijke pubquiz over Australië, met teams of alleen.">
+<meta name="versie" content="6">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#590d49">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/koala-192.png">
-<link rel="apple-touch-icon" href="icons/koala-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#004650">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ondersteboven">
-<style>
-@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:dark;--bg:#590d49;--straal:#6d1859;--diep:#3e0633;--wit:#fffaf0;--ink:#33052b;--geel:#ffbe1a;--rood:#ff6a4a;--mint:#6fdbe0}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-html{background:var(--bg);transition:background-color .6s}
-@media (display-mode:standalone){html,body{height:100vh}}
-body{margin:0;color:var(--wit);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,.kop{font:900 31px/1.14 Figtree,system-ui,sans-serif;margin:0;letter-spacing:-.022em;text-wrap:balance}
-p{margin:0}
-button,input{font:600 17px/1.2 Figtree,system-ui,sans-serif;color:inherit}
-button{background:none;border:0;min-height:48px;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--geel);outline-offset:3px}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/feest-192.png">
+<link rel="apple-touch-icon" href="icons/feest-180.png">
+<link rel="stylesheet" href="app.css">
 </head>
-<body data-scr="start">
+<body>
+<canvas id="vuurwerk" aria-hidden="true"></canvas>
 
-<style>
-#straal{position:fixed;inset:0;height:var(--scherm,auto);z-index:-1;background:linear-gradient(63deg,transparent 64%,var(--straal) 64.1%)}
-#vuur{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#blad{position:relative;z-index:1;min-height:100%;max-width:1180px;margin:0 auto;display:grid;grid-template-rows:auto auto 1fr auto;padding:calc(8px + env(safe-area-inset-top)) 20px 4px}
-header{display:flex;align-items:center;gap:4px;min-height:48px}
-#waar{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header button{padding:0 10px}
-#snd{width:48px;display:grid;place-items:center}
-#snd svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#kaart{display:flex;align-items:center;justify-content:center;gap:18px}
-#kaart svg{display:block;width:min(80vw,40vh,340px);height:auto;overflow:visible;transition:width .45s cubic-bezier(.3,1.3,.5,1)}
-#pin{transition:transform .9s cubic-bezier(.4,1.1,.5,1),opacity .3s}
-/* start, ronde en slot openen met een beeld in een kader, altijd in zijn geheel en onder de knoppen */
-#held{display:none}
-.beeld #kaart{display:none}.beeld #held{display:grid;place-items:center;container-type:size;margin-top:10px}
-#held img{display:block;width:min(100cqw,110cqh);height:auto;aspect-ratio:890/809;border-radius:30px}
-.beeld #blad{grid-template-rows:auto minmax(190px,1fr) auto auto}
-#stand{display:none}
-body:not(.klein){--vrij:calc(var(--scherm,100vh) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-[data-scr=stand] #kaart svg{width:max(120px,min(80vw,340px,(var(--vrij) - 540px)/.94))}
-/* tijdens een ronde staat de kaart klein naast het vraagnummer */
-.klein #kaart{justify-content:flex-start;padding:4px 0 10px}
-.klein #kaart svg{width:104px}
-.klein #stand{display:block}
-#stand b{display:block;font:900 22px/1.2 Figtree,system-ui,sans-serif}
-</style>
-<div id="straal" aria-hidden="true"></div>
-<canvas id="vuur" aria-hidden="true"></canvas>
 <div id="blad">
-<header>
-<span id="waar"></span>
-<button id="stop" hidden>Stoppen</button>
-<button id="snd" aria-label="Geluid uitzetten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="aan" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="uit" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
-</header>
-<div id="held"><img alt="" width="890" height="809"></div>
-<div id="kaart">
-<svg viewBox="-106 -98 212 196" role="img" aria-labelledby="kaartT"><title id="kaartT">Kaart van Australië</title>
-<clipPath id="landk"><path d="M99.9 8.2L81.5 57.8L71.2 60.1L63.9 66.9L56.3 59.9L49.6 65.1L33.9 59.9L28.4 45.8L22.9 47.1L22.4 39L16.4 45L20.9 30.1L10.2 43.3L3.2 29.9L-12.3 24.1L-38.3 28.5L-51.9 38L-68.6 37.9L-79.9 44.2L-87.9 42.5L-92.8 39.5L-89.3 25.2L-101.9 -5.7L-98.6 -3.9L-100.5 -9L-96.7 -5.1L-100.7 -15.5L-97.7 -29.8L-97.1 -26.4L-84.3 -36.7L-62.9 -42.5L-56.2 -56.8L-53 -60.3L-50.1 -54.2L-49.9 -61.5L-44.1 -60.5L-45.7 -65.6L-37.7 -74L-30.7 -73.7L-27.6 -66.5L-25.1 -69.6L-19.8 -67.5L-14.9 -82.7L-4.4 -84.4L-8.2 -89.7L7.1 -84L11.6 -86.1L12.4 -82.8L14.7 -85.4L16.7 -83.2L9.2 -68.7L34.5 -53.6L44.6 -92.4L50.7 -72L58.3 -68.6L63.8 -46L75.6 -38.7L80.4 -26.7L84.9 -27.1L96.4 -9.9ZM73.6 83.5L71.6 89.5L68.3 87.3L66.2 91.9L62.1 91.5L55.1 77.2L72 76.1Z"/></clipPath>
-<path d="M99.9 8.2L81.5 57.8L71.2 60.1L63.9 66.9L56.3 59.9L49.6 65.1L33.9 59.9L28.4 45.8L22.9 47.1L22.4 39L16.4 45L20.9 30.1L10.2 43.3L3.2 29.9L-12.3 24.1L-38.3 28.5L-51.9 38L-68.6 37.9L-79.9 44.2L-87.9 42.5L-92.8 39.5L-89.3 25.2L-101.9 -5.7L-98.6 -3.9L-100.5 -9L-96.7 -5.1L-100.7 -15.5L-97.7 -29.8L-97.1 -26.4L-84.3 -36.7L-62.9 -42.5L-56.2 -56.8L-53 -60.3L-50.1 -54.2L-49.9 -61.5L-44.1 -60.5L-45.7 -65.6L-37.7 -74L-30.7 -73.7L-27.6 -66.5L-25.1 -69.6L-19.8 -67.5L-14.9 -82.7L-4.4 -84.4L-8.2 -89.7L7.1 -84L11.6 -86.1L12.4 -82.8L14.7 -85.4L16.7 -83.2L9.2 -68.7L34.5 -53.6L44.6 -92.4L50.7 -72L58.3 -68.6L63.8 -46L75.6 -38.7L80.4 -26.7L84.9 -27.1L96.4 -9.9ZM73.6 83.5L71.6 89.5L68.3 87.3L66.2 91.9L62.1 91.5L55.1 77.2L72 76.1Z" fill="#f4452b" stroke="#f4452b" stroke-width="3" stroke-linejoin="round"/><g clip-path="url(#landk)"><path d="M-110-100H20L-60 100H-110Z" fill="#ff7a33"/><path d="M110-100V20L10 100H110Z" fill="#cf2f3a"/></g>
-<g id="pin"><circle r="17" fill="#fffaf0"/><circle r="9" fill="#33052b"/></g>
-</svg>
-<div id="stand"><b id="tijd"></b><span id="nr"></span></div>
+  <header>
+    <span id="waar"></span>
+    <button id="stoppen" hidden>Stoppen</button>
+    <button id="geluid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="aan" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="uit" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+
+  <div id="top">
+    <!-- Het medaillon, een beeld met een rand van lampjes en een feesthoed -->
+    <svg id="medaillon" viewBox="-112 -150 224 266" role="img">
+      <clipPath id="rond"><circle r="83"/></clipPath>
+      <clipPath id="hoed"><path d="M-29 4 0-50 29 4Q0 14-29 4Z"/></clipPath>
+      <circle class="schaduw" cy="7" r="104"/>
+      <circle class="rand" r="104"/>
+      <circle class="lampjes" r="93.5"/>
+      <circle class="lampjes om" r="93.5"/>
+      <image id="beeld" x="-83" y="-83" width="166" height="166" clip-path="url(#rond)"/>
+      <g transform="rotate(17) translate(0 -96)">
+        <g clip-path="url(#hoed)"><path class="hoed" d="M-32-52h64v66h-64Z"/><path class="streep" d="M-40-6 40-34v14L-40 8ZM-40 22 40-6V8l-80 28ZM-40-34l80-28v14l-80 28Z"/></g>
+        <circle class="pompon" cy="-51" r="8"/>
+      </g>
+    </svg>
+    <div id="stand"><b></b><span></span></div>
+  </div>
+
+  <main id="inhoud" tabindex="-1"></main>
+  <footer id="knoppen"></footer>
 </div>
 
-<style>
-#inh{padding:10px 0 20px;width:100%}
-.mid{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
-.mid h1{font-size:clamp(34px,10.8vw,84px);line-height:1.02;letter-spacing:-.035em}
-.mid>*{max-width:100%}
-[data-scr=start] #inh{padding:26px 0 22px}[data-scr=intro] #inh,[data-scr=einde] #inh,[data-scr=stand] #inh{padding-top:22px}[data-scr=start] .mid{gap:20px}[data-scr=start] .mid p{line-height:1.55}[data-scr=start] footer{gap:14px}
-.mid h2{font-size:clamp(32px,9vw,56px);line-height:1.05}
-.mid p{max-width:34em;text-wrap:balance}
-.vraag{font-weight:600;font-size:clamp(24px,6.3vw,29px);line-height:1.24;text-wrap:pretty}
-.emo{font-size:clamp(50px,15vw,92px);line-height:1.15;margin:0 0 8px;letter-spacing:.06em}
-.opt{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
-.opt>li>*{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:9px 16px 9px 9px;border-radius:29px;background:var(--wit);color:var(--ink);text-align:left;font-weight:600;line-height:1.2}
-.opt i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--mint);font:900 21px/1 Figtree,system-ui,sans-serif}
-.opt .goed{background:var(--geel)}.opt .goed i{background:var(--wit)}
-.opt .fout{background:var(--rood);color:#2b0500}.opt .fout i{background:var(--wit)}
-.opt .weg{opacity:.45}
-.opt em{margin-left:auto;font-style:normal;font-weight:500;font-size:15px;white-space:nowrap}
-button:disabled{cursor:default;opacity:1}
-.antw{margin-top:20px;padding:18px 20px 20px;border-radius:24px;background:var(--geel);color:var(--ink)}
-.antw .kop{font-size:clamp(23px,6.4vw,38px);line-height:1.2}
-.antw p,.weet{margin-top:8px}
-.weet{scroll-margin-bottom:120px;margin-top:16px;padding-left:16px;border-left:4px solid var(--geel)}
-#tel{height:10px;border-radius:5px;background:var(--diep);margin-top:22px;overflow:hidden}
-#tel div{height:100%;background:var(--geel);transform-origin:left}
-#telT{margin-top:6px;font-variant-numeric:tabular-nums}
-</style>
-<main id="inh" tabindex="-1" style="outline:0"></main>
+<div id="update" role="status" hidden><span>Er is een nieuwe versie.</span><button>Bijwerken</button></div>
 
-<style>
-fieldset{border:0;margin:0 0 26px;padding:0}
-legend{font:900 25px/1.1 Figtree,system-ui,sans-serif;padding:0;margin-bottom:10px}
-.rij{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.rij input{flex:1;height:52px;border:0;border-radius:26px;padding:0 20px;background:var(--wit);color:var(--ink)}
-.rij input::placeholder{color:#7d5a75}
-.rond{width:48px;height:48px;border-radius:50%;background:var(--diep);font-size:25px;line-height:1;flex:none}
-.rond:disabled{opacity:.35}
-.link{text-decoration:underline;text-underline-offset:4px;padding:0 4px}
-.kies{display:flex;flex-wrap:wrap;gap:8px}
-.kies button{padding:0 18px;border-radius:24px;background:var(--diep)}
-.kies [aria-pressed=true]{background:var(--wit);color:var(--ink)}
-.kies.los{justify-content:center}
-.hint{margin-top:8px;font-size:15px}
-.vink [aria-pressed=true]::before{content:"✓";margin-right:9px}
-.punt{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:2px solid var(--diep)}
-.punt>b{font-size:20px;overflow-wrap:anywhere}
-.step{display:flex;align-items:center;gap:6px}
-.step output{width:46px;text-align:center;font:900 32px/1 Figtree,system-ui,sans-serif}
-.jok{display:inline-block;color:var(--geel);font-size:15px;font-weight:600}
-.lijst{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px;width:100%;text-align:left}
-.lijst li>div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600;font-size:19px;overflow-wrap:anywhere}
-.lijst li>div:first-child b{font:900 30px/1 Figtree,system-ui,sans-serif}
-.balk{height:16px;border-radius:8px;background:var(--diep);margin-top:4px;overflow:hidden}
-.balk div{height:100%;border-radius:8px;background:var(--mint);animation:groei .8s ease-out}
-.lijst .top .balk div{background:var(--geel)}
-@keyframes groei{from{width:0}}
-footer{display:flex;gap:10px;position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom));max-width:620px;width:100%;margin:0 auto}
-footer button{border-radius:29px;min-height:58px;padding:0 22px;font-size:18px;box-shadow:0 5px 0 rgba(20,0,16,.5);transition:transform .09s,box-shadow .09s}
-footer button:active{transform:translateY(5px);box-shadow:none}
-.ja{background:var(--geel);color:var(--ink);flex:1}
-.nee{background:var(--diep);color:var(--wit)}
-.lang footer{max-width:none;margin:0 -20px;width:auto;padding-inline:max(20px,50% - 310px);background:var(--bg)}
-[data-scr=start] footer{flex-direction:column}[data-scr=start] footer button{flex:none}
-[data-scr=start] .wit{background:var(--wit);color:var(--ink)}
-/* op een tv of laptop staat de kaart links en de vraag rechts */
-@media(min-width:900px){
-body{font-size:20px}
-.klein #blad{grid-template:auto 1fr auto/minmax(240px,320px) 1fr;column-gap:56px}
-.klein header,.klein footer{grid-column:1/-1}
-.klein #kaart{flex-direction:column;align-self:center;gap:10px;text-align:center}
-.klein #kaart svg{width:100%;max-width:300px}
-.klein #stand b{font-size:36px}
-.klein #inh{align-self:center}
-.vraag{font-size:clamp(30px,3.1vw,42px)}
-.opt{grid-template-columns:1fr 1fr;gap:14px}.opt>li>*{min-height:72px;border-radius:36px;font-size:21px}
-.breed{max-width:760px;margin:0 auto}
-.breed .lijst{font-size:20px}
-}
-</style>
-<footer id="knop"></footer>
-</div>
-
-<style>
-#nieuw{position:fixed;z-index:5;left:16px;right:16px;top:calc(62px + env(safe-area-inset-top));max-width:420px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 20px;border-radius:30px;background:var(--wit);color:var(--ink);box-shadow:0 5px 0 rgba(20,0,16,.5);font-weight:600;line-height:1.25}
-#nieuw span{flex:1}
-#nieuw button{background:var(--geel);border-radius:24px;padding:0 18px}
-</style>
-<div id="nieuw" role="status" hidden><span>Er is een nieuwe versie.</span><button id="bij">Bijwerken</button></div>
-
-<script>
-{
-// Een iPhone geeft een app op het beginscherm te weinig hoogte. Vul daar het hele scherm.
-const vul=()=>{const h=navigator.standalone&&innerWidth===screen.width&&screen.height-innerHeight<120?screen.height+'px':'',d=document.documentElement;
-  d.style.height=document.body.style.height=h;h?d.style.setProperty('--scherm',h):d.style.removeProperty('--scherm')};
-vul();addEventListener('resize',vul);
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-/* ---------- de vragen ----------
-   d punt op de route, v vraag, o antwoorden met het goede antwoord vooraan, w weetje. De app husselt de antwoorden zelf. */
-const RONDES=[
-{id:'vertrek',n:'Voor vertrek',t:'Wat je over Australië moet weten voordat je in het vliegtuig stapt.',b:'reg-reis',a:'Een kangoeroe onder een eucalyptus',kl:['#014747','#015a58','#002f30'],q:[
-{d:0,v:'Wat is de hoofdstad van Australië?',o:['Canberra','Sydney','Melbourne','Perth'],w:'Sydney en Melbourne gunden elkaar de titel niet, dus kwam er een nieuwe stad tussenin. Het parlement verhuisde er in 1927 naartoe.'},
-{d:0,v:'Welke twee dieren staan op het wapen van Australië?',o:['Kangoeroe en emoe','Kangoeroe en koala','Emoe en kookaburra','Koala en vogelbekdier'],w:'Je kunt ze in Australië allebei ook gewoon op je bord krijgen.'},
-{d:0,v:'Tegen welk dier trok het Australische leger in 1932 met machinegeweren ten strijde?',o:['Emoes','Konijnen','Krokodillen','Dingo’s'],w:'Ze vraten de tarweoogst op. De emoes waren te snel en het leger droop af.'},
-{d:0,v:'Welke vorm hebben de keutels van een wombat?',o:['Blokjes','Spiralen','Ringen','Sterretjes'],w:'Ze rollen niet weg, en dat komt goed uit als je er je territorium mee afbakent.'},
-{d:0,v:'Wat heeft een Australiër aan als hij op zijn thongs loopt?',o:['Teenslippers','Kniekousen','Laarzen','Klompen'],w:'Bij ons denkt men bij een thong aan iets heel anders.'},
-{d:0,v:'Waar is Vegemite van gemaakt?',o:['Gistextract','Gedroogd vlees','Dadels','Zwarte olijven'],w:'Het is een restproduct van het bierbrouwen. Smeer het heel dun.'},
-{d:0,v:'Hoeveel keer past Nederland ongeveer in Australië?',o:['185 keer','45 keer','95 keer','320 keer'],w:'In dat enorme land wonen maar zo’n 28 miljoen mensen, de meeste vlak langs de kust.'},
-{d:0,v:'Welk dier legt eieren en geeft zijn jongen daarna melk?',o:['Het vogelbekdier','De wombat','De quokka','De buidelduivel'],w:'De echidna, een soort mierenegel, kan het ook. Verder kan geen enkel zoogdier dit.'}]},
-{id:'noorden',n:'Het hoge noorden',t:'Van het rif bij Cairns naar Arnhemland, Darwin en Kakadu.',b:'reg-voorreis',a:'Een rode rugzak met een kaart en een kompas',kl:['#025469','#04657c','#013a49'],q:[
-{d:3,v:'Hoe lang is het Great Barrier Reef ongeveer?',o:['2.300 kilometer','800 kilometer','1.500 kilometer','4.600 kilometer'],w:'Het is het grootste koraalrif ter wereld en bestaat uit bijna 3.000 losse riffen.'},
-{d:4,v:'Wat is er zo bijzonder aan een kangoeroesoort op de Atherton Tablelands?',o:['Hij klimt in bomen','Hij heeft geen staart','Hij graaft tunnels','Hij eet vis'],w:'De Lumholtz-boomkangoeroe leeft hoog in het regenwoud achter Cairns. In het donker heb je de meeste kans om er een te zien.'},
-{d:5,v:'Waarvoor werd het afgelegen stadje Nhulunbuy in de jaren zestig gebouwd?',o:['Een bauxietmijn','Een legerbasis','De parelvisserij','Een gevangenis'],w:'Je komt er alleen met het vliegtuig of over een stoffige, onverharde weg van elf uur rijden.'},
-{d:6,v:'Waarop stuurden de Yolŋu uit Yirrkala in 1963 hun protest tegen de mijnbouw naar het parlement?',o:['Boombast','Kangoeroehuid','Een didgeridoo','Schelpen'],w:'Deze bark petitions waren het begin van de strijd om landrechten in Australië.'},
-{d:7,v:'Tijdens welke feestdagen verwoestte de cycloon Tracy in 1974 de stad Darwin?',o:['Kerst','Pasen','Oud en nieuw','Pinksteren'],w:'Het grootste deel van de huizen was weg. Darwin werd bijna helemaal opnieuw opgebouwd.'},
-{d:8,v:'Waarom verzamelen krokodillen zich als het vloed wordt bij de oversteek Cahills Crossing?',o:['Ze vangen er vis','Ze leggen er eieren','Ze warmen er op','Ze schuilen voor buffels'],w:'De vis spoelt met het water over de weg. Vaak liggen er tien of meer krokodillen tegelijk.'},
-{d:9,v:'Hoe heet de stijl van rotsschilderingen waarbij je ook de graten en organen van een vis ziet?',o:['Röntgenstijl','Schaduwstijl','Droomstijl','Spiegelstijl'],w:'Op de rotsen bij Ubirr in Kakadu zie je er prachtige voorbeelden van.'},
-{d:13,v:'Waarom staan de termietenheuvels in Litchfield allemaal in dezelfde richting?',o:['Zo worden ze niet te heet','Zo waaien ze niet om','Zo loopt regen eraf','Zo blijven slangen weg'],w:'Ze staan van noord naar zuid, met de smalle kant naar de middagzon. Zo’n heuvel kan honderd jaar oud worden.'}]},
-{id:'oosten',n:'Sydney en Tasmanië',t:'Van het Opera House naar de pinguïns en de zeekliffen.',b:'reg-nsw',a:'Het Opera House en de Harbour Bridge in Sydney',kl:['#01327e','#034097','#01235a'],q:[
-{d:16,v:'Welke bijnaam heeft de Harbour Bridge in Sydney?',o:['De kleerhanger','De regenboog','De walvisrib','De tandenborstel'],w:'Je ziet het meteen aan de vorm. De brug ging in 1932 open.'},
-{d:16,v:'Wat schilde architect Jørn Utzon volgens zijn eigen verhaal toen hij bedacht hoe hij het dak van het Opera House kon bouwen?',o:['Een sinaasappel','Een ei','Een ui','Een kokosnoot'],w:'Alle schelpen blijken uit dezelfde bol te snijden. Utzon heeft het gebouw nooit af gezien.'},
-{d:17,v:'Wat was tot het begin van de twintigste eeuw verboden op de stranden van Sydney?',o:['Overdag zwemmen','Muziek maken','Honden uitlaten','IJs eten'],w:'Het gold als onfatsoenlijk. Toen het verbod verdween, kwamen in Bondi al snel de eerste strandwachten.'},
-{d:18,v:'Waaraan danken de Blue Mountains hun naam?',o:['Nevel van eucalyptusolie','Blauwe leisteen','Een zee van bloemen','Een ontdekker die Blue heette'],w:'De olie verdampt uit de bladeren en kleurt de lucht boven het dal blauw.'},
-{d:19,v:'De zee was te ruw voor een landing. Hoe nam Abel Tasman Tasmanië in 1642 toch in bezit?',o:['Een timmerman zwom met een vlag naar de kust','Hij schoot een vlag met een kanon aan land','Hij liet een fles met een brief aanspoelen','Hij stuurde een hond met een halsband'],w:'Timmerman Pieter Jacobsz zette een paal in de grond en zwom weer terug.'},
-{d:20,v:'Wat voor dier was de uitgestorven Tasmaanse tijger eigenlijk?',o:['Een buideldier','Een katachtige','Een hondachtige','Een marterachtige'],w:'Hij dankte zijn naam aan de strepen op zijn rug. De laatste die we kennen, stierf in 1936 in de dierentuin van Hobart.'},
-{d:21,v:'Waaraan dankt de Bay of Fires op Tasmanië zijn naam?',o:['Kampvuren op het strand','De oranje rotsen','Een oude vuurtoren','Een brandend schip'],w:'Kapitein Furneaux zag in 1773 de vuren van de Palawa. De rotsen zijn oranje door korstmos.'},
-{d:23,v:'Waarmee bewaakten de Britten de smalle landengte bij de strafkolonie Port Arthur?',o:['Een rij kettinghonden','Een gracht met haaien','Een zwerm ganzen','Een muur van glas'],w:'Gevangene William Hunt probeerde erlangs te springen in een kangoeroevel. Hij gaf zich over toen de bewakers op het dier wilden schieten.'}]},
-{id:'zuiden',n:'Druiven en kliffen',t:'Van Adelaide over de Great Ocean Road naar Melbourne.',b:'reg-vic',a:'De Twelve Apostles in zee',kl:['#014152','#035267','#002c38'],q:[
-{d:24,v:'Welke groep werd wel naar Sydney en Hobart gestuurd, maar niet naar Adelaide?',o:['Dwangarbeiders','Vrouwen','Boeren','Soldaten'],w:'Zuid-Australië begon in 1836 als vrije kolonie, en daar zijn ze er nog steeds trots op.'},
-{d:25,v:'Wat mochten vrouwen in Zuid-Australië vanaf 1894 als eersten ter wereld?',o:['Zich verkiesbaar stellen voor het parlement','Een eigen bedrijf beginnen','Studeren aan de universiteit','Zelf een scheiding aanvragen'],w:'In Nieuw-Zeeland mochten vrouwen een jaar eerder al stemmen, maar nog niet zelf de politiek in.'},
-{d:26,v:'Van welk uitgestorven roofdier vonden onderzoekers skeletten in de grotten van Naracoorte?',o:['De buidelleeuw','De sabeltandtijger','De holenbeer','De reuzenhyena'],w:'Hij had naar verhouding een van de sterkste beten van alle zoogdieren en een lange klauw aan zijn duim.'},
-{d:26,v:'Welke druif maakte de wijnstreek Coonawarra beroemd?',o:['Cabernet Sauvignon','Pinot Noir','Riesling','Tempranillo'],w:'Het geheim zit in de rode grond, de terra rossa. Die krijgt zijn kleur van het ijzer in de bodem.'},
-{d:28,v:'De krater van Tower Hill was kaalgekapt. Waaraan zagen ze in de jaren zestig welke bomen er terug moesten komen?',o:['Een schilderij uit 1855','Een dagboek van Cook','Een oude luchtfoto','Een kaart van Tasman'],w:'Eugene von Guérard schilderde zo precies dat botanici de soorten bomen konden herkennen.'},
-{d:29,v:'Wie legden de Great Ocean Road aan?',o:['Soldaten die terugkwamen uit de oorlog','Dwangarbeiders uit Engeland','Goudzoekers zonder werk','Nederlandse emigranten'],w:'De weg is een eerbetoon aan hun kameraden die in de Eerste Wereldoorlog sneuvelden.'},
-{d:30,v:'In welke stad zat het Australische parlement tot 1927?',o:['Melbourne','Sydney','Adelaide','Brisbane'],w:'Het bleef er ruim een kwart eeuw. Daarna was de nieuwe hoofdstad eindelijk klaar.'},
-{d:30,v:'Waarvoor krijgt Melbourne elk jaar in november een vrije dag?',o:['Een paardenrace','Een tennisfinale','Een roeiwedstrijd','Een barbecuefeest'],w:'De Melbourne Cup heet the race that stops a nation, de race die een heel land stillegt.'}]},
-{id:'midden',n:'Rode aarde, blauw water',t:'Van Uluru en Alice Springs naar het Great Barrier Reef.',b:'reg-red',a:'Uluru bij zonsondergang',kl:['#590d49','#6d1859','#3e0633'],q:[
-{d:31,v:'Hoeveel vroeger is het in oktober bij Uluru dan in Melbourne?',o:['Anderhalf uur','Een half uur','Een uur','Twee uur'],w:'Het Noordelijk Territorium loopt een half uur uit de pas en doet niet aan zomertijd.'},
-{d:31,v:'Hoe hoog steekt Uluru boven de woestijn uit?',o:['348 meter','148 meter','248 meter','548 meter'],w:'Dat is hoger dan de Eiffeltoren. Het grootste deel van de rots zit nog onder de grond.'},
-{d:31,v:'Sinds welk jaar mag niemand Uluru meer beklimmen?',o:['2019','1985','1999','2009'],w:'Voor de Anangu is de rots heilig. In 1985 kregen zij Uluru terug, en precies 34 jaar later ging het klimpad dicht.'},
-{d:32,v:'Van welk dier leeft in Australië de grootste wilde populatie ter wereld?',o:['De kameel','Het schaap','De ezel','De bizon'],w:'Ze droegen in de negentiende eeuw vracht door de woestijn. Toen er auto’s kwamen, lieten de eigenaren ze los.'},
-{d:32,v:'Naar wie is Alice Springs vernoemd?',o:['De vrouw van een telegraafbaas','De dochter van een gouverneur','Een beroemde kameel','De eerste cafébazin'],w:'Haar man Charles Todd leidde de aanleg van de telegraaflijn dwars door het continent. De lijn was in 1872 klaar.'},
-{d:35,v:'Wat gooide James Cook in 1770 overboord toen zijn schip vastliep op het Great Barrier Reef?',o:['Kanonnen','De biervoorraad','Een kist met goud','Zijn bed'],w:'Bijna tweehonderd jaar later vond een expeditie ze terug op het rif.'},
-{d:35,v:'Welk woord leerde Cook in die weken van de Guugu Yimithirr?',o:['Kangoeroe','Boemerang','Koala','Dingo'],w:'Zij noemden een springend dier gangurru.'},
-{d:36,v:'Voor welke grote vogel moet je in het Daintree-regenwoud uit de buurt blijven?',o:['De kasuaris','De pelikaan','De kookaburra','De brolga'],w:'Hij heeft een blauwe nek, een helm op zijn kop en een klauw als een dolk.'}]},
-{id:'westen',n:'Het verre westen',t:'Van Perth en Rottnest Island naar de Pinnacles.',b:'reg-wa',a:'Een boei en een golf voor een ondergaande zon',kl:['#8e0f45','#a31a53','#620530'],q:[
-{d:37,v:'Welke buitenlandse stad ligt dichter bij Perth dan Sydney?',o:['Jakarta','Auckland','Tokio','Mumbai'],w:'Naar Jakarta is het hemelsbreed zo’n 3.000 kilometer, naar Sydney bijna 3.300.'},
-{d:37,v:'Welke dieren zag Willem de Vlamingh in 1697 op de rivier bij Perth, terwijl Europa dacht dat ze niet bestonden?',o:['Zwarte zwanen','Vliegende vissen','Witte dolfijnen','Rode pelikanen'],w:'De rivier heet nog altijd Swan River, en de zwarte zwaan staat op de vlag van West-Australië.'},
-{d:38,v:'Van welk Nederlands schip liggen de resten in een museum in Fremantle?',o:['De Batavia','De Halve Maen','De Amsterdam','De Zeven Provinciën'],w:'Het schip verging in 1629. Een nagebouwde Batavia ligt in Lelystad.'},
-{d:38,v:'Wat kwam in 2008 over 3.200 kilometer weg naar Kings Park in Perth?',o:['Een baobab','Een walvisskelet','Een rotsblok van Uluru','Een houten kerk'],w:'De boom heet Gija Jumulu en komt uit de Kimberley, in het noorden.'},
-{d:38,v:'Hoe ontkwamen zes Ierse gevangenen in 1876 uit Fremantle?',o:['Met een Amerikaans walvisschip','Met een luchtballon','Verkleed als nonnen','Door een tunnel naar zee'],w:'Een Britse stoomboot haalde ze in, maar durfde niet te schieten op een schip met de Amerikaanse vlag.'},
-{d:39,v:'Waar zag Willem de Vlamingh de quokka’s van Rottnest Island voor aan?',o:['Ratten','Konijnen','Biggen','Vossen'],w:'Hij noemde het eiland ’t Eylandt ’t Rottenest. Nu komen mensen er juist voor een selfie met een quokka.'},
-{d:40,v:'Waaruit bestaan de Pinnacles, de pilaren in de woestijn boven Perth?',o:['Kalksteen van oude schelpen','Versteende bomen','Gestolde lava','Zout uit een binnenzee'],w:'De wind blies het losse zand weg en de pilaren bleven staan.'},
-{d:42,v:'Wat liet Dirk Hartog in 1616 achter op de Australische kust, dat nu in het Rijksmuseum hangt?',o:['Een tinnen bord','Een koperen kompas','Een houten kruis','Een scheepsbel'],w:'Het is het oudste Europese voorwerp dat in Australië is gevonden. Daarvoor hoef je dus niet meer te vliegen.'}]}];
-const SCHAT=[{v:'Hoeveel kilometer is het hemelsbreed van Amsterdam naar Sydney?',a:'16.640 kilometer',w:'Afgerond op tien kilometer. Met een overstap in Singapore vlieg je nog wat verder.'},
-{v:'Hoeveel tegels liggen er op het dak van het Opera House in Sydney?',a:'1.056.006',w:'Ze komen uit Zweden.'}];
-/* de route over de kaart, per punt het nummer, de lengte- en de breedtegraad */
-const ROUTE=[[2,151.2,-33.9],[3,145.8,-16.9],[4,145.6,-17.3],[5,136.8,-12.2],[6,136.9,-12.3],[7,130.8,-12.5],[8,133,-12.4],[9,132.8,-12.7],[12,132.4,-14.4],[13,130.8,-13.2],[14,130.8,-12.5],[15,151.2,-33.9],[18,150.3,-33.7],[19,147.1,-41.4],[20,146,-41.7],[21,148.3,-41.9],[22,147.3,-42.9],[23,148,-43.2],[24,138.6,-34.9],[26,140.8,-37.8],[27,142.5,-37.2],[28,142.5,-38.4],[29,143.4,-38.8],[30,145,-37.8],[31,131,-25.3],[32,133.9,-23.7],[34,145.8,-16.9],[35,146.2,-16.6],[36,145.5,-16.1],[37,115.9,-31.9],[39,115.5,-32],[40,115.2,-30.6],[41,115.9,-31.9],[42,113.1,-25.9]];
-
-/* ---------- toestand ---------- */
-const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},schrijf=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const nieuw=()=>({v:1,scr:'start',mode:'teams',ids:RONDES.map(r=>r.id),mc:true,sec:0,teams:[{n:'',s:[],j:-1},{n:'',s:[],j:-1}],r:0,q:0,open:false,keus:{},schat:0,win:-1});
-let S=nieuw(),bewaard=null,geluid=lees('odb.geluid',true);
-const goedS=o=>o&&o.v===1&&Array.isArray(o.teams)&&Array.isArray(o.ids)&&o.ids.length&&o.ids.every(i=>RONDES.some(r=>r.id===i));
-const ronde=(i=S.r)=>RONDES.find(r=>r.id===S.ids[i]),vraag=()=>ronde().q[S.q],naam=i=>S.teams[i].n.trim()||'Team '+(i+1);
-const rng=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507)+0x6D2B79F5|0;return((h^h>>>13)>>>0)/4294967296}};
-// getallen staan op volgorde, de rest is gehusseld, elke keer op dezelfde manier
-const opties=q=>{const o=[...q.o];if(o.every(x=>/^\d/.test(x)))return o.sort((a,b)=>parseInt(a.replace('.',''))-parseInt(b.replace('.','')));
-  const R=rng(q.o.join()+(q.e||q.v));for(let i=o.length-1;i;i--){const j=R()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}return o};
-const totaal=t=>t.s.reduce((a,x,i)=>a+(x||0)*(t.j===i?2:1),0);
-const solo=(i)=>ronde(i).q.filter((q,k)=>S.keus[S.ids[i]+k]===q.o[0]).length;
-const dag=()=>{const q=ronde()?.q;if(['start','opzet'].includes(S.scr))return 0;if(['schat','einde'].includes(S.scr))return 43;
-  return S.scr==='intro'?q[0].d:['vraag','nakijk'].includes(S.scr)?q[S.q].d:q[7].d};
-const punt=([,x,y])=>[(x-133.6)*4.99,-(y+27.2)*5.6].map(v=>v.toFixed(1)).join(' ');
-
-/* ---------- geluid ---------- */
-let AC;
-function toon(f,t=0,d=.15,v=.08,type='triangle'){if(!geluid)return;try{AC??=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
-  const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);
-  o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d)}catch{}}
-const tik=()=>{toon(1500,0,.04,.06,'square');toon(1000,.12,.04,.05,'square')};
-
-/* ---------- schermen ---------- */
-const lijst=(q,mode)=>{const k=S.keus[ronde().id+S.q];return`<ol class="opt">${opties(q).map((o,i)=>{
-  const t=`<i>${'ABCD'[i]}</i><span>${esc(o)}</span>`;if(mode==='lees')return`<li><div>${t}</div></li>`;
-  const goed=o===q.o[0],c=!k?'':goed?'goed':o===k?'fout':'weg';
-  return`<li><button id="o${i}" class="${c}" data-doe="kies" data-o="${esc(o)}"${k?' disabled':''}>${t}${k&&goed?'<em>Goed</em>':k===o?'<em>Jouw keuze</em>':''}</button></li>`}).join('')}</ol>`};
-const kopV=q=>`${q.e?`<p class="emo" aria-hidden="true">${q.e}</p>`:''}<h2 class="vraag" style="font-family:inherit">${esc(q.v)}</h2>`;
-const rang=()=>S.teams.map((t,i)=>({i,p:totaal(t)})).sort((a,b)=>b.p-a.p||(b.i===S.win)-(a.i===S.win));
-const staaf=()=>{const L=rang(),m=Math.max(1,L[0].p);return`<ol class="lijst">${L.map(x=>`<li class="${x.p===L[0].p?'top':''}"><div><span>${esc(naam(x.i))}</span><b>${x.p}</b></div><div class="balk"><div style="width:${x.p/m*100}%"></div></div></li>`).join('')}</ol>`};
-const knop=(d,t,c='ja')=>`<button id="k-${d}" class="${c}" data-doe="${d}">${t}</button>`;
-const SCH={
-start:()=>[`<div class="mid"><h1>Ondersteboven</h1><p>Een quiz over Australië, van Darwin tot Hobart en van Cairns tot Perth.</p></div>`,
-  (bewaard?knop('verder','Verder spelen'):'')+knop('teams','Met teams',bewaard?'wit':'ja')+knop('solo','Alleen spelen','wit')],
-opzet:()=>[`<div class="breed">${S.mode==='teams'?`<fieldset><legend>Wie doen er mee?</legend>${S.teams.map((t,i)=>`<div class="rij"><input id="t${i}" data-i="${i}" maxlength="24" autocomplete="off" aria-label="Naam van team ${i+1}" placeholder="Team ${i+1}" value="${esc(t.n)}"><button class="rond" data-doe="weg" data-i="${i}" aria-label="Haal team ${i+1} weg"${S.teams.length<3?' disabled':''}>×</button></div>`).join('')}
-  ${S.teams.length<8?'<button class="link" id="erbij" data-doe="erbij">Nog een team</button>':''}</fieldset>
-  <fieldset><legend>Antwoorden</legend><div class="kies"><button data-doe="mc" data-x="1" aria-pressed="${S.mc}">Meerkeuze</button><button data-doe="mc" data-x="" aria-pressed="${!S.mc}">Open vragen</button></div><p class="hint">Open vragen zijn een stuk lastiger.</p></fieldset>
-  <fieldset><legend>Tijd per vraag</legend><div class="kies">${[[0,'Geen klok'],[30,'30 seconden'],[60,'60 seconden']].map(([s,t])=>`<button data-doe="sec" data-x="${s}" aria-pressed="${S.sec===s}">${t}</button>`).join('')}</div></fieldset>`:''}
-  <fieldset><legend>Rondes</legend><div class="kies vink">${RONDES.map(r=>`<button data-doe="ronde" data-x="${r.id}" aria-pressed="${S.ids.includes(r.id)}">${r.n}</button>`).join('')}</div><p class="hint">Tik op een ronde om die over te slaan.</p></fieldset>
-  ${S.mode==='teams'?'<p>Geef elk team pen en papier. Lees de vragen voor of zet het scherm op tv. De antwoorden komen pas na elke ronde, dus iedereen kan meedoen.</p>':''}</div>`,
-  knop('begin','Beginnen')],
-intro:()=>{const r=ronde(),jk=S.teams.map((t,i)=>[t,i]).filter(([t])=>t.j<0||t.j===S.r);
-  return[`<div class="mid"><h2>${r.n}</h2><p>${r.t}</p>${S.mode==='teams'&&S.ids.length>1&&jk.length?`<p style="margin-top:14px">Wie zet hier de joker in? Dan tellen de punten van deze ronde dubbel. Dat mag één keer per quiz.</p><div class="kies los">${jk.map(([t,i])=>`<button data-doe="joker" data-i="${i}" aria-pressed="${t.j===S.r}">${esc(naam(i))}</button>`).join('')}</div>`:''}</div>`,
-  knop('eerste','Eerste vraag')]},
-vraag:()=>{const q=vraag(),l=S.q===7,s=S.mode==='solo',k=S.keus[ronde().id+S.q];
-  return[kopV(q)+(s?lijst(q):S.mc?lijst(q,'lees'):'')+(k?`<p class="weet" role="status">${esc(q.w)}</p>`:'')+(!s&&S.sec?`<div id="tel"><div></div></div><p id="telT"></p>`:''),
-  s?(k?knop('volgende',l?'Naar je score':'Volgende vraag'):''):(S.q?knop('vorige','Vorige','nee'):'')+knop('volgende',l?'Pennen neer':'Volgende vraag')]},
-pauze:()=>[`<div class="mid"><h2>Pennen neer!</h2><p>Ruil de blaadjes met een ander team. Daarna kijken jullie samen de antwoorden na.</p></div>`,knop('terugv','Terug','nee')+knop('nakijken','Naar de antwoorden')],
-nakijk:()=>{const q=vraag(),l='ABCD'[opties(q).indexOf(q.o[0])];
-  return[kopV(q)+(S.open?`<div class="antw" role="status"><div class="kop">${S.mc?l+'. ':''}${esc(q.o[0])}</div><p>${esc(q.w)}</p></div>`:''),
-  (S.q?knop('vorigeA','Vorige','nee'):'')+(S.open?knop('volgendeA',S.q<7?'Volgende':'Punten invullen'):knop('toon','Toon antwoord'))]},
-punten:()=>[`<div class="breed"><h2>Hoeveel had iedereen goed?</h2><div style="margin-top:10px">${S.teams.map((t,i)=>`<div class="punt"><b>${esc(naam(i))}</b><div class="step"><button class="rond" data-doe="min" data-i="${i}" id="m${i}" aria-label="Punt eraf voor ${esc(naam(i))}">−</button><output id="p${i}">${t.s[S.r]||0}</output><button class="rond" data-doe="plus" data-i="${i}" id="q${i}" aria-label="Punt erbij voor ${esc(naam(i))}">+</button></div>${t.j===S.r?`<span class="jok">Joker, telt dubbel</span>`:''}</div>`).join('')}</div></div>`,
-  knop('terugA','Terug','nee')+knop('klaarP','Naar de stand')],
-stand:()=>{const l=S.r===S.ids.length-1,g=S.mode==='solo'?solo(S.r):0;
-  return[S.mode==='solo'?`<div class="mid"><h2>${g} van de 8 goed</h2><p>${g===8?'Een perfecte ronde.':g>5?'Dat gaat uitstekend.':g>3?'Een nette score.':'De volgende ronde ligt je vast beter.'}</p></div>`:`<div class="breed mid"><h2>${l?'De eindstand is bijna daar':'Tussenstand'}</h2>${l?'<p>Nog één tik en je weet wie er wint.</p>':staaf()}</div>`,
-  (S.mode==='teams'?knop('terugP','Terug','nee'):'')+knop('door',l?'Naar de uitslag':'Volgende ronde')]},
-schat:()=>{const q=SCHAT[S.schat],L=rang(),g=L.filter(x=>x.p===L[0].p);
-  return[`<p style="margin-bottom:12px">${g.length===2?`${esc(naam(g[0].i))} en ${esc(naam(g[1].i))} staan gelijk.`:'Er staan '+g.length+' teams gelijk.'} Wie het dichtst bij het juiste getal zit, wint.</p>${kopV(q)}
-  ${S.open?`<div class="antw" role="status"><div class="kop">${q.a}</div><p>${q.w}</p></div><p style="margin:20px 0 10px">Welk team zat het dichtst bij?</p><div class="kies">${g.map(x=>`<button data-doe="wint" data-i="${x.i}" aria-pressed="false">${esc(naam(x.i))}</button>`).join('')}</div>`:''}`,
-  S.open?(S.schat<SCHAT.length-1?knop('nogeen','Weer gelijk, nog een vraag','nee'):''):knop('toon','Toon antwoord')]},
-einde:()=>{if(S.mode==='solo'){const g=S.ids.reduce((a,_,i)=>a+solo(i),0),n=S.ids.length*8,p=g/n;
-    return[`<div class="mid"><h1>${g} van de ${n}</h1><p>${p>.85?'Jij kunt daar zo als gids aan de slag.':p>.6?'Een sterke score. Je kent er duidelijk de weg.':p>.35?'Een goed begin. Nog een keer gaan helpt vast.':'Tijd om je koffer weer eens te pakken.'}</p></div>`,knop('opnieuw','Naar het begin')]}
-  const w=naam(rang()[0].i);return[`<div class="breed mid"><h2 style="overflow-wrap:anywhere">De winst gaat naar ${esc(w)}!</h2><p>De verliezers trakteren op Vegemite.</p>${staaf()}</div>`,knop('opnieuw','Naar het begin')]}};
-const KLEIN=['vraag','nakijk','schat','punten','opzet'];
-let vorigScr='';
-function teken(){
-  const s=S.scr,[h,k]=SCH[s](),anders=vorigScr!==s+S.r+'.'+S.q;
-  document.body.dataset.scr=s;document.body.classList.toggle('klein',KLEIN.includes(s));
-  const beeld={start:['start','Een koala, een kaketoe en een kangoeroe voor een rode rots'],intro:[ronde()?.b,ronde()?.a],stand:[ronde()?.b,ronde()?.a],einde:['einde','Een pad naar zee bij zonsondergang']}[s];document.body.classList.toggle('beeld',!!beeld);
-  if(beeld){const i=document.querySelector('#held img'),u='beeld/'+beeld[0]+'.jpg';if(i.getAttribute('src')!==u){i.src=u;i.alt=beeld[1]}}
-  $('inh').innerHTML=h;if(meter){meter.disconnect();document.querySelectorAll('.mid h1,.mid h2,.mid p,.antw .kop').forEach(k=>meter.observe(k))}$('knop').innerHTML=k;$('stop').hidden=s==='start'||s==='einde';
-  const bezig=!['start','opzet','einde'].includes(s);
-  $('waar').textContent=s==='schat'?'Beslissende vraag':bezig&&s!=='intro'?ronde().n:bezig?`Ronde ${S.r+1} van ${S.ids.length}`:'';
-  const d=dag(),nu=ROUTE.filter(p=>p[0]<=d),P=nu.at(-1),kl=S.ids.length&&!['start','opzet','einde'].includes(s)?ronde().kl:['#590d49','#6d1859','#3e0633'];
-  ['--bg','--straal','--diep'].forEach((k,i)=>document.documentElement.style.setProperty(k,kl[i]));document.querySelector('meta[name=theme-color]').content=kl[2];
-  $('pin').style.opacity=P&&d<43?1:0;if(P)$('pin').style.transform=`translate(${punt(P).split(' ').map(v=>v+'px').join()})`;
-  $('kaartT').textContent=d?'Kaart van Australië met de plek waar de vraag over gaat':'Kaart van Australië';$('tijd').textContent=s==='opzet'?S.ids.length*8+' vragen':s==='schat'?'Schatvraag':s==='punten'?'Punten tellen':`Vraag ${S.q+1} van 8`;
-  $('nr').textContent=s==='opzet'?'De kaart reist met je mee':s==='schat'?'Wie zit er het dichtst bij?':s==='punten'?`Na ronde ${S.r+1} van ${S.ids.length}`:`Ronde ${S.r+1} van ${S.ids.length}`;
-  if(anders){scrollTo(0,0);if(vorigScr)$('inh').focus({preventScroll:true})}
-  vorigScr=s+S.r+'.'+S.q;
-  document.body.style.setProperty('--knoppen',$('knop').children.length);hart();bewaar();if(s==='einde')feest();else feestUit();
-}
-// Een kop die niet past, bijvoorbeeld door grote letters op de telefoon, krimpt tot hij past
-const pas=()=>{for(const k of document.querySelectorAll('.mid h1,.mid h2,.antw .kop,legend')){k.style.fontSize='';for(let i=0;i<4&&k.scrollWidth>k.clientWidth+1;i++)k.style.fontSize=parseFloat(k.style.fontSize||getComputedStyle(k).fontSize)*k.clientWidth/k.scrollWidth*.98+'px'}};
-document.fonts?.ready.then(()=>hart());
-// Grote letters gaan op een telefoon soms pas na het laden aan. Meet dan opnieuw.
-const meter=window.ResizeObserver&&new ResizeObserver(()=>pas());
-const hart=()=>{pas();document.body.classList.toggle('lang',document.documentElement.scrollHeight>innerHeight+2)};
-document.querySelector('#kaart svg').addEventListener('transitionend',hart);addEventListener('resize',hart);
-function bewaar(){if(['start','opzet'].includes(S.scr))return;schrijf('odb.spel',S.scr==='einde'?null:S)}
-
-/* ---------- tijdbalk ---------- */
-let tb=0;
-function start(){clearInterval(tb);if(S.scr!=='vraag'||S.mode==='solo'||!S.sec)return;
-  const t0=Date.now(),n=S.sec;let vorig=n;const zet=()=>{const r=Math.max(0,n-(Date.now()-t0)/1000),h=Math.ceil(r);if(!$('tel'))return clearInterval(tb);
-    $('tel').firstChild.style.transform=`scaleX(${r/n})`;$('telT').textContent=h?`Nog ${h} ${h===1?'seconde':'seconden'}`:'De tijd is om';
-    if(h!==vorig){vorig=h;if(h&&h<6)toon(880,0,.08,.05);if(!h){toon(330,0,.6,.1);clearInterval(tb)}}};
-  zet();tb=setInterval(zet,100)}
-
-/* ---------- vuurwerk ---------- */
-const cv=$('vuur'),cx=cv.getContext('2d');let raf=0,vonk=[],wacht=0,vt=0;
-const KL=['#ffbe1a','#ff6a4a','#6fdbe0','#fffaf0','#ff8fc6'];
-const knal=(x,y)=>{const k=KL[Math.random()*KL.length|0],n=46;for(let i=0;i<n;i++){const a=i/n*6.283,v=(i%2?2.1:3.5)*(.85+Math.random()*.3);vonk.push({x,y,a:Math.cos(a)*v,b:Math.sin(a)*v,l:1,k})}};
-const maat=()=>{const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)};
-function stap(nu){const dt=Math.min(3,(nu-(vt||nu))/16.7);vt=nu;cx.clearRect(0,0,innerWidth,innerHeight);
-  if((wacht-=dt)<0){knal(innerWidth*(.08+Math.random()*.84),innerHeight*(.06+Math.random()*.5));wacht=24+Math.random()*30}
-  for(const p of vonk){p.x+=p.a*dt;p.y+=p.b*dt;p.b+=.035*dt;p.a*=.985;p.l-=.013*dt;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.k;cx.beginPath();cx.arc(p.x,p.y,2.6,0,7);cx.fill()}
-  cx.globalAlpha=1;vonk=vonk.filter(p=>p.l>0);raf=requestAnimationFrame(stap)}
-function feest(){if(raf||matchMedia('(prefers-reduced-motion:reduce)').matches)return;maat();vt=0;wacht=50;raf=requestAnimationFrame(stap)}
-function feestUit(){cancelAnimationFrame(raf);raf=0;vonk=[];cx.clearRect(0,0,cv.width,cv.height)}
-addEventListener('resize',()=>{if(raf)maat()});
-
-/* ---------- knoppen ---------- */
-const ga=(scr,o={})=>{Object.assign(S,{scr,open:false},o);teken();start()};
-const einde=()=>{ga('einde');[523,659,784,1047,784,1047,1319].forEach((f,i)=>toon(f,.3+i*.16,i>5?1.2:.3,.09))};
-const DOE={
-verder(){S=bewaard;bewaard=null;teken();start()},
-teams(){const t=lees('odb.teams',null);S=nieuw();if(Array.isArray(t)&&t.length>1)S.teams=t.slice(0,8).map(n=>({n:String(n),s:[],j:-1}));ga('opzet')},
-solo(){S=nieuw();S.mode='solo';ga('opzet')},
-erbij(){S.teams.push({n:'',s:[],j:-1});teken();$('t'+(S.teams.length-1)).focus()},
-weg(d){S.teams.splice(+d.i,1);teken()},
-mc(d){S.mc=!!d.x;teken()},sec(d){S.sec=+d.x;teken()},
-ronde(d){const a=S.ids.includes(d.x)?S.ids.filter(i=>i!==d.x):[...S.ids,d.x];if(a.length)S.ids=RONDES.map(r=>r.id).filter(i=>a.includes(i));teken()},
-begin(){if(S.mode==='teams')schrijf('odb.teams',S.teams.map(t=>t.n));tik();ga('intro',{r:0,q:0})},
-joker(d){const t=S.teams[d.i];t.j=t.j===S.r?-1:S.r;teken()},
-eerste(){tik();ga('vraag',{q:0})},
-kies(d){const q=vraag(),g=d.o===q.o[0];S.keus[ronde().id+S.q]=d.o;teken();if(g){toon(659,0,.15);toon(988,.1,.35)}else toon(180,0,.35,.09,'sawtooth');$('k-volgende').focus({preventScroll:true});document.querySelector('.weet').scrollIntoView({block:'nearest',behavior:'smooth'})},
-vorige(){ga('vraag',{q:S.q-1})},
-volgende(){tik();if(S.q<7)return ga('vraag',{q:S.q+1});ga(S.mode==='solo'?'stand':'pauze')},
-terugv(){ga('vraag',{q:7})},
-nakijken(){ga('nakijk',{q:0})},
-toon(){S.open=true;teken();toon(523,0,.12);toon(784,.1,.3)},
-vorigeA(){ga('nakijk',{q:S.q-1,open:true})},
-volgendeA(){S.q<7?ga('nakijk',{q:S.q+1}):ga('punten')},
-terugA(){ga('nakijk',{q:7,open:true})},
-min(d){telbij(d.i,-1)},plus(d){telbij(d.i,1)},
-klaarP(){for(const t of S.teams)t.s[S.r]??=0;ga('stand')},
-terugP(){ga('punten')},
-door(){if(S.r<S.ids.length-1){tik();return ga('intro',{r:S.r+1,q:0})}
-  if(S.mode==='teams'){const L=rang();if(L[1].p===L[0].p)return ga('schat',{schat:0,win:-1})}einde()},
-nogeen(){ga('schat',{schat:S.schat+1})},
-wint(d){S.win=+d.i;einde()},
-opnieuw(){AC?.close();AC=undefined;bewaard=null;S=nieuw();ga('start')}};
-function telbij(i,d){const t=S.teams[i];t.s[S.r]=Math.max(0,Math.min(8,(t.s[S.r]||0)+d));$('p'+i).textContent=t.s[S.r];toon(500+t.s[S.r]*50,0,.06,.05);bewaar()}
-$('blad').addEventListener('click',e=>{const b=e.target.closest('[data-doe]');if(b&&!b.disabled)DOE[b.dataset.doe](b.dataset)});
-$('blad').addEventListener('input',e=>{if(e.target.dataset.i)S.teams[e.target.dataset.i].n=e.target.value});
-$('stop').onclick=()=>{bewaard=['opzet','einde'].includes(S.scr)?null:S;S=nieuw();ga('start')};
-const snd=()=>{const q=$('snd');q.querySelector('.aan').style.display=geluid?'':'none';q.querySelector('.uit').style.display=geluid?'none':'';q.setAttribute('aria-label',geluid?'Geluid uitzetten':'Geluid aanzetten')};
-$('snd').onclick=()=>{geluid=!geluid;if(!geluid&&AC){AC.close();AC=undefined}schrijf('odb.geluid',geluid);snd();toon(784,0,.2)};
-// met de pijltjestoetsen blader je op een laptop of tv
-addEventListener('keydown',e=>{if(e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey)return;
-  const b=e.key==='ArrowRight'?document.querySelector('footer .ja'):e.key==='ArrowLeft'?document.querySelector('footer .nee:not(#k-nogeen)'):null;if(b){e.preventDefault();b.click()}});
-
-/* ---------- starten ---------- */
-snd();
-const begin=d=>{if(goedS(d?.S)){S=d.S;bewaard=goedS(d.B)?d.B:null}else{const o=lees('odb.spel',null);bewaard=goedS(o)?o:null}teken();start()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,B:bewaard}));hot?.ready?hot.ready(begin):begin(hot?.data??{});
-/* ---------- bijwerken ---------- */
-const VERSIE=document.querySelector('meta[name=versie]').content;
-let sw;try{sw=navigator.serviceWorker}catch{}
-if(sw){
-  let wacht=null,herlaad=false,laatst=0;
-  const vraag=w=>new Promise(ok=>{const k=new MessageChannel();k.port1.onmessage=e=>ok(e.data);w.postMessage('versie',[k.port2]);setTimeout(ok,2000)});
-  // Heeft deze pagina de nieuwe versie al, dan mag de wachtende worker stil aan de slag. Anders komt de melding.
-  const klaar=async w=>{if(await vraag(w)===VERSIE){w.postMessage('neem over');return}wacht=w;$('nieuw').hidden=false};
-  $('bij').onclick=()=>{$('bij').disabled=true;$('bij').textContent='Bezig';herlaad=true;wacht.postMessage('neem over');setTimeout(()=>location.reload(),4000)};
-  sw.addEventListener('controllerchange',()=>{if(herlaad)location.reload()});
-  sw.register('sw.js',{updateViaCache:'none'}).then(reg=>{
-    const volg=w=>w?.addEventListener('statechange',()=>{if(w.state==='installed'&&sw.controller)klaar(w)});
-    if(reg.waiting&&sw.controller)klaar(reg.waiting);
-    volg(reg.installing);reg.addEventListener('updatefound',()=>volg(reg.installing));
-    const kijk=()=>{if(document.hidden||Date.now()-laatst<15000)return;laatst=Date.now();reg.update().catch(()=>{})};
-    kijk();document.addEventListener('visibilitychange',kijk);addEventListener('pageshow',kijk);addEventListener('online',kijk);setInterval(kijk,600000);
-  }).catch(()=>{});
-}
-}
-</script>
+<script type="module" src="app.js"></script>
+<script type="module" src="bijwerken.js"></script>
 </body>
 </html>

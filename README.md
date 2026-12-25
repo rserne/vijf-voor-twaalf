@@ -1,6 +1,6 @@
 # Ondersteboven
 
-Een quiz over Australië, met zes rondes van acht vragen van Darwin tot Hobart en van Cairns tot Perth. Op de kaart zie je per vraag over welke plek die gaat.
+Een feestelijke pubquiz over Australië, met zes rondes van acht vragen.
 
 - Met teams speel je op één scherm, met pen en papier. De antwoorden komen pas na elke ronde, dus iedereen kan meedoen
 - Alleen spelen kan ook, dan zie je na elk antwoord meteen of het goed is
@@ -12,20 +12,27 @@ Een quiz over Australië, met zes rondes van acht vragen van Darwin tot Hobart e
 
 Open de pagina in Safari, tik op Deel en kies Zet op beginscherm.
 
-## Vragen aanpassen
+## Bestanden
 
-Alle vragen staan in `RONDES` in `index.html`. Zet het goede antwoord steeds vooraan, de app husselt de antwoorden zelf. Elke ronde heeft acht vragen. Met `d` wijs je een punt op de kaart aan. De punten staan in `ROUTE`.
+| Bestand | Wat erin staat |
+|---|---|
+| `vragen.js` | Alle vragen, met bovenin uitleg over de vorm |
+| `beeld/` | Per ronde een vierkant beeld met de naam van de ronde, plus `start` en `einde` |
+| `app.js` | De code van het spel |
+| `app.css` | De opmaak |
+| `index.html` | Het skelet van de pagina, met het medaillon |
+| `bijwerken.js` en `sw.js` | Offline spelen en de melding bij een nieuwe versie |
 
-## Techniek
-
-Alles staat in `index.html`, zonder bibliotheken en zonder bouwstap. `sw.js` zorgt voor offline spelen. De stand van een lopend spel staat in de browser van de speler (`localStorage`).
+Er is geen bouwstap en er zijn geen bibliotheken. Een lopend spel staat in de browser van de speler (`localStorage`).
 
 ## Een nieuwe versie uitbrengen
 
-Hoog het versienummer op in `sw.js` en in `<meta name="versie">` in `index.html`. Beide nummers moeten gelijk zijn. De app op de telefoon ziet de update bij het openen en toont een knop om bij te werken.
+Hoog het versienummer op in `sw.js` en in `<meta name="versie">` in `index.html`. Beide nummers moeten gelijk zijn. Zet een nieuw bestand ook in de lijst `BESTANDEN` in `sw.js`. De app op de telefoon ziet de update bij het openen en toont een knop om bij te werken.
 
 ## Lokaal draaien
 
 Lokaal draaien kan met `python3 -m http.server`.
 
-Het lettertype Figtree valt onder de SIL Open Font License, zie de map `fonts`. De beelden komen uit AustralieApp. De kaart is gemaakt met gegevens van Natural Earth.
+## Herkomst
+
+De beelden komen uit AustralieApp. De lettertypen Shrikhand en Figtree vallen onder de SIL Open Font License, zie de map `fonts`.
