@@ -3,8 +3,11 @@
 // Zet het goede antwoord steeds vooraan, de app husselt de antwoorden zelf. Een ronde mag meer of
 // minder dan acht vragen hebben. Bij elke ronde hoort een beeld met dezelfde naam als het id, dus
 // beeld/sydney.jpg bij de ronde 'sydney'. Met plek kies je welk deel van die brede tekening je op een
-// telefoon en op de postzegel ziet, van 0 (links) tot 100 (rechts). Houd een vraag kort, want de speler heeft maar 20 seconden,
-// en een antwoord op één regel, dus hooguit zo'n 20 tekens.
+// telefoon en op de postzegel ziet, van 0 (links) tot 100 (rechts).
+//
+// Houd een vraag kort, want de speler heeft maar 20 seconden, en een antwoord op één regel, dus hooguit
+// zo'n 20 tekens. Een vraag met een plaatje noemt de naam ervan, dus 'wombat' voor beeld/vraag-wombat.svg.
+// Zet de naam ook in sw.js en beschrijf het plaatje in alt zonder het antwoord te verklappen.
 //
 // De rondes volgen de groepsreis van 1 tot en met 29 oktober 2026, zodat elke reisgenoot kan meedoen.
 // Niets over de voorreis of eigen boekingen, en geen namen van reisgenoten, want de repo is openbaar.
@@ -28,6 +31,13 @@ export const RONDES = [
         weetje: 'The Ultimo staat in Haymarket, vijf minuten lopen van Central Station.',
       },
       {
+        vraag: 'Welke bijnaam heeft deze brug in Sydney?',
+        plaatje: 'brug',
+        alt: 'Een stalen boogbrug met vier torens boven het water',
+        antwoorden: ['De Kleerhanger', 'De Regenboog', 'De Walvisrug', 'De Mondharmonica'],
+        weetje: 'Dat komt door zijn stalen boog. Officieel heet hij de Harbour Bridge.',
+      },
+      {
         vraag: 'Welke vogel in de Blue Mountains doet zelfs camera’s na?',
         antwoorden: ['De liervogel', 'De kookaburra', 'De kaketoe', 'De emoe'],
         weetje: 'Hij imiteert alles wat hij hoort, van andere vogels tot het klikken van een sluiter.',
@@ -38,6 +48,13 @@ export const RONDES = [
         weetje: 'Het is zo’n zes kilometer over de kliffen, met onderweg zeebaden die in de rotsen zijn uitgehakt.',
       },
       {
+        vraag: 'Welk dier trekt in oktober langs Sydney?',
+        plaatje: 'bultrug',
+        alt: 'Een groot zeedier met een lange borstvin',
+        antwoorden: ['Een bultrug', 'Een orka', 'Een potvis', 'Een doejong'],
+        weetje: 'Bultruggen zwemmen dan met hun kalveren naar het zuiden.',
+      },
+      {
         vraag: 'Wat schilde de architect van het Opera House toen hij bedacht hoe hij het dak kon bouwen?',
         antwoorden: ['Een sinaasappel', 'Een ei', 'Een ui', 'Een kokosnoot'],
         weetje: 'Zo vertelde Jørn Utzon het zelf. Alle schelpen blijken uit dezelfde bol te snijden.',
@@ -46,16 +63,6 @@ export const RONDES = [
         vraag: 'Welke rotsen bekeken we vanaf Echo Point in de Blue Mountains?',
         antwoorden: ['De Three Sisters', 'De Twelve Apostles', 'De Pinnacles', 'De Hazards'],
         weetje: 'Ze heten Meehni, Wimlah en Gunnedoo.',
-      },
-      {
-        vraag: 'Hoeveel treden telt de Giant Stairway, de trap vanaf Echo Point naar het dal?',
-        antwoorden: ['896', '296', '596', '1.396'],
-        weetje: 'Je daalt er 300 meter mee. Wie daarna geen zin had in klimmen, kon met het steile treintje omhoog.',
-      },
-      {
-        vraag: 'Hoeveel vluchten telde de groepsreis, van Schiphol tot Schiphol?',
-        antwoorden: ['10', '6', '8', '12'],
-        weetje: 'Vier met Singapore Airlines en zes binnen Australië.',
       },
     ],
   },
@@ -77,9 +84,11 @@ export const RONDES = [
         weetje: 'Het rondje is ongeveer zes kilometer. Je komt er alleen met de pendelbus.',
       },
       {
-        vraag: 'Welke dieren zochten we daarna bij Ronny Creek?',
-        antwoorden: ['Wombats', 'Pinguïns', 'Koala’s', 'Quokka’s'],
-        weetje: 'Hun keutels zijn blokjes. Die rollen niet weg, en zo bakenen ze hun territorium af.',
+        vraag: 'Welk dier zochten we bij Ronny Creek?',
+        plaatje: 'wombat',
+        alt: 'Een gedrongen dier op vier korte poten',
+        antwoorden: ['Een wombat', 'Een quoll', 'Een koala', 'Een bever'],
+        weetje: 'Zijn keutels zijn blokjes. Die rollen niet weg, en zo bakent hij zijn territorium af.',
       },
       {
         vraag: 'Waardoor zijn de rotsen bij de Bay of Fires oranje?',
@@ -87,14 +96,16 @@ export const RONDES = [
         weetje: 'De naam komt niet van de kleur, maar van de kampvuren die een Britse kapitein er in 1773 zag.',
       },
       {
-        vraag: 'In welk vissersdorp sliepen we aan de oostkust?',
-        antwoorden: ['Bicheno', 'St Helens', 'Port Fairy', 'Cervantes'],
-        weetje: 'Na zonsondergang komen er dwergpinguïns aan land.',
-      },
-      {
         vraag: 'Naar welk voorwerp is de baai genoemd die je in Freycinet vanaf het uitzichtpunt ziet?',
         antwoorden: ['Een wijnglas', 'Een theepot', 'Een hoefijzer', 'Een lepel'],
         weetje: 'Wineglass Bay dus. Naar het uitzichtpunt en terug is het drie kilometer.',
+      },
+      {
+        vraag: 'In welk vissersdorp sliepen we hier?',
+        plaatje: 'kaart-tasmanie',
+        alt: 'Een kaart van Tasmanië met een speld halverwege de oostkust',
+        antwoorden: ['Bicheno', 'St Helens', 'Strahan', 'Stanley'],
+        weetje: 'Na zonsondergang komen er dwergpinguïns aan land.',
       },
       {
         vraag: 'Langs welk eiland voer onze boottocht vanuit Hobart?',
@@ -126,19 +137,28 @@ export const RONDES = [
         weetje: 'Duizenden dieren vielen er door een gat in het dak en konden niet meer weg.',
       },
       {
+        vraag: 'Welke vogel pikt in Halls Gap je lunch?',
+        plaatje: 'kaketoe',
+        alt: 'Een vogel met een kuif van lange veren',
+        antwoorden: ['Een kaketoe', 'Een kookaburra', 'Een galah', 'Een rosella'],
+        weetje: 'De emoes lopen er ook gewoon door het dorp.',
+      },
+      {
         vraag: 'In welke streek hadden we onze wijnproeverij?',
         antwoorden: ['Coonawarra', 'Barossa Valley', 'Margaret River', 'Yarra Valley'],
         weetje: 'De Cabernet Sauvignon dankt er zijn faam aan de rode grond.',
       },
       {
-        vraag: 'Welke vogels pikken in Halls Gap je lunch van de picknicktafel?',
-        antwoorden: ['Kaketoes', 'Emoes', 'Pelikanen', 'Pinguïns'],
-        weetje: 'De emoes lopen er ook gewoon door het dorp.',
-      },
-      {
         vraag: 'Wat aten we ’s avonds met de groep bij de lodge in de Grampians?',
         antwoorden: ['Barbecue', 'Pizza', 'Thaise curry', 'Vis met friet'],
         weetje: 'De barbecue ging uit de groepspot, de drankjes betaalde je zelf.',
+      },
+      {
+        vraag: 'Welk stekelig dier leeft bij Tower Hill?',
+        plaatje: 'echidna',
+        alt: 'Een dier met stekels en een spitse snuit',
+        antwoorden: ['Een echidna', 'Een egel', 'Een stekelvarken', 'Een numbat'],
+        weetje: 'Alleen de echidna en het vogelbekdier zijn zoogdieren die eieren leggen.',
       },
       {
         vraag: 'Tower Hill was ooit kaalgekapt. Hoe wisten ze welke bomen er terug moesten?',
@@ -149,11 +169,6 @@ export const RONDES = [
         vraag: 'Waar ging de wandeling in Port Fairy naartoe?',
         antwoorden: ['Een vuurtoren', 'Een waterval', 'Een scheepswrak', 'Een krater'],
         weetje: 'De vuurtoren staat op Griffiths Island. Je loopt erheen over een dam.',
-      },
-      {
-        vraag: 'Welke stop aan de Great Ocean Road staat bekend om zijn koala’s?',
-        antwoorden: ['Kennett River', 'Bay of Martyrs', 'Apollo Bay', 'Gibson Steps'],
-        weetje: 'De weg zelf is aangelegd door soldaten die terugkwamen uit de Eerste Wereldoorlog.',
       },
     ],
   },
@@ -167,7 +182,7 @@ export const RONDES = [
       {
         vraag: 'Wat kregen we bij de zonsondergang bij Uluru?',
         antwoorden: ['Hapjes en drankjes', 'Een barbecue', 'Thee met koek', 'Een kamelenrit'],
-        weetje: 'De volgende ochtend stonden we er alweer, voor de zonsopgang.',
+        weetje: 'Sinds 2019 mag niemand Uluru meer beklimmen, want voor de Anangu is de rots heilig.',
       },
       {
         vraag: 'In welke kloof aten we onze picknicklunch?',
@@ -175,9 +190,11 @@ export const RONDES = [
         weetje: 'Er zijn hoge rode kliffen en een waterpoel die nooit opdroogt.',
       },
       {
-        vraag: 'Hoe hoog steekt Uluru boven de woestijn uit?',
-        antwoorden: ['348 meter', '148 meter', '248 meter', '548 meter'],
-        weetje: 'Dat is hoger dan de Eiffeltoren. Sinds 2019 mag niemand er meer op, want voor de Anangu is de rots heilig.',
+        vraag: 'Wat stelt de gele cirkel in de Aboriginalvlag voor?',
+        plaatje: 'vlag',
+        alt: 'Een vlag met een zwarte en een rode helft en een gele cirkel in het midden',
+        antwoorden: ['De zon', 'Een kampvuur', 'Een waterpoel', 'Goud'],
+        weetje: 'Zwart staat voor de Aboriginals en rood voor de aarde.',
       },
       {
         vraag: 'Wat halen Aboriginals al eeuwen uit de Ochre Pits?',
@@ -185,14 +202,16 @@ export const RONDES = [
         weetje: 'Met de oker beschilderen ze bijvoorbeeld hun lichaam bij ceremonies.',
       },
       {
-        vraag: 'Welke berg zien veel reizigers onderweg voor Uluru aan?',
-        antwoorden: ['Mount Conner', 'Mount Ossa', 'Mount Lofty', 'Mount Gambier'],
-        weetje: 'Zijn bijnaam is Fooluru. We reden erlangs op weg naar Alice Springs.',
-      },
-      {
         vraag: 'Waar stopte de bus in Alice Springs voordat we naar het hotel gingen?',
         antwoorden: ['Bij de supermarkt', 'Bij het casino', 'Bij het postkantoor', 'Bij de slijterij'],
         weetje: 'Het hotel had geen restaurant, dus we kochten er ontbijt en lunch voor de volgende dag.',
+      },
+      {
+        vraag: 'Welke berg zien velen aan voor Uluru?',
+        plaatje: 'tafelberg',
+        alt: 'Een brede rode berg met een platte top',
+        antwoorden: ['Mount Conner', 'Mount Ossa', 'Mount Lofty', 'Mount Zeil'],
+        weetje: 'Zijn bijnaam is Fooluru. We reden erlangs op weg naar Alice Springs.',
       },
       {
         vraag: 'In welk water kon je zwemmen in de West MacDonnell Ranges?',
@@ -224,19 +243,28 @@ export const RONDES = [
         weetje: 'In de drie andere straten sliepen we ook, namelijk in Perth, Adelaide en Melbourne.',
       },
       {
+        vraag: 'Welk dier klimt door het regenwoud van Daintree?',
+        plaatje: 'boomkangoeroe',
+        alt: 'Een dier met een lange staart op een tak',
+        antwoorden: ['Een boomkangoeroe', 'Een koala', 'Een luiaard', 'Een opossum'],
+        weetje: 'Hij leeft bijna helemaal in de bomen. Je ziet hem maar zelden.',
+      },
+      {
         vraag: 'Wat is de Lagoon aan de boulevard van Cairns?',
         antwoorden: ['Een gratis zwembad', 'Een nachtmarkt', 'Een krokodillenpark', 'Een casino'],
         weetje: 'Handig, want in zee zwemmen kan er vaak niet door kwallen en krokodillen.',
       },
       {
-        vraag: 'Hoe lang is het Great Barrier Reef ongeveer?',
-        antwoorden: ['2.300 kilometer', '800 kilometer', '1.500 kilometer', '4.600 kilometer'],
-        weetje: 'Het is het grootste koraalrif ter wereld en bestaat uit bijna 3.000 losse riffen.',
-      },
-      {
         vraag: 'Wat gooide James Cook overboord toen zijn schip in 1770 vastliep op het rif?',
         antwoorden: ['Kanonnen', 'De biervoorraad', 'Een kist met goud', 'Zijn bed'],
         weetje: 'Bijna tweehonderd jaar later vond een expeditie ze terug op het rif.',
+      },
+      {
+        vraag: 'Welke loopvogel leeft in het regenwoud van Daintree?',
+        plaatje: 'kasuaris',
+        alt: 'Een loopvogel met een helm op zijn kop',
+        antwoorden: ['Een kasuaris', 'Een emoe', 'Een struisvogel', 'Een brolga'],
+        weetje: 'Hij heeft een klauw als een dolk. Kom dus niet te dichtbij.',
       },
       {
         vraag: 'Met welke organisatie gingen we naar Daintree en Cape Tribulation?',
@@ -248,11 +276,6 @@ export const RONDES = [
         antwoorden: ['De krokodil', 'De orka', 'De piranha', 'De zeeleeuw'],
         weetje: 'Een zoutwaterkrokodil kan meer dan vijf meter lang worden.',
       },
-      {
-        vraag: 'Welke grote vogel met een helm op zijn kop leeft in het Daintree-regenwoud?',
-        antwoorden: ['De kasuaris', 'De brolga', 'De jabiru', 'De kookaburra'],
-        weetje: 'Hij heeft een blauwe nek en een klauw als een dolk. Kom dus niet te dichtbij.',
-      },
     ],
   },
   {
@@ -262,11 +285,6 @@ export const RONDES = [
     alt: 'Een boei en een golf voor een ondergaande zon',
     plek: 82.5,
     vragen: [
-      {
-        vraag: 'In welke stad stapten we over op weg van Cairns naar Perth?',
-        antwoorden: ['Darwin', 'Alice Springs', 'Adelaide', 'Brisbane'],
-        weetje: 'Het was de langste reisdag binnen Australië. De klok ging in twee stappen twee uur terug.',
-      },
       {
         vraag: 'Waar lunchten we na ons bezoek aan de Pinnacles?',
         antwoorden: ['Cervantes', 'Fremantle', 'Geraldton', 'Margaret River'],
@@ -278,19 +296,28 @@ export const RONDES = [
         weetje: 'Het schip verging in 1629. Een nagebouwde Batavia ligt in Lelystad.',
       },
       {
+        vraag: 'In welke stad stapten we over op weg naar Perth?',
+        plaatje: 'kaart-vlucht',
+        alt: 'Een kaart van Australië met een vlucht van Cairns naar Perth en een vraagteken in het noorden',
+        antwoorden: ['Darwin', 'Broome', 'Katherine', 'Townsville'],
+        weetje: 'Het was de langste reisdag binnen Australië. De klok ging in twee stappen twee uur terug.',
+      },
+      {
         vraag: 'Waar zag Willem de Vlamingh de quokka’s van Rottnest Island voor aan?',
         antwoorden: ['Ratten', 'Konijnen', 'Biggen', 'Vossen'],
         weetje: 'Hij noemde het eiland ’t Eylandt ’t Rottenest.',
       },
       {
-        vraag: 'Waaruit bestaan de Pinnacles, de pilaren in de woestijn boven Perth?',
-        antwoorden: ['Kalk van schelpen', 'Versteende bomen', 'Gestolde lava', 'Zout uit zee'],
-        weetje: 'De wind blies het losse zand weg en de pilaren bleven staan.',
-      },
-      {
         vraag: 'Wat kon je op onze laatste excursie doen in de duinen van Lancelin?',
         antwoorden: ['Sandboarden', 'Kamelen rijden', 'Paragliden', 'Strandzeilen'],
         weetje: 'Eerst reden we er met een speciale bus op vier aangedreven wielen door het zand.',
+      },
+      {
+        vraag: 'Waaruit bestaan deze pilaren boven Perth?',
+        plaatje: 'pilaren',
+        alt: 'Lichte pilaren in een gele zandvlakte',
+        antwoorden: ['Kalk van schelpen', 'Versteende bomen', 'Gestolde lava', 'Zout uit zee'],
+        weetje: 'Dit zijn de Pinnacles. De wind blies het losse zand weg en de pilaren bleven staan.',
       },
       {
         vraag: 'Waar was onze afscheidsborrel?',

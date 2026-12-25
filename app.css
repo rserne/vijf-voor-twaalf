@@ -66,8 +66,12 @@ header button { padding: 0 10px }
 #tijd div { height: 100%; background: var(--geel); transform-origin: left }
 #tijd.bijna div { background: var(--oranje) }
 
+/* Hoort er een plaatje bij de vraag, dan is de strook hoger en staat het plaatje ingelijst rechts */
+.plaat #blad > #top { height: calc(194px + var(--boven)) }
+.album #top, .plaat #top { background: linear-gradient(125deg, var(--vlak) 24%, var(--rij) 24% 52%, var(--vlak) 52% 74%, var(--rij) 74%) }
+.plaat #beeld { inset: calc(8px + var(--boven)) 24px auto auto; width: auto; height: calc(100% - 20px - var(--boven)); aspect-ratio: 600 / 440; border: 5px solid var(--licht); background: var(--vlak) }
+
 /* Het vel met postzegels, na elke ronde en aan het einde */
-.album #top { background: linear-gradient(125deg, var(--vlak) 24%, var(--rij) 24% 52%, var(--vlak) 52% 74%, var(--rij) 74%) }
 .album:not(.lang) #blad > #top { flex-basis: calc(74vw + 32px + var(--boven)) }
 .album #beeld, body:not(.album) #vel { display: none }
 #vel { position: absolute; left: 20px; top: calc(12px + var(--boven)); width: calc(100% - 40px); height: calc(100% - 24px - var(--boven)); overflow: visible; font-family: var(--kop); text-transform: uppercase }
@@ -124,6 +128,7 @@ footer:empty { padding-block: 0 var(--onder) }
   #blad > * { grid-column: 2; padding-inline: clamp(24px, 4vw, 64px) }
   #blad > #top, .strook #blad > #top { grid-area: 1 / 1 / -1 / 2; position: sticky; top: 0; height: 100vh; min-height: 0 }
   .strook #beeld { object-position: var(--plek) 50% }
+  .plaat #beeld { inset: 0; margin: auto; width: 84%; height: auto }
   #stand { padding: 14px 20px 12px 24px; font-size: clamp(32px, 4.4vw, 64px) }
   #blad > #tijd { grid-row: 1 }
   header { grid-row: 2; margin-top: 12px }

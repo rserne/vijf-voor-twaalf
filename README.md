@@ -19,7 +19,7 @@ Open de pagina in Safari, tik op Deel en kies Zet op beginscherm.
 | Bestand | Wat erin staat |
 |---|---|
 | `vragen.js` | Alle vragen, met bovenin uitleg over de vorm |
-| `beeld/` | Per ronde een brede tekening met de naam van de ronde, plus `start`. Het onderwerp staat rechts |
+| `beeld/` | Per ronde een brede tekening met de naam van de ronde, plus `start`. De plaatjes bij de vragen heten `vraag-` met de naam erachter. Het onderwerp staat rechts |
 | `app.js` | De code van het spel |
 | `app.css` | De opmaak, met bovenin de kleuren per ronde |
 | `index.html` | Het skelet van de pagina |

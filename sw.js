@@ -1,12 +1,13 @@
 // Bij elke nieuwe versie ophogen, hier en in <meta name="versie"> in index.html.
 // De app op de telefoon ziet daaraan dat er een update is.
-const VERSIE = '15';
+const VERSIE = '16';
 const CACHE = 'vvt-v' + VERSIE;
 const BESTANDEN = [
   'app.css', 'app.js', 'vragen.js', 'bijwerken.js', 'manifest.webmanifest',
   'fonts/league-gothic.woff2', 'fonts/figtree.woff2',
   'icons/abc-180.png', 'icons/abc-192.png', 'icons/abc-512.png',
   ...['start', 'sydney', 'tasmanie', 'zuiden', 'midden', 'cairns', 'westen'].map(naam => `beeld/${naam}.jpg`),
+  ...['brug', 'bultrug', 'wombat', 'kaart-tasmanie', 'kaketoe', 'echidna', 'vlag', 'tafelberg', 'kasuaris', 'boomkangoeroe', 'kaart-vlucht', 'pilaren'].map(naam => `beeld/vraag-${naam}.svg`),
 ];
 const vers = url => new Request(url, { cache: 'reload' });
 

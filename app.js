@@ -209,13 +209,18 @@ function opschrift() {
 
 function tekenBeeld() {
   const album = ALBUM.includes(S.scherm), html = document.documentElement;
+  const { plaatje, alt: uitleg } = S.scherm === 'vraag' ? vraag() : {};
   const { id, alt, plek } = ['start', 'rondes'].includes(S.scherm) ? { id: 'start', alt: 'Een koala, een kaketoe en een kangoeroe voor een rode rots', plek: 82.5 } : ronde();
   html.dataset.beeld = S.scherm === 'einde' ? 'einde' : id;
   html.style.setProperty('--plek', plek + '%');
   document.body.classList.toggle('album', album);
+  document.body.classList.toggle('plaat', !!plaatje);
   if (album) tekenVel();
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(html).getPropertyValue('--vlak').trim();
-  if ($('beeld').alt !== alt) Object.assign($('beeld'), { src: `beeld/${id}.jpg`, alt });
+  const nieuw = plaatje ? { src: `beeld/vraag-${plaatje}.svg`, alt: uitleg } : { src: `beeld/${id}.jpg`, alt };
+  if ($('beeld').alt !== nieuw.alt) Object.assign($('beeld'), nieuw);
+  // de plaatjes van deze ronde alvast ophalen, zodat ze er staan als de tijd gaat lopen
+  if (S.scherm === 'intro') for (const v of ronde().vragen) if (v.plaatje) new Image().src = `beeld/vraag-${v.plaatje}.svg`;
 }
 
 function toonGeluid() {
