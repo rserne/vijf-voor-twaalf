@@ -1,17 +1,17 @@
 {
-  "name": "Vijf voor twaalf",
-  "short_name": "Vijf voor 12",
-  "description": "De eindejaarsquiz van 2026, met teams of alleen.",
+  "name": "Ondersteboven",
+  "short_name": "Ondersteboven",
+  "description": "Een quiz over Australië, met teams of alleen.",
   "lang": "nl",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#004650",
-  "theme_color": "#004650",
+  "background_color": "#590d49",
+  "theme_color": "#590d49",
   "icons": [
-    { "src": "icons/klok-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/klok-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/klok-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/kaart-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/kaart-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/kaart-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

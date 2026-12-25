@@ -1,6 +1,6 @@
-# Vijf voor twaalf
+# Ondersteboven
 
-De eindejaarsquiz van 2026, met zes rondes van acht vragen. Elke vraag zet de klok vijf minuten verder. De laatste vraag komt om vijf voor twaalf, daarna volgen de twaalf slagen en het vuurwerk.
+Een quiz over Australië, met zes rondes van acht vragen van Darwin tot Hobart en van Cairns tot Perth. Op de kaart zie je per vraag over welke plek die gaat.
 
 - Met teams speel je op één scherm, met pen en papier. De antwoorden komen pas na elke ronde, dus iedereen kan meedoen
 - Alleen spelen kan ook, dan zie je na elk antwoord meteen of het goed is
@@ -14,7 +14,7 @@ Open de pagina in Safari, tik op Deel en kies Zet op beginscherm.
 
 ## Vragen aanpassen
 
-Alle vragen staan in `RONDES` in `index.html`. Zet het goede antwoord steeds vooraan, de app husselt de antwoorden zelf. Elke ronde heeft acht vragen.
+Alle vragen staan in `RONDES` in `index.html`. Zet het goede antwoord steeds vooraan, de app husselt de antwoorden zelf. Elke ronde heeft acht vragen. Met `d` wijs je een punt op de kaart aan. De punten staan in `ROUTE`.
 
 ## Techniek
 
@@ -28,4 +28,4 @@ Hoog het versienummer op in `sw.js` en in `<meta name="versie">` in `index.html`
 
 Lokaal draaien kan met `python3 -m http.server`.
 
-De lettertypen Shrikhand en Rubik vallen onder de SIL Open Font License, zie de map `fonts`.
+De lettertypen Bowlby One en Figtree vallen onder de SIL Open Font License, zie de map `fonts`. De beelden komen uit AustralieApp. De kaart is gemaakt met gegevens van Natural Earth.
