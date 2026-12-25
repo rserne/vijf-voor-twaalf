@@ -2,6 +2,7 @@
 import { RONDES } from './vragen.js';
 
 const SECONDEN = 20; // de tijd per vraag
+const GOED = .75;    // welk deel van een ronde je goed moet hebben voor de postzegel
 const LETTERS = 'ABCDEF';
 
 const $ = id => document.getElementById(id);
@@ -25,6 +26,7 @@ const nieuwSpel = () => ({
   r: 0, q: 0,       // welke ronde en welke vraag
   antwoorden: {},   // per vraag { tekst, ms }, zonder tekst als de tijd om was
   verstreken: 0,    // milliseconden in de vraag die nu openstaat
+  nieuw: '',        // de ronde waarvan je net de postzegel verdiende
 });
 
 let S = nieuwSpel();
@@ -62,6 +64,43 @@ function opties({ vraag, antwoorden }) {
   return [...antwoorden].sort((a, b) => plek(a) - plek(b));
 }
 
+/* ---------- Postzegels ---------- */
+
+// Per ronde je beste score, als die goed genoeg was. Het vel blijft bewaard, ook na een nieuw spel.
+const zegels = lees('zegels', {});
+const nodig = r => Math.ceil(r.vragen.length * GOED);
+const aantalZegels = () => RONDES.filter(r => zegels[r.id]).length;
+
+// Kijkt na de laatste vraag van een ronde of je de postzegel verdient, of een betere dan je al had
+function verdien() {
+  const { goed } = uitslag([S.r]), { id } = ronde();
+  S.nieuw = goed >= nodig(ronde()) && goed > (zegels[id] ?? 0) ? id : '';
+  if (S.nieuw) schrijf('zegels', Object.assign(zegels, { [id]: goed }));
+}
+
+// Een postzegel van 120 bij 150, met tandjes van 10 breed
+const TANDEN = (() => {
+  const zijde = (n, dx, dy) => `l${1.7 * dx} ${1.7 * dy}a3.3 3.3 0 0 0 ${6.6 * dx} ${6.6 * dy}l${1.7 * dx} ${1.7 * dy}`.repeat(n);
+  return `M0 0${zijde(12, 1, 0)}${zijde(15, 0, 1)}${zijde(12, -1, 0)}${zijde(15, 0, -1)}z`;
+})();
+
+function zegel(r, i) {
+  const goed = zegels[r.id], schaal = 102 / 809; // de tekeningen zijn 1942 bij 809
+  const plaats = `translate(${i % 3 * 134} ${Math.floor(i / 3) * 164}) rotate(${[-2, 1.5, -1, 1.5, -1, 2][i % 6]} 60 75)`;
+  const naam = `<text class="naam" x="60" y="134">${r.naam}</text>`;
+  if (!goed) return `<g class="leeg" transform="${plaats}"><rect x="2" y="2" width="116" height="146"/>${naam}</g>`;
+  return `<g transform="${plaats}"><g class="zegel${goed === r.vragen.length ? ' goud' : ''}${S.nieuw === r.id ? ' nieuw' : ''}">
+    <path class="schaduw" d="${TANDEN}" transform="translate(2 3)"/><path class="papier" d="${TANDEN}"/>
+    <svg x="9" y="9" width="102" height="102"><image href="beeld/${r.id}.jpg" x="${-r.plek / 100 * (1942 * schaal - 102)}" width="${1942 * schaal}" height="102"/></svg>
+    <text class="waarde" x="16" y="38">${goed}</text>${naam}</g></g>`;
+}
+
+function tekenVel() {
+  $('vel').innerHTML = RONDES.map(zegel).join('');
+  $('vel').setAttribute('viewBox', `-8 -8 404 ${Math.ceil(RONDES.length / 3) * 164 + 2}`);
+  $('vel').setAttribute('aria-label', `Je vel met ${aantalZegels()} van de ${RONDES.length} postzegels`);
+}
+
 /* ---------- Geluid ---------- */
 
 let audio;
@@ -86,6 +125,7 @@ function stil() { audio?.close(); audio = undefined }
 
 const tik = () => { toon(1500, 0, .04, .06, 'square'); toon(1000, .12, .04, .05, 'square') };
 const goedGeluid = () => { toon(659); toon(988, .1, .35) };
+const stempel = () => { toon(120, .5, .12, .16, 'square'); toon(784, .62); toon(1047, .72, .3) };
 const foutGeluid = () => toon(180, 0, .35, .09, 'sawtooth');
 const fanfare = () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i, alle) => toon(f, .3 + i * .16, i === alle.length - 1 ? 1.2 : .3, .09));
 
@@ -104,9 +144,6 @@ function antwoordlijst() {
   return `<ol class="opties">${regels.join('')}</ol>`;
 }
 
-// Het eerste oordeel waarvan de grens gehaald is
-const oordeel = (deel, ...regels) => regels.find(([grens]) => deel >= grens)[1];
-
 // Elk scherm geeft de inhoud en de knoppen eronder
 const SCHERMEN = {
   start: () => [
@@ -116,11 +153,11 @@ const SCHERMEN = {
 
   rondes: () => [
     `<h2 class="vraag">Welke rondes speel je?</h2><p>Tik op een ronde om die over te slaan.</p>
-    <div class="keuzes">${RONDES.map(r => `<button data-doe="ronde" data-x="${r.id}" aria-pressed="${S.ids.includes(r.id)}">${r.naam}</button>`).join('')}</div>`,
+    <div class="keuzes">${RONDES.map(r => `<button data-doe="ronde" data-x="${r.id}" aria-pressed="${S.ids.includes(r.id)}">${r.naam}${zegels[r.id] ? '<small>Postzegel</small>' : ''}</button>`).join('')}</div>`,
     knop('begin', 'Beginnen'),
   ],
 
-  intro: () => [affiche(`<h1>${ronde().naam}</h1><p>${ronde().tekst}</p>`), knop('eersteVraag', 'Eerste vraag')],
+  intro: () => [affiche(`<h1>${ronde().naam}</h1><p>${ronde().tekst}</p><p>Met ${nodig(ronde())} van de ${ronde().vragen.length} goed verdien je de postzegel.</p>`), knop('eersteVraag', 'Eerste vraag')],
 
   vraag: () => {
     const gegeven = antwoord();
@@ -133,7 +170,8 @@ const SCHERMEN = {
 
   tussenstand: () => {
     const { goed, totaal, ms } = uitslag([S.r]);
-    const tekst = oordeel(goed / totaal, [1, 'Een perfecte ronde.'], [.7, 'Dat gaat uitstekend.'], [.5, 'Een nette score.'], [0, 'De volgende ronde ligt je vast beter.']);
+    const tekst = S.nieuw ? (goed === totaal ? 'Alles goed, dus je krijgt de gouden postzegel.' : 'De postzegel is voor jou.')
+      : zegels[ronde().id] ? 'De postzegel van deze ronde had je al.' : `Voor de postzegel heb je er ${nodig(ronde())} nodig.`;
     return [
       affiche(`<h1 class="regel">${goed} van de ${totaal}</h1><p>Je had er ${duur(ms)} voor nodig. ${tekst}</p>`),
       knop('verder', 'Volgende ronde'),
@@ -142,7 +180,7 @@ const SCHERMEN = {
 
   einde: () => {
     const { goed, totaal, ms } = uitslag();
-    const tekst = oordeel(goed / totaal, [.85, 'Jij kunt zo mee als reisbegeleider.'], [.6, 'Je hebt goed opgelet onderweg.'], [.35, 'Tijd om de foto’s nog eens te bekijken.'], [0, 'Sliep jij soms in de bus?']);
+    const tekst = aantalZegels() === RONDES.length ? 'Je vel met postzegels is compleet.' : `Je hebt ${aantalZegels() || 'nog geen'} van de ${RONDES.length} postzegels.`;
     return [
       affiche(`<h1 class="regel">${goed} van de ${totaal}</h1><p class="duur">in ${duur(ms)}</p><p>${tekst}</p>`),
       knop('deel', 'Deel je uitslag') + knop('opnieuw', 'Naar het begin', 'anders'),
@@ -152,7 +190,8 @@ const SCHERMEN = {
 
 /* ---------- Tekenen ---------- */
 
-const STROOK = ['rondes', 'vraag']; // hier is de tekening een lage strook boven de inhoud
+const STROOK = ['rondes', 'vraag'];     // hier is de tekening een lage strook boven de inhoud
+const ALBUM = ['tussenstand', 'einde']; // hier staat het vel met postzegels in plaats van een tekening
 let vorigePlek = '';
 
 // De regel onder de tekening, en de twee regels in de strook. Bij een vraag staat onder de tekening de tijd.
@@ -169,11 +208,14 @@ function opschrift() {
 }
 
 function tekenBeeld() {
-  const dieren = ['start', 'Een koala, een kaketoe en een kangoeroe voor een rode rots'];
-  const [naam, alt] = { start: dieren, rondes: dieren, einde: ['einde', 'Een pad naar zee bij zonsondergang'] }[S.scherm] ?? [ronde().id, ronde().alt];
-  document.documentElement.dataset.beeld = naam;
-  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--vlak').trim();
-  if ($('beeld').alt !== alt) Object.assign($('beeld'), { src: `beeld/${naam}.jpg`, alt });
+  const album = ALBUM.includes(S.scherm), html = document.documentElement;
+  const { id, alt, plek } = ['start', 'rondes'].includes(S.scherm) ? { id: 'start', alt: 'Een koala, een kaketoe en een kangoeroe voor een rode rots', plek: 82.5 } : ronde();
+  html.dataset.beeld = S.scherm === 'einde' ? 'einde' : id;
+  html.style.setProperty('--plek', plek + '%');
+  document.body.classList.toggle('album', album);
+  if (album) tekenVel();
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(html).getPropertyValue('--vlak').trim();
+  if ($('beeld').alt !== alt) Object.assign($('beeld'), { src: `beeld/${id}.jpg`, alt });
 }
 
 function toonGeluid() {
@@ -209,6 +251,7 @@ function ga(scherm, wijziging) {
   Object.assign(S, { scherm }, wijziging);
   teken();
   loopTijd();
+  if (ALBUM.includes(scherm) && S.nieuw) stempel();
   if (scherm === 'einde') { fanfare(); startVuurwerk() } else stopVuurwerk();
 }
 
@@ -295,7 +338,7 @@ function beantwoord(tekst) {
 // Opent het deelvenster van de telefoon. Kan dat niet, dan gaat de uitslag naar het klembord.
 async function deel(knop) {
   const { goed, totaal, ms } = uitslag();
-  const text = `Ik had ${goed} van de ${totaal} vragen goed in Ondersteboven, de quiz over onze reis door Australië. Ik deed er ${duur(ms)} over.`;
+  const text = `Ik had ${goed} van de ${totaal} vragen goed in Ondersteboven, de quiz over onze reis door Australië. Ik deed er ${duur(ms)} over${aantalZegels() ? ` en heb nu ${aantalZegels()} van de ${RONDES.length} postzegels` : ''}.`;
   try {
     return await navigator.share({ text });
   } catch (fout) {
@@ -379,8 +422,9 @@ const ACTIES = {
   kies({ x }) { beantwoord(x) },
   volgende() {
     tik();
-    if (!laatsteVraag()) ga('vraag', { q: S.q + 1 });
-    else ga(laatsteRonde() ? 'einde' : 'tussenstand');
+    if (!laatsteVraag()) return ga('vraag', { q: S.q + 1 });
+    verdien();
+    ga(laatsteRonde() ? 'einde' : 'tussenstand');
   },
   verder() { tik(); ga('intro', { r: S.r + 1, q: 0 }) },
   deel(_, knop) { deel(knop) },

@@ -7,22 +7,21 @@
   color-scheme: dark;
   --vlak: #00464a;  /* de achtergrond, hoort bij de tekening */
   --rij: #0d6266;   /* iets lichter, voor de antwoorden */
-  --plek: 82.5%;    /* welk deel van de brede tekening je op een telefoon ziet */
   --licht: #fff6e0;
   --geel: #ffb61e;
   --oranje: #ff4a26;
   --inkt: #1d0500;
+  --paars: #4e0d47;
   --kop: "League Gothic", Impact, sans-serif;
   --boven: env(safe-area-inset-top);
   --onder: env(safe-area-inset-bottom);
 }
 /* Elke tekening heeft haar eigen kleuren */
-[data-beeld=sydney] { --vlak: #012a6b; --rij: #1f4a92; --plek: 75% }
+[data-beeld=sydney] { --vlak: #012a6b; --rij: #1f4a92 }
 [data-beeld=tasmanie] { --vlak: #013f3e; --rij: #1a5f5d }
-[data-beeld=zuiden] { --vlak: #01394a; --rij: #1a596e; --plek: 78% }
+[data-beeld=zuiden] { --vlak: #01394a; --rij: #1a596e }
 [data-beeld=midden], [data-beeld=einde] { --vlak: #4e0d47; --rij: #6b2464 }
-[data-beeld=einde] { --plek: 100% }
-[data-beeld=cairns] { --vlak: #01455c; --rij: #18657e; --plek: 78% }
+[data-beeld=cairns] { --vlak: #01455c; --rij: #18657e }
 [data-beeld=westen] { --vlak: #27107a; --rij: #4830a0 }
 
 /* Basis */
@@ -67,6 +66,23 @@ header button { padding: 0 10px }
 #tijd div { height: 100%; background: var(--geel); transform-origin: left }
 #tijd.bijna div { background: var(--oranje) }
 
+/* Het vel met postzegels, na elke ronde en aan het einde */
+.album #top { background: linear-gradient(125deg, var(--vlak) 24%, var(--rij) 24% 52%, var(--vlak) 52% 74%, var(--rij) 74%) }
+.album:not(.lang) #blad > #top { flex-basis: calc(74vw + 32px + var(--boven)) }
+.album #beeld, body:not(.album) #vel { display: none }
+#vel { position: absolute; left: 20px; top: calc(12px + var(--boven)); width: calc(100% - 40px); height: calc(100% - 24px - var(--boven)); overflow: visible; font-family: var(--kop); text-transform: uppercase }
+.papier { fill: var(--licht) }
+.goud .papier { fill: var(--geel) }
+.schaduw { opacity: .3 }
+.naam { font-size: 19px; text-anchor: middle; fill: var(--paars) }
+.waarde { font-size: 34px; fill: var(--licht) }
+.leeg rect { fill: var(--vlak); fill-opacity: .55; stroke: var(--licht); stroke-opacity: .55; stroke-width: 1.5; stroke-dasharray: 5 5 }
+.leeg .naam { fill: var(--licht); opacity: .8 }
+.zegel { transform-origin: 60px 75px }
+.nieuw { animation: plak .35s .35s cubic-bezier(.5, 0, .9, .6) backwards }
+@keyframes plak { from { transform: scale(1.9) rotate(14deg); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .nieuw { animation: none } }
+
 /* Inhoud */
 .affiche { display: flex; flex-direction: column; gap: 12px; padding: 4px 0 16px; font-size: 19px }
 .affiche h1 { font: 400 clamp(68px, 27vw, 120px)/.92 var(--kop); text-transform: uppercase; color: var(--geel); -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
@@ -87,6 +103,7 @@ header button { padding: 0 10px }
 .keuzes { display: grid; gap: 6px; margin: 16px 0 }
 .keuzes button { display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 8px 16px; background: none; box-shadow: inset 0 0 0 2px var(--rij); text-align: left }
 .keuzes [aria-pressed=true] { background: var(--rij) }
+.keuzes small { margin-left: auto; padding: 0 12px; font-weight: 500; font-size: 14px; color: var(--geel) }
 .keuzes [aria-pressed=true]::after { content: "✓"; color: var(--geel); font-size: 22px }
 
 /* Knoppen onderaan */

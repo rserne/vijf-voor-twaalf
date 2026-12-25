@@ -19,7 +19,7 @@ Open de pagina in Safari, tik op Deel en kies Zet op beginscherm.
 | Bestand | Wat erin staat |
 |---|---|
 | `vragen.js` | Alle vragen, met bovenin uitleg over de vorm |
-| `beeld/` | Per ronde een brede tekening met de naam van de ronde, plus `start` en `einde`. Het onderwerp staat rechts |
+| `beeld/` | Per ronde een brede tekening met de naam van de ronde, plus `start`. Het onderwerp staat rechts |
 | `app.js` | De code van het spel |
 | `app.css` | De opmaak, met bovenin de kleuren per ronde |
 | `index.html` | Het skelet van de pagina |
@@ -29,7 +29,7 @@ Er is geen bouwstap en er zijn geen bibliotheken. Een lopend spel staat in de br
 
 ## Aanpassen
 
-De tijd per vraag staat bovenin `app.js`, in `SECONDEN`. Verandert het adres van de quiz, pas dan ook `og:image` in `index.html` aan.
+De tijd per vraag staat bovenin `app.js`, in `SECONDEN`. Daar staat ook `GOED`, het deel van een ronde dat je goed moet hebben voor de postzegel. De verdiende postzegels blijven op het toestel bewaard. Verandert het adres van de quiz, pas dan ook `og:image` in `index.html` aan.
 
 ## Een nieuwe versie uitbrengen
 

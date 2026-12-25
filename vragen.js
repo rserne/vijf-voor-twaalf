@@ -2,7 +2,8 @@
 //
 // Zet het goede antwoord steeds vooraan, de app husselt de antwoorden zelf. Een ronde mag meer of
 // minder dan acht vragen hebben. Bij elke ronde hoort een beeld met dezelfde naam als het id, dus
-// beeld/sydney.jpg bij de ronde 'sydney'. Houd een vraag kort, want de speler heeft maar 20 seconden,
+// beeld/sydney.jpg bij de ronde 'sydney'. Met plek kies je welk deel van die brede tekening je op een
+// telefoon en op de postzegel ziet, van 0 (links) tot 100 (rechts). Houd een vraag kort, want de speler heeft maar 20 seconden,
 // en een antwoord op één regel, dus hooguit zo'n 20 tekens.
 //
 // De rondes volgen de groepsreis van 1 tot en met 29 oktober 2026, zodat elke reisgenoot kan meedoen.
@@ -14,6 +15,7 @@ export const RONDES = [
     naam: 'Sydney',
     tekst: 'De eerste dagen, van het Opera House tot de Blue Mountains.',
     alt: 'Het Opera House en de Harbour Bridge in Sydney',
+    plek: 75,
     vragen: [
       {
         vraag: 'Met hoeveel reizigers waren we op deze reis?',
@@ -62,6 +64,7 @@ export const RONDES = [
     naam: 'Tasmanië',
     tekst: 'Van Launceston langs de oostkust naar Hobart.',
     alt: 'Cradle Mountain, weerspiegeld in een meer',
+    plek: 78,
     vragen: [
       {
         vraag: 'Hoe laat moesten we in Sydney klaarstaan voor de vlucht naar Tasmanië?',
@@ -110,6 +113,7 @@ export const RONDES = [
     naam: 'Druiven en kliffen',
     tekst: 'Van Adelaide over de Great Ocean Road naar Melbourne.',
     alt: 'De Twelve Apostles in zee',
+    plek: 78,
     vragen: [
       {
         vraag: 'De Central Market in Adelaide was precies dicht toen we er waren. Welke dagen waren dat?',
@@ -158,6 +162,7 @@ export const RONDES = [
     naam: 'Het rode hart',
     tekst: 'Van Uluru naar Alice Springs en de West MacDonnell Ranges.',
     alt: 'Uluru bij zonsondergang',
+    plek: 82.5,
     vragen: [
       {
         vraag: 'We vlogen van Melbourne naar Uluru. Hoeveel ging de klok terug?',
@@ -206,6 +211,7 @@ export const RONDES = [
     naam: 'De tropen',
     tekst: 'Cairns, het Great Barrier Reef en het Daintree-regenwoud.',
     alt: 'Een zeeschildpad boven gekleurd koraal',
+    plek: 78,
     vragen: [
       {
         vraag: 'Vanuit welke stad vlogen we naar Cairns?',
@@ -254,6 +260,7 @@ export const RONDES = [
     naam: 'Het verre westen',
     tekst: 'Perth, Fremantle, Rottnest Island en de Pinnacles.',
     alt: 'Een boei en een golf voor een ondergaande zon',
+    plek: 82.5,
     vragen: [
       {
         vraag: 'In welke stad stapten we over op weg van Cairns naar Perth?',
