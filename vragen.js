@@ -2,7 +2,8 @@
 //
 // Zet het goede antwoord steeds vooraan, de app husselt de antwoorden zelf. Een ronde mag meer of
 // minder dan acht vragen hebben. Bij elke ronde hoort een beeld met dezelfde naam als het id, dus
-// beeld/sydney.jpg bij de ronde 'sydney'. Houd een vraag kort, want de speler heeft maar 20 seconden.
+// beeld/sydney.jpg bij de ronde 'sydney'. Houd een vraag kort, want de speler heeft maar 20 seconden,
+// en een antwoord op één regel, dus hooguit zo'n 20 tekens.
 //
 // De rondes volgen de groepsreis van 1 tot en met 29 oktober 2026, zodat elke reisgenoot kan meedoen.
 // Niets over de voorreis of eigen boekingen, en geen namen van reisgenoten, want de repo is openbaar.
@@ -98,9 +99,9 @@ export const RONDES = [
         weetje: 'Je vaart er langs de hoogste zeekliffen van het zuidelijk halfrond.',
       },
       {
-        vraag: 'De zee was te ruw voor een landing. Hoe nam Abel Tasman het eiland in 1642 toch in bezit?',
-        antwoorden: ['Een timmerman zwom met een vlag naar de kust', 'Hij schoot een vlag aan land', 'Hij liet een brief aanspoelen', 'Hij stuurde een hond'],
-        weetje: 'Timmerman Pieter Jacobsz zette een paal in de grond en zwom weer terug.',
+        vraag: 'Abel Tasman kon niet landen door de ruwe zee. Wie zwom er met de vlag naar de kust?',
+        antwoorden: ['De timmerman', 'De kok', 'De stuurman', 'De scheepsarts'],
+        weetje: 'Dat was Pieter Jacobsz, in 1642. Hij zette een paal met de vlag in de grond en zwom weer terug.',
       },
     ],
   },
@@ -112,7 +113,7 @@ export const RONDES = [
     vragen: [
       {
         vraag: 'De Central Market in Adelaide was precies dicht toen we er waren. Welke dagen waren dat?',
-        antwoorden: ['Zondag en maandag', 'Maandag en dinsdag', 'Woensdag en donderdag', 'Vrijdag en zaterdag'],
+        antwoorden: ['Zondag en maandag', 'Maandag en dinsdag', 'Zaterdag en zondag', 'Vrijdag en zaterdag'],
         weetje: 'Gelukkig was de tram door het centrum wel gratis, en die begon vlak bij ons hotel.',
       },
       {
@@ -185,18 +186,18 @@ export const RONDES = [
       },
       {
         vraag: 'Waar stopte de bus in Alice Springs voordat we naar het hotel gingen?',
-        antwoorden: ['Bij de supermarkt', 'Bij het casino', 'Bij het telegraafstation', 'Bij de slijterij'],
+        antwoorden: ['Bij de supermarkt', 'Bij het casino', 'Bij het postkantoor', 'Bij de slijterij'],
         weetje: 'Het hotel had geen restaurant, dus we kochten er ontbijt en lunch voor de volgende dag.',
       },
       {
         vraag: 'In welk water kon je zwemmen in de West MacDonnell Ranges?',
-        antwoorden: ['Ellery Creek Big Hole', 'Venus Baths', 'Wangi Falls', 'Bondi Icebergs'],
-        weetje: 'Het water is er het hele jaar rond de vijftien graden, ook als het buiten 33 graden is.',
+        antwoorden: ['Ellery Creek', 'Venus Baths', 'Wangi Falls', 'Bondi Icebergs'],
+        weetje: 'Voluit heet het Ellery Creek Big Hole. Het water is er het hele jaar rond de vijftien graden, ook als het buiten 33 graden is.',
       },
       {
-        vraag: 'Naar wie is Alice Springs vernoemd?',
-        antwoorden: ['De vrouw van een telegraafbaas', 'De dochter van een gouverneur', 'Een beroemde kameel', 'De eerste cafébazin'],
-        weetje: 'Haar man Charles Todd leidde de aanleg van de telegraaflijn dwars door het continent.',
+        vraag: 'Alice Springs is vernoemd naar iemands vrouw. Wat was haar man?',
+        antwoorden: ['Telegraafbaas', 'Gouverneur', 'Goudzoeker', 'Kamelendrijver'],
+        weetje: 'Charles Todd, de man van Alice, leidde de aanleg van de telegraaflijn dwars door het continent.',
       },
     ],
   },
@@ -233,12 +234,12 @@ export const RONDES = [
       },
       {
         vraag: 'Met welke organisatie gingen we naar Daintree en Cape Tribulation?',
-        antwoorden: ['Billy Tea Safaris', 'Croc and Roll Tours', 'Daintree Dingo Drives', 'Wallaby Wheels'],
+        antwoorden: ['Billy Tea Safaris', 'Croc and Roll Tours', 'Dingo Drives', 'Wallaby Wheels'],
         weetje: 'Billy tea is thee uit een blikken keteltje boven een kampvuur.',
       },
       {
         vraag: 'Voor welk dier moet je oppassen in zee bij Cape Tribulation?',
-        antwoorden: ['De zoutwaterkrokodil', 'De orka', 'De piranha', 'De zeeleeuw'],
+        antwoorden: ['De krokodil', 'De orka', 'De piranha', 'De zeeleeuw'],
         weetje: 'Een zoutwaterkrokodil kan meer dan vijf meter lang worden.',
       },
       {
@@ -276,7 +277,7 @@ export const RONDES = [
       },
       {
         vraag: 'Waaruit bestaan de Pinnacles, de pilaren in de woestijn boven Perth?',
-        antwoorden: ['Kalksteen van oude schelpen', 'Versteende bomen', 'Gestolde lava', 'Zout uit een binnenzee'],
+        antwoorden: ['Kalk van schelpen', 'Versteende bomen', 'Gestolde lava', 'Zout uit zee'],
         weetje: 'De wind blies het losse zand weg en de pilaren bleven staan.',
       },
       {
@@ -286,7 +287,7 @@ export const RONDES = [
       },
       {
         vraag: 'Waar was onze afscheidsborrel?',
-        antwoorden: ['In de bar van het hotel', 'Op Cottesloe Beach', 'In Kings Park', 'In een brouwerij in Fremantle'],
+        antwoorden: ['In de hotelbar', 'Op Cottesloe Beach', 'In Kings Park', 'In een brouwerij'],
         weetje: 'De volgende middag vertrok de groep naar het vliegveld.',
       },
       {

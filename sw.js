@@ -1,6 +1,6 @@
 // Bij elke nieuwe versie ophogen, hier en in <meta name="versie"> in index.html.
 // De app op de telefoon ziet daaraan dat er een update is.
-const VERSIE = '8';
+const VERSIE = '9';
 const CACHE = 'vvt-v' + VERSIE;
 const BESTANDEN = [
   'app.css', 'app.js', 'vragen.js', 'bijwerken.js', 'manifest.webmanifest',
