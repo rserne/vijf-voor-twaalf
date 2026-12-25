@@ -21,7 +21,7 @@ function schrijf(sleutel, waarde) {
 /* ---------- Het spel ---------- */
 
 const nieuwSpel = () => ({
-  v: 2,
+  v: 3,
   scherm: 'start',  // zie SCHERMEN
   ids: RONDES.map(r => r.id),
   r: 0, q: 0,       // welke ronde en welke vraag
@@ -31,7 +31,7 @@ const nieuwSpel = () => ({
 
 let S = nieuwSpel();
 let bewaard = null; // een onderbroken spel
-const geldig = spel => spel?.v === 2 && spel.ids?.length && spel.ids.every(id => RONDES.some(r => r.id === id));
+const geldig = spel => spel?.v === 3 && spel.ids?.length && spel.ids.every(id => RONDES.some(r => r.id === id));
 
 const ronde = (r = S.r) => RONDES.find(x => x.id === S.ids[r]);
 const vraag = () => ronde().vragen[S.q];
@@ -112,7 +112,7 @@ const oordeel = (deel, ...regels) => regels.find(([grens]) => deel >= grens)[1];
 // Elk scherm geeft de inhoud en de knoppen eronder
 const SCHERMEN = {
   start: () => [
-    midden(`<h1>Ondersteboven</h1><p>Een feestelijke quiz over Australië. Je krijgt ${SECONDEN} seconden per vraag.</p>`),
+    midden(`<h1>Ondersteboven</h1><p>Een feestelijke quiz over onze reis door Australië. Je krijgt ${SECONDEN} seconden per vraag.</p>`),
     (bewaard ? knop('hervat', 'Verder spelen') : '') + knop('nieuw', bewaard ? 'Opnieuw beginnen' : 'Beginnen', bewaard ? 'anders' : 'verder') + knop('kiesRondes', 'Rondes kiezen', 'anders'),
   ],
 
@@ -144,7 +144,7 @@ const SCHERMEN = {
 
   einde: () => {
     const { goed, totaal, ms } = uitslag();
-    const tekst = oordeel(goed / totaal, [.85, 'Jij kunt daar zo als gids aan de slag.'], [.6, 'Je kent er duidelijk de weg.'], [.35, 'Een goed begin. Nog een keer gaan helpt vast.'], [0, 'Tijd om je koffer weer eens te pakken.']);
+    const tekst = oordeel(goed / totaal, [.85, 'Jij kunt zo mee als reisbegeleider.'], [.6, 'Je hebt goed opgelet onderweg.'], [.35, 'Tijd om de foto’s nog eens te bekijken.'], [0, 'Sliep jij soms in de bus?']);
     return [
       midden(`<h1>${goed} van de ${totaal}</h1><p class="duur">in ${duur(ms)}</p><p>${tekst}</p>`),
       knop('deel', 'Deel je uitslag') + knop('opnieuw', 'Naar het begin', 'anders'),
@@ -298,7 +298,7 @@ function beantwoord(tekst) {
 // Opent het deelvenster van de telefoon. Kan dat niet, dan gaat de uitslag naar het klembord.
 async function deel(knop) {
   const { goed, totaal, ms } = uitslag();
-  const text = `Ik had ${goed} van de ${totaal} vragen goed in Ondersteboven, de quiz over Australië. Ik deed er ${duur(ms)} over. Doe jij het beter?`;
+  const text = `Ik had ${goed} van de ${totaal} vragen goed in Ondersteboven, de quiz over onze reis door Australië. Ik deed er ${duur(ms)} over. Doe jij het beter?`;
   try {
     return await navigator.share({ text, url: ADRES });
   } catch (fout) {

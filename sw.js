@@ -1,12 +1,12 @@
 // Bij elke nieuwe versie ophogen, hier en in <meta name="versie"> in index.html.
 // De app op de telefoon ziet daaraan dat er een update is.
-const VERSIE = '7';
+const VERSIE = '8';
 const CACHE = 'vvt-v' + VERSIE;
 const BESTANDEN = [
   'app.css', 'app.js', 'vragen.js', 'bijwerken.js', 'manifest.webmanifest',
   'fonts/shrikhand.woff2', 'fonts/figtree.woff2',
   'icons/feest-180.png', 'icons/feest-192.png', 'icons/feest-512.png',
-  ...['start', 'vertrek', 'noorden', 'oosten', 'zuiden', 'midden', 'westen', 'einde'].map(naam => `beeld/${naam}.jpg`),
+  ...['start', 'sydney', 'tasmanie', 'zuiden', 'midden', 'cairns', 'westen', 'einde'].map(naam => `beeld/${naam}.jpg`),
 ];
 const vers = url => new Request(url, { cache: 'reload' });
 

@@ -1,6 +1,8 @@
 # Ondersteboven
 
-Een feestelijke quiz over Australië, met zes rondes van acht vragen.
+Een feestelijke quiz over de groepsreis door Australië van 1 tot en met 29 oktober 2026, met zes rondes van acht vragen.
+
+De feiten over de reis komen uit AustralieApp. De voorreis en eigen boekingen komen niet aan bod, zodat elke reisgenoot kan meedoen. Namen van reisgenoten horen hier niet, want de repo is openbaar.
 
 - Je speelt alleen en krijgt 20 seconden per vraag. Is de tijd om, dan telt de vraag als fout
 - Na elk antwoord zie je meteen of het goed is, met een weetje erbij. De klok staat dan stil
