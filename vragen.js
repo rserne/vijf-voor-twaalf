@@ -76,7 +76,7 @@ export const RONDES = [
       {
         vraag: 'Wat mochten we niet meenemen naar Tasmanië?',
         antwoorden: ['Vers fruit', 'Chocolade', 'Wandelstokken', 'Zonnebrand'],
-        weetje: 'Tasmanië houdt zo plagen en ziektes buiten. Je appel moest dus op voordat je in het vliegtuig stapte.',
+        weetje: 'Zo houden ze plagen buiten. Je appel moest dus op voordat je instapte.',
       },
       {
         vraag: 'Welke dieren zochten we bij Ronny Creek?',
@@ -96,7 +96,7 @@ export const RONDES = [
         weetje: 'De naam komt niet van de kleur, maar van de kampvuren die een Britse kapitein er in 1773 zag.',
       },
       {
-        vraag: 'Naar welk voorwerp is de baai genoemd die je in Freycinet vanaf het uitzichtpunt ziet?',
+        vraag: 'Naar welk voorwerp is de beroemde baai in Freycinet genoemd?',
         antwoorden: ['Een wijnglas', 'Een theepot', 'Een hoefijzer', 'Een lepel'],
         weetje: 'Wineglass Bay dus. Naar het uitzichtpunt en terug is het drie kilometer.',
       },
@@ -115,7 +115,7 @@ export const RONDES = [
       {
         vraag: 'Abel Tasman kon niet landen door de ruwe zee. Wie zwom er met de vlag naar de kust?',
         antwoorden: ['De timmerman', 'De kok', 'De stuurman', 'De scheepsarts'],
-        weetje: 'Dat was Pieter Jacobsz, in 1642. Hij zette een paal met de vlag in de grond en zwom weer terug.',
+        weetje: 'Dat was Pieter Jacobsz, in 1642. Hij plantte de vlag en zwom terug.',
       },
     ],
   },
@@ -163,7 +163,7 @@ export const RONDES = [
       {
         vraag: 'Tower Hill was ooit kaalgekapt. Hoe wisten ze welke bomen er terug moesten?',
         antwoorden: ['Van een schilderij', 'Van een luchtfoto', 'Uit een dagboek', 'Van een postzegel'],
-        weetje: 'Eugene von Guérard schilderde de krater in 1855 zo precies dat je de soorten bomen herkent.',
+        weetje: 'Eugene von Guérard schilderde in 1855 elke boom herkenbaar.',
       },
       {
         vraag: 'Waar ging de wandeling in Port Fairy naartoe?',
@@ -216,12 +216,12 @@ export const RONDES = [
       {
         vraag: 'In welk water kon je zwemmen in de West MacDonnell Ranges?',
         antwoorden: ['Ellery Creek', 'Venus Baths', 'Wangi Falls', 'Bondi Icebergs'],
-        weetje: 'Voluit heet het Ellery Creek Big Hole. Het water is er het hele jaar rond de vijftien graden, ook als het buiten 33 graden is.',
+        weetje: 'Het water is er het hele jaar rond de vijftien graden, ook als het buiten 33 graden is.',
       },
       {
-        vraag: 'Alice Springs is vernoemd naar iemands vrouw. Wat was haar man?',
-        antwoorden: ['Telegraafbaas', 'Gouverneur', 'Goudzoeker', 'Kamelendrijver'],
-        weetje: 'Charles Todd, de man van Alice, leidde de aanleg van de telegraaflijn dwars door het continent.',
+        vraag: 'Naar wiens vrouw is Alice Springs vernoemd?',
+        antwoorden: ['Een telegraafbaas', 'Een gouverneur', 'Een goudzoeker', 'Een kamelendrijver'],
+        weetje: 'Charles Todd leidde de aanleg van de telegraaflijn dwars door Australië.',
       },
     ],
   },
@@ -267,7 +267,7 @@ export const RONDES = [
         weetje: 'Koraal bestaat uit duizenden kleine poliepen, familie van de kwal.',
       },
       {
-        vraag: 'Welke grote vogel met een helm op zijn kop leeft in het Daintree-regenwoud?',
+        vraag: 'Welke vogel in het regenwoud heeft een helm op zijn kop?',
         antwoorden: ['De kasuaris', 'De brolga', 'De jabiru', 'De kookaburra'],
         weetje: 'Hij heeft een blauwe nek en een klauw als een dolk. Kom dus niet te dichtbij.',
       },
@@ -291,7 +291,7 @@ export const RONDES = [
         weetje: 'Het vissersdorp staat bekend om zijn kreeft.',
       },
       {
-        vraag: 'Van welk Nederlands schip liggen de resten in een museum in Fremantle?',
+        vraag: 'Van welk schip liggen de resten in een museum in Fremantle?',
         antwoorden: ['De Batavia', 'De Halve Maen', 'De Amsterdam', 'De Zeven Provinciën'],
         weetje: 'Het schip verging in 1629. Een nagebouwde Batavia ligt in Lelystad.',
       },
@@ -325,9 +325,9 @@ export const RONDES = [
         weetje: 'De volgende middag vertrok de groep naar het vliegveld.',
       },
       {
-        vraag: 'Wat liet Dirk Hartog in 1616 achter in Australië, dat nu in het Rijksmuseum hangt?',
+        vraag: 'Wat liet Dirk Hartog in 1616 in Australië achter?',
         antwoorden: ['Een tinnen bord', 'Een koperen kompas', 'Een houten kruis', 'Een scheepsbel'],
-        weetje: 'Zo heb je ook thuis nog een stukje Australië om de hoek.',
+        weetje: 'Het hangt nu in het Rijksmuseum, dus je kunt er zo naartoe.',
       },
     ],
   },

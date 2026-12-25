@@ -46,7 +46,7 @@ button:disabled { cursor: default }
 .lang #blad { height: auto; min-height: 100% }
 .lang #blad > #top { flex-basis: 0 }
 
-header { display: flex; align-items: center; gap: 4px; min-height: 52px }
+header { display: flex; align-items: center; gap: 4px; min-height: 48px }
 header button { padding: 0 10px }
 #waar { flex: 1; font-weight: 600; font-variant-numeric: tabular-nums }
 #geluid { width: 48px; margin-right: -11px; display: grid; place-items: center }
@@ -56,7 +56,7 @@ header button { padding: 0 10px }
 
 /* Bij een vraag is de tekening een lage strook, met links het nummer van de vraag */
 .strook #blad { height: auto; min-height: 100% }
-.strook #blad > #top { flex: none; height: calc(96px + var(--boven)); min-height: 0 }
+.strook #blad > #top { flex: none; height: calc(150px + var(--boven)); min-height: 0 }
 .strook #beeld { object-position: 100% 60% }
 #stand { display: none; position: absolute; left: 0; bottom: 0; padding: 9px 12px 7px 24px; background: var(--vlak); font: 400 32px/1 var(--kop); text-transform: uppercase; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
 .strook #stand { display: block }
@@ -66,10 +66,9 @@ header button { padding: 0 10px }
 #tijd div { height: 100%; background: var(--geel); transform-origin: left }
 #tijd.bijna div { background: var(--oranje) }
 
-/* Hoort er een plaatje bij de vraag, dan is de strook hoger en staat het plaatje ingelijst rechts */
-.plaat #blad > #top { height: calc(194px + var(--boven)) }
+/* Hoort er een plaatje bij de vraag, dan staat het ingelijst rechts in de strook */
 .album #top, .plaat #top { background: linear-gradient(125deg, var(--vlak) 24%, var(--rij) 24% 52%, var(--vlak) 52% 74%, var(--rij) 74%) }
-.plaat #beeld { inset: calc(8px + var(--boven)) 24px auto auto; width: auto; height: calc(100% - 20px - var(--boven)); aspect-ratio: 600 / 440; border: 5px solid var(--licht); background: var(--vlak) }
+.plaat #beeld { inset: calc(6px + var(--boven)) 24px auto auto; width: auto; height: calc(100% - 16px - var(--boven)); aspect-ratio: 600 / 440; border: 5px solid var(--licht); background: var(--vlak) }
 
 /* Het vel met postzegels, na elke ronde en aan het einde */
 .album:not(.lang) #blad > #top { flex-basis: calc(74vw + 32px + var(--boven)) }
@@ -95,7 +94,7 @@ header button { padding: 0 10px }
 
 .vraag { font: 700 clamp(23px, 6.2vw, 28px)/1.22 Figtree, system-ui, sans-serif; text-wrap: pretty }
 .opties { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px }
-.optie { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px 8px 14px; background: var(--rij); text-align: left }
+.optie { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 12px 6px 14px; background: var(--rij); text-align: left }
 .optie i { flex: none; width: 18px; font: 400 30px/1 var(--kop) }
 .optie em { margin-left: auto; font-style: normal; font-weight: 500; font-size: 14px; white-space: nowrap }
 .optie.goed { background: var(--geel); color: var(--inkt) }
