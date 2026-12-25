@@ -1,6 +1,6 @@
 # Ondersteboven
 
-Een feestelijke quiz over de groepsreis door Australië van 1 tot en met 29 oktober 2026, met zes rondes van acht vragen.
+Een quiz over de groepsreis door Australië van 1 tot en met 29 oktober 2026, met zes rondes van acht vragen.
 
 De feiten over de reis komen uit AustralieApp. De voorreis en eigen boekingen komen niet aan bod, zodat elke reisgenoot kan meedoen. Namen van reisgenoten horen hier niet, want de repo is openbaar.
 
@@ -19,10 +19,10 @@ Open de pagina in Safari, tik op Deel en kies Zet op beginscherm.
 | Bestand | Wat erin staat |
 |---|---|
 | `vragen.js` | Alle vragen, met bovenin uitleg over de vorm |
-| `beeld/` | Per ronde een vierkant beeld met de naam van de ronde, plus `start` en `einde` |
+| `beeld/` | Per ronde een brede tekening met de naam van de ronde, plus `start` en `einde`. Het onderwerp staat rechts |
 | `app.js` | De code van het spel |
-| `app.css` | De opmaak |
-| `index.html` | Het skelet van de pagina, met het medaillon |
+| `app.css` | De opmaak, met bovenin de kleuren per ronde |
+| `index.html` | Het skelet van de pagina |
 | `bijwerken.js` en `sw.js` | Offline spelen en de melding bij een nieuwe versie |
 
 Er is geen bouwstap en er zijn geen bibliotheken. Een lopend spel staat in de browser van de speler (`localStorage`).
@@ -41,4 +41,4 @@ Lokaal draaien kan met `python3 -m http.server`.
 
 ## Herkomst
 
-De beelden komen uit AustralieApp. De lettertypen Shrikhand en Figtree vallen onder de SIL Open Font License, zie de map `fonts`.
+De tekeningen komen uit AustralieApp. De lettertypen League Gothic en Figtree vallen onder de SIL Open Font License, zie de map `fonts`.

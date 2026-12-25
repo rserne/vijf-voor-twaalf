@@ -1,132 +1,122 @@
-/* Ondersteboven, de opmaak. */
+/* Ondersteboven, de opmaak. Elk scherm is een reisaffiche, met boven de tekening en eronder een vlak in één kleur. */
 
-@font-face { font-family: Shrikhand; src: url(fonts/shrikhand.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: "League Gothic"; src: url(fonts/league-gothic.woff2) format("woff2"); font-display: swap }
 @font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap }
 
 :root {
   color-scheme: dark;
-  --nacht: #004650;
-  --straal: #00535e;
-  --diep: #00333b;
-  --wit: #fffdf7;
-  --inkt: #00282e;
-  --geel: #ffd12e;
-  --rood: #ff5a48;
-  --mint: #9be7d8;
-  --kop: Shrikhand, Georgia, serif;
+  --vlak: #00464a;  /* de achtergrond, hoort bij de tekening */
+  --rij: #0d6266;   /* iets lichter, voor de antwoorden */
+  --plek: 82.5%;    /* welk deel van de brede tekening je op een telefoon ziet */
+  --licht: #fff6e0;
+  --geel: #ffb61e;
+  --oranje: #ff4a26;
+  --inkt: #1d0500;
+  --kop: "League Gothic", Impact, sans-serif;
   --boven: env(safe-area-inset-top);
   --onder: env(safe-area-inset-bottom);
 }
+/* Elke tekening heeft haar eigen kleuren */
+[data-beeld=sydney] { --vlak: #012a6b; --rij: #1f4a92; --plek: 75% }
+[data-beeld=tasmanie] { --vlak: #013f3e; --rij: #1a5f5d }
+[data-beeld=zuiden] { --vlak: #01394a; --rij: #1a596e; --plek: 78% }
+[data-beeld=midden], [data-beeld=einde] { --vlak: #4e0d47; --rij: #6b2464 }
+[data-beeld=einde] { --plek: 100% }
+[data-beeld=cairns] { --vlak: #01455c; --rij: #18657e; --plek: 78% }
+[data-beeld=westen] { --vlak: #27107a; --rij: #4830a0 }
 
 /* Basis */
 * { box-sizing: border-box; min-width: 0 }
-html { height: 100%; background: var(--nacht) }
-/* zonnestralen op de achtergrond */
-html::before { content: ""; position: fixed; inset: 0; height: var(--scherm, auto); z-index: -1; background: repeating-conic-gradient(from 0deg at 50% 34%, var(--straal) 0 7.5deg, transparent 7.5deg 15deg) }
-body { height: 100%; margin: 0; color: var(--wit); font: 500 17px/1.45 Figtree, system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent }
+html { height: 100%; background: var(--vlak) }
+body { height: 100%; margin: 0; color: var(--licht); font: 500 18px/1.4 Figtree, system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent }
 @media (display-mode: standalone) { html, body { height: 100vh } }
-h1, h2 { font: 400 31px/1.1 var(--kop); margin: 0; text-wrap: balance }
-p { margin: 0 }
-button { font: 600 17px/1.2 Figtree, system-ui, sans-serif; color: inherit }
-button { min-height: 48px; border: 0; background: none; cursor: pointer; touch-action: manipulation }
+h1, h2, p { margin: 0 }
+button { min-height: 48px; border: 0; border-radius: 0; background: none; color: inherit; font: 600 18px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; touch-action: manipulation }
 button:disabled { cursor: default }
-:focus-visible { outline: 3px solid var(--geel); outline-offset: 3px }
+:focus-visible { outline: 3px solid var(--licht); outline-offset: 3px }
 [hidden] { display: none !important }
 
-/* Indeling, van boven naar beneden de kop, het medaillon, de inhoud en de knoppen */
-#blad { position: relative; z-index: 1; min-height: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-rows: auto minmax(200px, 1fr) auto auto; padding: calc(8px + var(--boven)) 20px 4px }
-.klein #blad { grid-template-rows: auto auto 1fr auto }
+/* Indeling, van boven naar beneden de tekening, de balk, de inhoud en de knoppen.
+   De tekening krimpt als de tekst meer ruimte nodig heeft. */
+#blad { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column }
+#blad > * { flex: none; padding-inline: 24px }
+#blad > #top { position: relative; flex: 0 1 94vw; min-height: calc(150px + var(--boven)); padding: 0; overflow: hidden }
+#beeld { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--plek) 50% }
+#blad > #inhoud { flex: 1 0 auto; outline: 0 }
+/* past een scherm niet, dan schuift het onder de knoppen door */
+.lang #blad { height: auto; min-height: 100% }
+.lang #blad > #top { flex-basis: 0 }
 
-header { display: flex; align-items: center; gap: 4px; min-height: 48px }
+header { display: flex; align-items: center; gap: 4px; min-height: 52px }
 header button { padding: 0 10px }
-#waar { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-#geluid { width: 48px; display: grid; place-items: center }
+#waar { flex: 1; font-weight: 600; font-variant-numeric: tabular-nums }
+#geluid { width: 48px; margin-right: -11px; display: grid; place-items: center }
 #geluid svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
 #geluid .uit, .stil #geluid .aan { display: none }
 .stil #geluid .uit { display: inline }
 
-/* Medaillon, groot op de feestelijke schermen en klein naast een vraag */
-#top { display: grid; place-items: center; container-type: size }
-#medaillon { display: block; width: min(100cqw, 84cqh, 400px); height: auto; overflow: visible }
-#stand { display: none }
-.schaduw { fill: var(--inkt); opacity: .45 }
-.rand { fill: var(--rood) }
-/* zesentwintig lampjes, om en om in twee kleuren */
-.lampjes { fill: none; stroke: var(--geel); stroke-width: 9.5; stroke-linecap: round; stroke-dasharray: .01 45.18; animation: knipper 2.4s ease-in-out infinite }
-.lampjes.om { stroke: var(--wit); stroke-dashoffset: 22.6; animation-delay: -1.2s }
-@keyframes knipper { 50% { stroke-opacity: .45 } }
-.hoed { fill: var(--mint) }
-.streep { fill: var(--nacht) }
-.pompon { fill: var(--geel) }
-
-.klein #top { display: flex; align-items: center; gap: 18px; padding: 2px 0 12px; container-type: normal }
-.klein #medaillon { flex: none; width: 88px }
-.klein .lampjes { animation: none }
-.klein #stand { display: block }
-#stand b { display: block; font: 400 25px/1.15 var(--kop) }
+/* Bij een vraag is de tekening een lage strook, met links het nummer van de vraag */
+.strook #blad { height: auto; min-height: 100% }
+.strook #blad > #top { flex: none; height: calc(96px + var(--boven)); min-height: 0 }
+.strook #beeld { object-position: 100% 60% }
+#stand { display: none; position: absolute; left: 0; bottom: 0; padding: 9px 12px 7px 24px; background: var(--vlak); font: 400 32px/1 var(--kop); text-transform: uppercase; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+.strook #stand { display: block }
+#stand b { display: block; font-weight: 400; color: var(--geel) }
+#blad > #tijd { display: none; height: 10px; padding: 0; background: rgba(0, 0, 0, .45) }
+[data-scherm=vraag] #blad > #tijd { display: block }
+#tijd div { height: 100%; background: var(--geel); transform-origin: left }
+#tijd.bijna div { background: var(--oranje) }
 
 /* Inhoud */
-#inhoud { width: 100%; padding: 14px 0 20px; outline: 0 }
-.klein #inhoud { padding-top: 8px }
-.midden { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center }
-.midden > * { max-width: 100% }
-.midden h1 { font-size: clamp(34px, 10.6vw, 84px); line-height: 1.02 }
-.midden h2 { font-size: clamp(32px, 9vw, 58px); overflow-wrap: anywhere }
-.midden p { max-width: 34em; text-wrap: balance }
-.duur { font: 400 clamp(22px, 6vw, 34px)/1.15 var(--kop); color: var(--geel) }
+.affiche { display: flex; flex-direction: column; gap: 12px; padding: 4px 0 16px; font-size: 19px }
+.affiche h1 { font: 400 clamp(68px, 27vw, 120px)/.92 var(--kop); text-transform: uppercase; color: var(--geel); -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+.affiche .regel { font-size: clamp(60px, 22vw, 104px); white-space: nowrap }
+.duur { font: 400 30px/1.05 var(--kop); text-transform: uppercase; text-wrap: balance; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
 
-/* Een vraag met de tijd en de antwoorden */
-.vraag { font: 600 clamp(24px, 6.3vw, 29px)/1.24 Figtree, system-ui, sans-serif; text-wrap: pretty }
-.opties { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px }
-.optie { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 9px 16px 9px 9px; border-radius: 29px; background: var(--wit); color: var(--inkt); text-align: left; font-weight: 600; line-height: 1.2 }
-.optie i { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); font: 400 21px/1 var(--kop) }
-.optie em { margin-left: auto; font-style: normal; font-weight: 500; font-size: 15px; white-space: nowrap }
-.optie.goed { background: var(--geel) }
-.optie.fout { background: var(--rood); color: #260400 }
-.optie.goed i, .optie.fout i { background: var(--wit) }
-.optie.weg { opacity: .45 }
-.weetje { margin-top: 16px; padding-left: 16px; border-left: 4px solid var(--geel); scroll-margin-bottom: 120px }
-.tijd { height: 10px; margin: 14px 0 4px; border-radius: 5px; background: var(--diep); overflow: hidden }
-.tijd div { height: 100%; background: var(--geel); transform-origin: left }
-.tijd.bijna div { background: var(--rood) }
-#tijd { font-variant-numeric: tabular-nums }
+.vraag { font: 700 clamp(23px, 6.2vw, 28px)/1.22 Figtree, system-ui, sans-serif; text-wrap: pretty }
+.opties { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px }
+.optie { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px 8px 14px; background: var(--rij); text-align: left }
+.optie i { flex: none; width: 18px; font: 400 30px/1 var(--kop) }
+.optie em { margin-left: auto; font-style: normal; font-weight: 500; font-size: 14px; white-space: nowrap }
+.optie.goed { background: var(--geel); color: var(--inkt) }
+.optie.fout { background: var(--oranje); color: var(--inkt) }
+.optie.weg { opacity: .55 }
+.weetje { margin-top: 14px; scroll-margin-bottom: 120px }
 
 /* Rondes kiezen */
-.keuzes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px }
-.keuzes button { padding: 0 18px; border-radius: 24px; background: var(--diep) }
-.keuzes [aria-pressed=true] { background: var(--wit); color: var(--inkt) }
-.keuzes [aria-pressed=true]::before { content: "✓"; margin-right: 9px }
+.keuzes { display: grid; gap: 6px; margin: 16px 0 }
+.keuzes button { display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 8px 16px; background: none; box-shadow: inset 0 0 0 2px var(--rij); text-align: left }
+.keuzes [aria-pressed=true] { background: var(--rij) }
+.keuzes [aria-pressed=true]::after { content: "✓"; color: var(--geel); font-size: 22px }
 
 /* Knoppen onderaan */
-footer { position: sticky; bottom: 0; display: flex; gap: 10px; width: 100%; max-width: 620px; margin: 0 auto; padding: 14px 0 calc(14px + var(--onder)) }
-footer:empty { padding: 0 0 var(--onder) }
-footer button { min-height: 58px; padding: 0 18px; border-radius: 29px; font-size: 18px; box-shadow: 0 5px 0 rgba(0, 20, 24, .55); transition: transform .09s, box-shadow .09s }
-footer button:active { transform: translateY(5px); box-shadow: none }
-.verder { flex: 1; background: var(--geel); color: var(--inkt) }
-.anders { background: var(--wit); color: var(--inkt) }
-[data-scherm=start] footer, [data-scherm=einde] footer { flex-direction: column; gap: 14px }
-[data-scherm=start] footer button, [data-scherm=einde] footer button { flex: none }
-/* past een scherm niet, dan schuift de inhoud onder een dichte balk door */
-.lang footer { max-width: none; width: auto; margin: 0 -20px; padding-inline: max(20px, 50% - 310px); background: var(--nacht) }
+footer { position: sticky; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding-block: 10px calc(12px + var(--onder)); background: var(--vlak) }
+footer:empty { padding-block: 0 var(--onder) }
+.verder { min-height: 58px; background: var(--oranje); color: var(--inkt); font-weight: 700; font-size: 20px }
+.verder:active { background: var(--geel) }
 
 /* Melding en vuurwerk */
-#update { position: fixed; z-index: 5; left: 16px; right: 16px; top: calc(62px + var(--boven)); max-width: 420px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 20px; border-radius: 30px; background: var(--wit); color: var(--inkt); box-shadow: 0 5px 0 rgba(0, 20, 24, .55); font-weight: 600; line-height: 1.25 }
+#update { position: fixed; z-index: 5; left: 16px; right: 16px; top: calc(12px + var(--boven)); max-width: 420px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; background: var(--licht); color: var(--inkt); font-weight: 600; line-height: 1.25 }
 #update span { flex: 1 }
-#update button { padding: 0 18px; border-radius: 24px; background: var(--geel) }
+#update button { padding: 0 18px; background: var(--geel) }
 #vuurwerk { position: fixed; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none }
 
-/* Laptop en tv, met het medaillon links en de vraag rechts */
-@media (min-width: 900px) {
-  body { font-size: 20px }
-  .klein #blad { grid-template: auto 1fr auto / minmax(240px, 320px) 1fr; column-gap: 56px }
-  .klein header, .klein footer { grid-column: 1 / -1 }
-  .klein #top { flex-direction: column; align-self: center; gap: 12px; text-align: center }
-  .klein #medaillon { width: 100%; max-width: 280px }
-  .klein #stand b { font-size: 40px }
-  .klein #inhoud { align-self: center }
-  .vraag { font-size: clamp(30px, 3.1vw, 42px) }
-  .opties { grid-template-columns: 1fr 1fr; gap: 14px }
-  .optie { min-height: 72px; border-radius: 36px; font-size: 21px }
+/* Laptop, tv en een gekantelde telefoon, met de tekening links en de rest rechts */
+@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
+  #blad, .strook #blad, .lang #blad { display: grid; grid-template: auto auto 1fr auto / 1fr 1fr; height: auto; min-height: 100% }
+  #blad > * { grid-column: 2; padding-inline: clamp(24px, 4vw, 64px) }
+  #blad > #top, .strook #blad > #top { grid-area: 1 / 1 / -1 / 2; position: sticky; top: 0; height: 100vh; min-height: 0 }
+  .strook #beeld { object-position: var(--plek) 50% }
+  #stand { padding: 14px 20px 12px 24px; font-size: clamp(32px, 4.4vw, 64px) }
+  #blad > #tijd { grid-row: 1 }
+  header { grid-row: 2; margin-top: 12px }
+  #blad > #inhoud { grid-row: 3; align-self: center }
+  footer { grid-row: 4 }
+  .affiche h1 { font-size: clamp(64px, 9vw, 150px) }
+  .affiche .regel { font-size: clamp(56px, 8vw, 130px) }
 }
-
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+@media (min-width: 900px) {
+  body, .affiche { font-size: 21px }
+  .vraag { font-size: clamp(28px, 2.7vw, 40px) }
+  .optie { min-height: 66px; font-size: 21px }
+}

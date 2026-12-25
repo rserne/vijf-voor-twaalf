@@ -94,7 +94,7 @@ const fanfare = () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i, alle
 /* ---------- Schermen ---------- */
 
 const knop = (doe, tekst, soort = 'verder') => `<button id="k-${doe}" class="${soort}" data-doe="${doe}">${tekst}</button>`;
-const midden = inhoud => `<div class="midden">${inhoud}</div>`;
+const affiche = inhoud => `<div class="affiche">${inhoud}</div>`;
 
 function antwoordlijst() {
   const gegeven = antwoord(), goed = vraag().antwoorden[0];
@@ -112,22 +112,22 @@ const oordeel = (deel, ...regels) => regels.find(([grens]) => deel >= grens)[1];
 // Elk scherm geeft de inhoud en de knoppen eronder
 const SCHERMEN = {
   start: () => [
-    midden(`<h1>Ondersteboven</h1><p>Een feestelijke quiz over onze reis door Australië. Je krijgt ${SECONDEN} seconden per vraag.</p>`),
+    affiche(`<h1 class="regel">Ondersteboven</h1><p>De quiz over onze reis door Australië. Je krijgt ${SECONDEN} seconden per vraag.</p>`),
     (bewaard ? knop('hervat', 'Verder spelen') : '') + knop('nieuw', bewaard ? 'Opnieuw beginnen' : 'Beginnen', bewaard ? 'anders' : 'verder') + knop('kiesRondes', 'Rondes kiezen', 'anders'),
   ],
 
   rondes: () => [
-    `<h2>Welke rondes speel je?</h2><p>Tik op een ronde om die over te slaan.</p>
+    `<h2 class="vraag">Welke rondes speel je?</h2><p>Tik op een ronde om die over te slaan.</p>
     <div class="keuzes">${RONDES.map(r => `<button data-doe="ronde" data-x="${r.id}" aria-pressed="${S.ids.includes(r.id)}">${r.naam}</button>`).join('')}</div>`,
     knop('begin', 'Beginnen'),
   ],
 
-  intro: () => [midden(`<h2>${ronde().naam}</h2><p>${ronde().tekst}</p>`), knop('eersteVraag', 'Eerste vraag')],
+  intro: () => [affiche(`<h1>${ronde().naam}</h1><p>${ronde().tekst}</p>`), knop('eersteVraag', 'Eerste vraag')],
 
   vraag: () => {
     const gegeven = antwoord();
     return [
-      `<h2 class="vraag">${esc(vraag().vraag)}</h2><div class="tijd"><div></div></div><p id="tijd" role="status"></p>${antwoordlijst()}`
+      `<h2 class="vraag">${esc(vraag().vraag)}</h2>${antwoordlijst()}`
         + (gegeven ? `<p class="weetje">${esc(vraag().weetje)}</p>` : ''),
       gegeven ? knop('volgende', laatsteVraag() ? 'Naar je score' : 'Volgende vraag') : '',
     ];
@@ -137,7 +137,7 @@ const SCHERMEN = {
     const { goed, totaal, ms } = uitslag([S.r]);
     const tekst = oordeel(goed / totaal, [1, 'Een perfecte ronde.'], [.7, 'Dat gaat uitstekend.'], [.5, 'Een nette score.'], [0, 'De volgende ronde ligt je vast beter.']);
     return [
-      midden(`<h2>${goed} van de ${totaal} goed</h2><p>Je had er ${duur(ms)} voor nodig. ${tekst}</p>`),
+      affiche(`<h1 class="regel">${goed} van de ${totaal}</h1><p>Je had er ${duur(ms)} voor nodig. ${tekst}</p>`),
       knop('verder', 'Volgende ronde'),
     ];
   },
@@ -146,7 +146,7 @@ const SCHERMEN = {
     const { goed, totaal, ms } = uitslag();
     const tekst = oordeel(goed / totaal, [.85, 'Jij kunt zo mee als reisbegeleider.'], [.6, 'Je hebt goed opgelet onderweg.'], [.35, 'Tijd om de foto’s nog eens te bekijken.'], [0, 'Sliep jij soms in de bus?']);
     return [
-      midden(`<h1>${goed} van de ${totaal}</h1><p class="duur">in ${duur(ms)}</p><p>${tekst}</p>`),
+      affiche(`<h1 class="regel">${goed} van de ${totaal}</h1><p class="duur">in ${duur(ms)}</p><p>${tekst}</p>`),
       knop('deel', 'Deel je uitslag') + knop('opnieuw', 'Naar het begin', 'anders'),
     ];
   },
@@ -154,29 +154,28 @@ const SCHERMEN = {
 
 /* ---------- Tekenen ---------- */
 
-const KLEIN = ['rondes', 'vraag']; // hier staat het medaillon klein naast de titel
+const STROOK = ['rondes', 'vraag']; // hier is de tekening een lage strook boven de inhoud
 let vorigePlek = '';
 
-// Wat er linksboven staat, en de twee regels naast het kleine medaillon
+// De regel onder de tekening, en de twee regels in de strook. Bij een vraag staat onder de tekening de tijd.
 function opschrift() {
-  const nummer = `Ronde ${S.r + 1} van ${S.ids.length}`;
+  const alles = aantal(uitslag().totaal, 'vraag', 'vragen'), rondes = `in ${aantal(S.ids.length, 'ronde', 'rondes')}`;
   switch (S.scherm) {
-    case 'rondes': return ['', aantal(uitslag().totaal, 'vraag', 'vragen'), `In ${aantal(S.ids.length, 'ronde', 'rondes')}`];
-    case 'intro': return [nummer];
-    case 'vraag': return [ronde().naam, `Vraag ${S.q + 1} van ${ronde().vragen.length}`, nummer];
+    case 'start': return [`${alles} ${rondes}`];
+    case 'rondes': return ['', alles, rondes];
+    case 'intro': return [`Ronde ${S.r + 1} van ${S.ids.length}`];
+    case 'vraag': return ['', `Vraag ${S.q + 1}`, `van ${ronde().vragen.length}`];
     case 'tussenstand': return [ronde().naam];
-    default: return [''];
+    case 'einde': return ['Je uitslag'];
   }
 }
 
-function tekenMedaillon() {
-  const [bestand, alt] = {
-    start: ['start', 'Een koala, een kaketoe en een kangoeroe voor een rode rots'],
-    rondes: ['start', 'Een koala, een kaketoe en een kangoeroe voor een rode rots'],
-    einde: ['einde', 'Een pad naar zee bij zonsondergang'],
-  }[S.scherm] ?? [ronde().id, ronde().alt];
-  $('beeld').setAttribute('href', `beeld/${bestand}.jpg`);
-  $('medaillon').setAttribute('aria-label', alt);
+function tekenBeeld() {
+  const dieren = ['start', 'Een koala, een kaketoe en een kangoeroe voor een rode rots'];
+  const [naam, alt] = { start: dieren, rondes: dieren, einde: ['einde', 'Een pad naar zee bij zonsondergang'] }[S.scherm] ?? [ronde().id, ronde().alt];
+  document.documentElement.dataset.beeld = naam;
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--vlak').trim();
+  if ($('beeld').alt !== alt) Object.assign($('beeld'), { src: `beeld/${naam}.jpg`, alt });
 }
 
 function toonGeluid() {
@@ -187,7 +186,7 @@ function toonGeluid() {
 function teken() {
   const [inhoud, knoppen] = SCHERMEN[S.scherm](), [waar, titel = '', regel = ''] = opschrift();
   document.body.dataset.scherm = S.scherm;
-  document.body.classList.toggle('klein', KLEIN.includes(S.scherm));
+  document.body.classList.toggle('strook', STROOK.includes(S.scherm));
   toonGeluid();
   $('inhoud').innerHTML = inhoud;
   $('knoppen').innerHTML = knoppen;
@@ -195,7 +194,7 @@ function teken() {
   $('stand').firstChild.textContent = titel;
   $('stand').lastChild.textContent = regel;
   $('stoppen').hidden = ['start', 'einde'].includes(S.scherm);
-  tekenMedaillon();
+  tekenBeeld();
 
   const plek = [S.scherm, S.r, S.q].join();
   if (vorigePlek && plek !== vorigePlek) {
@@ -223,11 +222,12 @@ function bewaar() {
 
 // Een kop die niet past, bijvoorbeeld door grote letters op de telefoon, krimpt tot hij past.
 function meet() {
-  for (const kop of document.querySelectorAll('.midden h1, .midden h2')) {
+  for (const kop of document.querySelectorAll('.affiche h1')) {
     kop.style.fontSize = '';
     for (let i = 0; i < 4 && kop.scrollWidth > kop.clientWidth + 1; i++)
       kop.style.fontSize = parseFloat(kop.style.fontSize || getComputedStyle(kop).fontSize) * kop.clientWidth / kop.scrollWidth * .98 + 'px';
   }
+  document.body.classList.remove('lang');
   document.body.classList.toggle('lang', document.documentElement.scrollHeight > innerHeight + 2);
 }
 
@@ -235,19 +235,18 @@ function meet() {
 const letters = window.ResizeObserver && new ResizeObserver(meet);
 function volgLetters() {
   letters?.disconnect();
-  document.querySelectorAll('.midden h1, .midden h2, .midden p').forEach(e => letters?.observe(e));
+  document.querySelectorAll('.affiche > *').forEach(e => letters?.observe(e));
 }
 
 // Een iPhone geeft een app op het beginscherm te weinig hoogte. Vul daar het hele scherm.
 function vulScherm() {
-  const tekort = screen.height - innerHeight, html = document.documentElement;
+  const tekort = screen.height - innerHeight;
   const hoogte = navigator.standalone && innerWidth === screen.width && tekort < 120 ? screen.height + 'px' : '';
-  html.style.height = document.body.style.height = hoogte;
-  html.style.setProperty('--scherm', hoogte || 'auto');
+  document.documentElement.style.height = document.body.style.height = hoogte;
 }
 
 addEventListener('resize', () => { vulScherm(); meet() });
-document.fonts?.ready.then(meet);
+document.fonts?.addEventListener('loadingdone', meet);
 
 /* ---------- Tijd per vraag ---------- */
 
@@ -264,12 +263,12 @@ function loopTijd() {
     S.verstreken = Math.min(SECONDEN * 1000, Date.now() - begin);
     const over = SECONDEN - S.verstreken / 1000, heel = Math.ceil(over);
     if (!heel) return beantwoord(undefined);
-    document.querySelector('.tijd div').style.transform = `scaleX(${over / SECONDEN})`;
+    $('tijd').firstChild.style.transform = `scaleX(${over / SECONDEN})`;
     if (heel === vorige) return;
     if (heel <= 5 && vorige !== Infinity) toon(880, 0, .08, .05);
     vorige = heel;
-    $('tijd').textContent = `Nog ${aantal(heel, 'seconde', 'seconden')}`;
-    document.querySelector('.tijd').classList.toggle('bijna', heel <= 5);
+    $('waar').textContent = `Nog ${aantal(heel, 'seconde', 'seconden')}`;
+    $('tijd').classList.toggle('bijna', heel <= 5);
     bewaar();
   };
   loop();
@@ -277,8 +276,8 @@ function loopTijd() {
 }
 
 function toonTijd({ tekst, ms }) {
-  document.querySelector('.tijd div').style.transform = `scaleX(${1 - ms / 1000 / SECONDEN})`;
-  $('tijd').textContent = tekst ? `Je deed er ${duur(ms)} over` : 'De tijd is om';
+  $('tijd').firstChild.style.transform = `scaleX(${1 - ms / 1000 / SECONDEN})`;
+  $('waar').textContent = tekst ? `In ${duur(ms)}` : 'De tijd is om';
 }
 
 // Zonder tekst is de tijd om. Dat telt als fout.
@@ -315,7 +314,7 @@ async function deel(knop) {
 /* ---------- Vuurwerk ---------- */
 
 const doek = $('vuurwerk'), pen = doek.getContext('2d');
-const KLEUREN = ['#ffd12e', '#ff5a48', '#9be7d8', '#fffdf7', '#ff9fc0'];
+const KLEUREN = ['#ffb61e', '#ff4a26', '#22b8ad', '#fff6e0', '#e0218a'];
 let beeldje = 0, vonken = [];
 
 function pijl() {

@@ -3,51 +3,38 @@
 <head>
 <meta charset="utf-8">
 <title>Ondersteboven</title>
-<meta name="claude:search" content="Australiëquiz in feestelijke pubquizstijl, in het Nederlands, om alleen te spelen. Zes rondes van acht meerkeuzevragen over een groepsreis door Australië, van Sydney tot Perth, met 20 seconden per vraag. Een medaillon met lampjes en een feesthoed toont bij elke ronde een kleurige illustratie. Aan het eind zie je je score en je tijd, en kun je de uitslag delen.">
-<meta name="description" content="Een feestelijke quiz over onze reis door Australië, met 20 seconden per vraag.">
+<meta name="claude:search" content="Australiëquiz in de stijl van oude reisaffiches, in het Nederlands, om alleen te spelen. Zes rondes van acht meerkeuzevragen over een groepsreis door Australië, van Sydney tot Perth, met 20 seconden per vraag. Elke ronde heeft een grote, kleurige tekening van de streek. Aan het eind zie je je score en je tijd, en kun je de uitslag delen.">
+<meta name="description" content="Een quiz over onze reis door Australië, met 20 seconden per vraag.">
 <meta property="og:title" content="Ondersteboven">
-<meta property="og:description" content="Een feestelijke quiz over onze reis door Australië. Hoeveel vragen heb jij goed, en hoe snel?">
-<meta property="og:image" content="https://rserne.github.io/vijf-voor-twaalf/icons/feest-512.png">
-<meta name="versie" content="9">
+<meta property="og:description" content="Een quiz over onze reis door Australië. Hoeveel vragen heb jij goed, en hoe snel?">
+<meta property="og:image" content="https://rserne.github.io/vijf-voor-twaalf/icons/icoon-512.png">
+<meta name="versie" content="10">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#004650">
+<meta name="theme-color" content="#00464a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ondersteboven">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/feest-192.png">
-<link rel="apple-touch-icon" href="icons/feest-180.png">
+<link rel="icon" href="icons/icoon-192.png">
+<link rel="apple-touch-icon" href="icons/icoon-180.png">
+<link rel="preload" href="fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <canvas id="vuurwerk" aria-hidden="true"></canvas>
 
 <div id="blad">
+  <div id="top">
+    <img id="beeld" alt="">
+    <p id="stand"><b></b><span></span></p>
+  </div>
+  <div id="tijd"><div></div></div>
   <header>
-    <span id="waar"></span>
+    <span id="waar" role="status"></span>
     <button id="stoppen" hidden>Stoppen</button>
     <button id="geluid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="aan" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="uit" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
   </header>
-
-  <div id="top">
-    <!-- Het medaillon, een beeld met een rand van lampjes en een feesthoed -->
-    <svg id="medaillon" viewBox="-112 -150 224 266" role="img">
-      <clipPath id="rond"><circle r="83"/></clipPath>
-      <clipPath id="hoed"><path d="M-29 4 0-50 29 4Q0 14-29 4Z"/></clipPath>
-      <circle class="schaduw" cy="7" r="104"/>
-      <circle class="rand" r="104"/>
-      <circle class="lampjes" r="93.5"/>
-      <circle class="lampjes om" r="93.5"/>
-      <image id="beeld" x="-83" y="-83" width="166" height="166" clip-path="url(#rond)"/>
-      <g transform="rotate(17) translate(0 -96)">
-        <g clip-path="url(#hoed)"><path class="hoed" d="M-32-52h64v66h-64Z"/><path class="streep" d="M-40-6 40-34v14L-40 8ZM-40 22 40-6V8l-80 28ZM-40-34l80-28v14l-80 28Z"/></g>
-        <circle class="pompon" cy="-51" r="8"/>
-      </g>
-    </svg>
-    <div id="stand"><b></b><span></span></div>
-  </div>
-
   <main id="inhoud" tabindex="-1"></main>
   <footer id="knoppen"></footer>
 </div>
