@@ -1,11 +1,11 @@
 # Ondersteboven
 
-Een feestelijke pubquiz over Australië, met zes rondes van acht vragen.
+Een feestelijke quiz over Australië, met zes rondes van acht vragen.
 
-- Met teams speel je op één scherm, met pen en papier. De antwoorden komen pas na elke ronde, dus iedereen kan meedoen
-- Alleen spelen kan ook, dan zie je na elk antwoord meteen of het goed is
-- Je kiest zelf de rondes, meerkeuze of open vragen en de tijd per vraag
-- Elk team mag één keer een joker inzetten, en bij een gelijke stand beslist een schatvraag
+- Je speelt alleen en krijgt 20 seconden per vraag. Is de tijd om, dan telt de vraag als fout
+- Na elk antwoord zie je meteen of het goed is, met een weetje erbij. De klok staat dan stil
+- Aan het eind zie je je score en je totale tijd, en kun je de uitslag delen
+- Je kunt rondes overslaan en een onderbroken spel later afmaken
 - Installeerbaar als app en speelbaar zonder internet
 
 ## Op je iPhone zetten
@@ -24,6 +24,10 @@ Open de pagina in Safari, tik op Deel en kies Zet op beginscherm.
 | `bijwerken.js` en `sw.js` | Offline spelen en de melding bij een nieuwe versie |
 
 Er is geen bouwstap en er zijn geen bibliotheken. Een lopend spel staat in de browser van de speler (`localStorage`).
+
+## Aanpassen
+
+De tijd per vraag staat bovenin `app.js`, in `SECONDEN`. Verandert het adres van de quiz, pas dan ook `ADRES` in `app.js` en `og:image` in `index.html` aan.
 
 ## Een nieuwe versie uitbrengen
 

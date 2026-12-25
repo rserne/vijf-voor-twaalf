@@ -2,7 +2,7 @@
 //
 // Zet het goede antwoord steeds vooraan, de app husselt de antwoorden zelf. Een ronde mag meer of
 // minder dan acht vragen hebben. Bij elke ronde hoort een beeld met dezelfde naam als het id, dus
-// beeld/vertrek.jpg bij de ronde 'vertrek'.
+// beeld/vertrek.jpg bij de ronde 'vertrek'. Houd een vraag kort, want de speler heeft maar 20 seconden.
 
 export const RONDES = [
   {
@@ -129,7 +129,7 @@ export const RONDES = [
       },
       {
         vraag: 'De zee was te ruw voor een landing. Hoe nam Abel Tasman Tasmanië in 1642 toch in bezit?',
-        antwoorden: ['Een timmerman zwom met een vlag naar de kust', 'Hij schoot een vlag met een kanon aan land', 'Hij liet een fles met een brief aanspoelen', 'Hij stuurde een hond met een halsband'],
+        antwoorden: ['Een timmerman zwom met een vlag naar de kust', 'Hij schoot een vlag aan land', 'Hij liet een brief aanspoelen', 'Hij stuurde een hond'],
         weetje: 'Timmerman Pieter Jacobsz zette een paal in de grond en zwom weer terug.',
       },
       {
@@ -293,10 +293,4 @@ export const RONDES = [
       },
     ],
   },
-];
-
-// Bij een gelijke stand beslist wie het dichtst bij het juiste getal zit.
-export const SCHATVRAGEN = [
-  { vraag: 'Hoeveel kilometer is het hemelsbreed van Amsterdam naar Sydney?', antwoord: '16.640 kilometer', weetje: 'Afgerond op tien kilometer. Met een overstap in Singapore vlieg je nog wat verder.' },
-  { vraag: 'Hoeveel tegels liggen er op het dak van het Opera House in Sydney?', antwoord: '1.056.006', weetje: 'Ze komen uit Zweden.' },
 ];

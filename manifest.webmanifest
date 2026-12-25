@@ -1,7 +1,7 @@
 {
   "name": "Ondersteboven",
   "short_name": "Ondersteboven",
-  "description": "Een feestelijke pubquiz over Australië, met teams of alleen.",
+  "description": "Een feestelijke quiz over Australië, met 20 seconden per vraag.",
   "lang": "nl",
   "id": "./",
   "start_url": "./",
