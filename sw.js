@@ -1,6 +1,6 @@
 // Bij elke nieuwe versie ophogen, hier en in <meta name="versie"> in index.html.
 // De app op de telefoon ziet daaraan dat er een update is.
-const VERSIE = '1';
+const VERSIE = '2';
 const CACHE = 'vvt-v' + VERSIE;
 const BESTANDEN = ['manifest.webmanifest', 'fonts/shrikhand.woff2', 'fonts/rubik.woff2',
   'icons/klok-180.png', 'icons/klok-192.png', 'icons/klok-512.png'];
