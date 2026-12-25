@@ -1,6 +1,6 @@
 // Bij elke nieuwe versie ophogen, hier en in <meta name="versie"> in index.html.
 // De app op de telefoon ziet daaraan dat er een update is.
-const VERSIE = '4';
+const VERSIE = '5';
 const CACHE = 'vvt-v' + VERSIE;
 const BESTANDEN = ['manifest.webmanifest', 'fonts/figtree.woff2',
   'icons/koala-180.png', 'icons/koala-192.png', 'icons/koala-512.png',
