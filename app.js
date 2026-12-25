@@ -217,10 +217,10 @@ function tekenBeeld() {
   document.body.classList.toggle('plaat', !!plaatje);
   if (album) tekenVel();
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(html).getPropertyValue('--vlak').trim();
-  const nieuw = plaatje ? { src: `beeld/vraag-${plaatje}.svg`, alt: uitleg } : { src: `beeld/${id}.jpg`, alt };
+  const nieuw = plaatje ? { src: `beeld/vraag-${plaatje}.jpg`, alt: uitleg } : { src: `beeld/${id}.jpg`, alt };
   if ($('beeld').alt !== nieuw.alt) Object.assign($('beeld'), nieuw);
   // de plaatjes van deze ronde alvast ophalen, zodat ze er staan als de tijd gaat lopen
-  if (S.scherm === 'intro') for (const v of ronde().vragen) if (v.plaatje) new Image().src = `beeld/vraag-${v.plaatje}.svg`;
+  if (S.scherm === 'intro') for (const v of ronde().vragen) if (v.plaatje) new Image().src = `beeld/vraag-${v.plaatje}.jpg`;
 }
 
 function toonGeluid() {
