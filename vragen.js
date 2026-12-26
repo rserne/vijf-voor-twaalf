@@ -117,6 +117,11 @@ export const RONDES = [
         antwoorden: ['De timmerman', 'De kok', 'De stuurman', 'De scheepsarts'],
         weetje: 'Dat was Pieter Jacobsz, in 1642. Hij plantte de vlag en zwom terug.',
       },
+      {
+        vraag: 'Welk geluid maakte de bijl van Alexander Pearce?',
+        antwoorden: ['Wooshaaa!', 'Tsjaktsjak!', 'Klonk!', 'Zoefboem!'],
+        weetje: 'In 1822 ontsnapten er acht gevangenen. Alleen hij kwam terug, met een volle buik.',
+      },
     ],
   },
   {

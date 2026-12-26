@@ -1,6 +1,6 @@
 # Ondersteboven
 
-Een quiz over de groepsreis door Australië van 1 tot en met 29 oktober 2026, met zes rondes van acht vragen.
+Een quiz over de groepsreis door Australië van 1 tot en met 29 oktober 2026, met zes rondes van acht vragen en in Tasmanië een extra vraag over ons lied.
 
 De feiten over de reis komen uit AustralieApp. De voorreis en eigen boekingen komen niet aan bod, zodat elke reisgenoot kan meedoen. Namen van reisgenoten horen hier niet, want de repo is openbaar.
 
