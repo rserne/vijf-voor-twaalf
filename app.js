@@ -95,15 +95,24 @@ function zegel(r, kolommen) {
   const plaats = `translate(${r % kolommen * 134} ${Math.floor(r / kolommen) * 164}) rotate(${[-2, 1.5, -1, 1.5, -1, 2][r % 6]} 60 75)`;
   const tekst = `<text class="naam" x="60" y="134">${naam}</text>`;
   if (!goed) return `<g class="leeg" transform="${plaats}"><rect x="2" y="2" width="116" height="146"/>${tekst}</g>`;
-  return `<g transform="${plaats}"><g class="zegel ${metaal(r)}${r === S.r ? ' nieuw' : ''}">
-    <path class="schaduw" d="${TANDEN}" transform="translate(2 3)"/><path class="papier" d="${TANDEN}"/>
+  return `<g transform="${plaats}"><g class="zegel${r === S.r ? ' nieuw' : ''}">
+    <path class="schaduw" d="${TANDEN}" transform="translate(2 3)"/><path fill="url(#${metaal(r)})" d="${TANDEN}"/>
     <svg x="9" y="9" width="102" height="102"><image href="beeld/${id}.jpg" x="${-plek / 100 * (breed - 102)}" width="${breed}" height="102"/></svg>
     <text class="waarde" x="16" y="38">${goed}</text>${tekst}</g></g>`;
 }
 
+// Het papier glanst in de kleur van het metaal, met een lichte baan en een donkere hoek
+const GLANS = Object.entries({
+  goud: ['#ffb61e', '#ffd266', '#f09c0c'],
+  zilver: ['#c2c1bf', '#ecebe9', '#a9a8a6'],
+  brons: ['#cd8248', '#e6a570', '#b06a35'],
+}).map(([soort, [vlak, licht, donker]]) => `<linearGradient id="${soort}" x2="1" y2="1">${
+  [[.3, vlak], [.3, licht], [.48, licht], [.48, vlak], [.78, vlak], [.78, donker]].map(([plek, kleur]) => `<stop offset="${plek}" stop-color="${kleur}"/>`).join('')
+}</linearGradient>`).join('');
+
 function tekenVel() {
   const n = S.ids.length, kolommen = n === 4 ? 2 : Math.min(n, 3);
-  $('vel').innerHTML = S.ids.map((_, r) => zegel(r, kolommen)).join('');
+  $('vel').innerHTML = GLANS + S.ids.map((_, r) => zegel(r, kolommen)).join('');
   $('vel').setAttribute('viewBox', `-8 -8 ${kolommen * 134 + 2} ${Math.ceil(n / kolommen) * 164 + 2}`);
   $('vel').setAttribute('aria-label', `Je vel met ${zegelLijst() || 'nog geen postzegels'}`);
 }

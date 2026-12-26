@@ -74,9 +74,6 @@ header button { padding: 0 10px }
 .album:not(.lang) #blad > #top { flex-basis: calc(74vw + 32px + var(--boven)) }
 .album #beeld, body:not(.album) #vel { display: none }
 #vel { position: absolute; left: 20px; top: calc(12px + var(--boven)); width: calc(100% - 40px); height: calc(100% - 24px - var(--boven)); overflow: visible; font-family: var(--kop); text-transform: uppercase }
-.goud .papier { fill: var(--geel) }
-.zilver .papier { fill: #d3dde2 }
-.brons .papier { fill: #cd8248 }
 .schaduw { opacity: .3 }
 .naam { font-size: 19px; text-anchor: middle; fill: var(--paars) }
 .waarde { font-size: 34px; fill: var(--licht) }
