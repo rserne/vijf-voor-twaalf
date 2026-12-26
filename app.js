@@ -2,7 +2,7 @@
 import { RONDES } from './vragen.js';
 
 const SECONDEN = 20; // de tijd per vraag
-const GOED = .75;    // welk deel van een ronde je goed moet hebben voor de postzegel
+const ZILVER = .75;  // welk deel van een ronde je goed moet hebben voor een zilveren postzegel
 const LETTERS = 'ABCDEF';
 
 const $ = id => document.getElementById(id);
@@ -66,9 +66,22 @@ function opties({ vraag, antwoorden }) {
 /* ---------- Postzegels ---------- */
 
 // Elk spel begint met een leeg vel, met een vakje voor elke ronde die je speelt
-const nodig = (r = S.r) => Math.ceil(ronde(r).vragen.length * GOED);
-const verdiend = (r = S.r) => uitslag([r]).goed >= nodig(r);
-const aantalZegels = () => S.ids.filter((_, r) => verdiend(r)).length;
+const zilverVanaf = () => Math.ceil(ronde().vragen.length * ZILVER);
+
+// Alles goed is goud, een groot deel goed is zilver en alles daaronder is brons. Bij nul goed krijg je niets.
+function metaal(r = S.r) {
+  const { goed, totaal } = uitslag([r]);
+  return !goed ? '' : goed === totaal ? 'goud' : goed >= totaal * ZILVER ? 'zilver' : 'brons';
+}
+
+// Bijvoorbeeld '2 gouden, 3 zilveren en 1 bronzen postzegel', of niets als je er geen hebt
+function zegelLijst() {
+  const alle = S.ids.map((_, r) => metaal(r));
+  const delen = ['goud', 'zilver', 'brons'].map(soort => [alle.filter(m => m === soort).length, soort]).filter(([n]) => n);
+  const tekst = delen.map(([n, soort]) => `${n} ${{ goud: 'gouden', zilver: 'zilveren', brons: 'bronzen' }[soort]}`);
+  const laatste = tekst.pop();
+  return laatste ? `${tekst.length ? tekst.join(', ') + ' en ' : ''}${laatste} ${delen.at(-1)[0] === 1 ? 'postzegel' : 'postzegels'}` : '';
+}
 
 // Een postzegel van 120 bij 150, met tandjes van 10 breed
 const TANDEN = (() => {
@@ -77,12 +90,12 @@ const TANDEN = (() => {
 })();
 
 function zegel(r, kolommen) {
-  const { id, naam, plek, vragen } = ronde(r), { goed } = uitslag([r]);
+  const { id, naam, plek } = ronde(r), { goed } = uitslag([r]);
   const breed = 1942 * 102 / 809; // de tekeningen zijn 1942 bij 809, op de zegel zijn ze 102 hoog
   const plaats = `translate(${r % kolommen * 134} ${Math.floor(r / kolommen) * 164}) rotate(${[-2, 1.5, -1, 1.5, -1, 2][r % 6]} 60 75)`;
   const tekst = `<text class="naam" x="60" y="134">${naam}</text>`;
-  if (!verdiend(r)) return `<g class="leeg" transform="${plaats}"><rect x="2" y="2" width="116" height="146"/>${tekst}</g>`;
-  return `<g transform="${plaats}"><g class="zegel${goed === vragen.length ? ' goud' : ''}${r === S.r ? ' nieuw' : ''}">
+  if (!goed) return `<g class="leeg" transform="${plaats}"><rect x="2" y="2" width="116" height="146"/>${tekst}</g>`;
+  return `<g transform="${plaats}"><g class="zegel ${metaal(r)}${r === S.r ? ' nieuw' : ''}">
     <path class="schaduw" d="${TANDEN}" transform="translate(2 3)"/><path class="papier" d="${TANDEN}"/>
     <svg x="9" y="9" width="102" height="102"><image href="beeld/${id}.jpg" x="${-plek / 100 * (breed - 102)}" width="${breed}" height="102"/></svg>
     <text class="waarde" x="16" y="38">${goed}</text>${tekst}</g></g>`;
@@ -92,7 +105,7 @@ function tekenVel() {
   const n = S.ids.length, kolommen = n === 4 ? 2 : Math.min(n, 3);
   $('vel').innerHTML = S.ids.map((_, r) => zegel(r, kolommen)).join('');
   $('vel').setAttribute('viewBox', `-8 -8 ${kolommen * 134 + 2} ${Math.ceil(n / kolommen) * 164 + 2}`);
-  $('vel').setAttribute('aria-label', `Je vel met ${aantalZegels()} van de ${n} postzegels`);
+  $('vel').setAttribute('aria-label', `Je vel met ${zegelLijst() || 'nog geen postzegels'}`);
 }
 
 /* ---------- Geluid ---------- */
@@ -151,7 +164,7 @@ const SCHERMEN = {
     knop('begin', 'Beginnen'),
   ],
 
-  intro: () => [affiche(`<h1>${ronde().naam}</h1><p>${ronde().tekst}</p><p>Met ${nodig()} van de ${ronde().vragen.length} goed verdien je de postzegel.</p>`), knop('eersteVraag', 'Eerste vraag')],
+  intro: () => [affiche(`<h1>${ronde().naam}</h1><p>${ronde().tekst}</p><p>Vanaf ${zilverVanaf()} goed krijg je een zilveren postzegel, met alles goed een gouden.</p>`), knop('eersteVraag', 'Eerste vraag')],
 
   vraag: () => {
     const gegeven = antwoord();
@@ -164,7 +177,11 @@ const SCHERMEN = {
 
   tussenstand: () => {
     const { goed, totaal, ms } = uitslag([S.r]);
-    const tekst = goed === totaal ? 'Alles goed, dus je krijgt de gouden postzegel.' : verdiend() ? 'De postzegel is voor jou.' : `Voor de postzegel heb je er ${nodig()} nodig.`;
+    const tekst = {
+      goud: 'Alles goed, dus je krijgt de gouden postzegel.',
+      zilver: 'De zilveren postzegel is voor jou.',
+      brons: `De bronzen postzegel is voor jou. Vanaf ${zilverVanaf()} goed krijg je zilver.`,
+    }[metaal()] ?? 'Dit vakje op je vel blijft leeg.';
     return [
       affiche(`<h1 class="regel">${goed} van de ${totaal}</h1><p>Je had er ${duur(ms)} voor nodig. ${tekst}</p>`),
       knop('verder', 'Volgende ronde'),
@@ -173,9 +190,8 @@ const SCHERMEN = {
 
   einde: () => {
     const { goed, totaal, ms } = uitslag();
-    const zegels = aantalZegels(), vakjes = S.ids.length;
-    const tekst = vakjes === 1 ? (zegels ? 'De postzegel is voor jou.' : `Voor de postzegel heb je er ${nodig()} nodig.`)
-      : zegels === vakjes ? 'Je vel met postzegels is compleet.' : `Je hebt ${zegels || 'nog geen'} van de ${vakjes} postzegels.`;
+    const zegels = zegelLijst();
+    const tekst = zegels ? `Je hebt ${zegels} verdiend.` : 'Je vel is leeg gebleven.';
     return [
       affiche(`<h1 class="regel">${goed} van de ${totaal}</h1><p class="duur">in ${duur(ms)}</p><p>${tekst}</p>`),
       knop('deel', 'Deel je uitslag') + knop('opnieuw', 'Naar het begin', 'anders'),
@@ -251,7 +267,7 @@ function ga(scherm, wijziging) {
   Object.assign(S, { scherm }, wijziging);
   teken();
   loopTijd();
-  if (ALBUM.includes(scherm) && verdiend()) stempel();
+  if (ALBUM.includes(scherm) && metaal()) stempel();
   if (scherm === 'einde') { fanfare(); startVuurwerk() } else stopVuurwerk();
 }
 
@@ -338,9 +354,8 @@ function beantwoord(tekst) {
 // Opent het deelvenster van de telefoon. Kan dat niet, dan gaat de uitslag naar het klembord.
 async function deel(knop) {
   const { goed, totaal, ms } = uitslag();
-  const zegels = aantalZegels(), vakjes = S.ids.length;
-  const prijs = !zegels ? '' : vakjes === 1 ? ' en verdiende de postzegel' : ` en verdiende ${zegels} van de ${vakjes} postzegels`;
-  const text = `Ik had ${goed} van de ${totaal} vragen goed in Ondersteboven, de quiz over onze reis door Australië. Ik deed er ${duur(ms)} over${prijs}.`;
+  const zegels = zegelLijst();
+  const text = `Ik had ${goed} van de ${totaal} vragen goed in Ondersteboven, de quiz over onze reis door Australië. Ik deed er ${duur(ms)} over${zegels ? ` en verdiende ${zegels}` : ''}.`;
   try {
     return await navigator.share({ text });
   } catch (fout) {

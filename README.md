@@ -29,7 +29,7 @@ Er is geen bouwstap en er zijn geen bibliotheken. Een lopend spel staat in de br
 
 ## Aanpassen
 
-De tijd per vraag staat bovenin `app.js`, in `SECONDEN`. Daar staat ook `GOED`, het deel van een ronde dat je goed moet hebben voor de postzegel. Elk spel begint met een leeg vel postzegels. Verandert het adres van de quiz, pas dan ook `og:image` in `index.html` aan.
+De tijd per vraag staat bovenin `app.js`, in `SECONDEN`. Daar staat ook `ZILVER`, het deel van een ronde dat je goed moet hebben voor een zilveren postzegel. Met alles goed is hij van goud, met minder van brons en met nul goed krijg je er geen. Elk spel begint met een leeg vel. Verandert het adres van de quiz, pas dan ook `og:image` in `index.html` aan.
 
 ## Een nieuwe versie uitbrengen
 
